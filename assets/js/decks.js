@@ -1,0 +1,183 @@
+/* Swipe-card decks on the Learn page */
+(function(){
+  var MOBILE = window.matchMedia('(max-width: 640px)');
+  var toast = function(m){ window.siteToast && window.siteToast(m); };
+
+  function shareCard(card){
+    var url = location.href.split('#')[0] + '#' + card.dataset.id;
+    var title = card.querySelector('h3') ? card.querySelector('h3').textContent : document.title;
+    if (navigator.share) { navigator.share({title: title + ' | Shawn O\'Berry DDS', url: url}).catch(function(){}); return; }
+    var done = function(){ toast('Link copied'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){ prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
+  }
+
+  var decks = [];
+  document.querySelectorAll('[data-deck]').forEach(function(deck){
+    var d = { name: deck.getAttribute('data-deck'), deck: deck, track: deck.querySelector('[data-track]'),
+      dotsEl: deck.querySelector('[data-dots]'), countEl: deck.querySelector('[data-count]'), hintEl: deck.querySelector('[data-hint]'),
+      prev: deck.querySelector('[data-prev]'), next: deck.querySelector('[data-next]'), cards: [], dots: [], current: -1, seen: 0, raf: 0 };
+    d.src = d.track.innerHTML;
+    var tmp = document.createElement('div'); tmp.innerHTML = d.src;
+    var words = (tmp.textContent.match(/\S+/g) || []).length;
+    d.mins = Math.max(1, Math.round(words / 220));
+    deck.querySelector('[data-read]').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About ' + d.mins + ' min read';
+    decks.push(d);
+
+    d.prev.addEventListener('click', function(){ go(d, d.current - 1); });
+    d.next.addEventListener('click', function(){ go(d, d.current + 1); });
+    d.track.tabIndex = 0;
+    d.track.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); go(d, d.current + 1); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); go(d, d.current - 1); }
+    });
+    // Live indicator: update on every animation frame while scrolling
+    d.track.addEventListener('scroll', function(){
+      if (!d.raf) d.raf = requestAnimationFrame(function(){ d.raf = 0; setIndex(d, nearest(d)); });
+      clearTimeout(d.settle); d.settle = setTimeout(function(){ settle(d); }, 140);
+    }, {passive:true});
+  });
+
+  function build(d, keepId){
+    d.track.innerHTML = d.src;
+    var cards = Array.prototype.slice.call(d.track.children);
+    if (MOBILE.matches) {
+      // Phones: re-flow each section into screen-sized cards (more, shorter cards)
+      var maxH = Math.max(470, window.innerHeight - 240);
+      var out = [];
+      d.track.innerHTML = '';
+      cards.forEach(function(card){
+        card.querySelectorAll('hr.split').forEach(function(h){ h.remove(); });
+        var part = card.querySelector('.part'), h3 = card.querySelector('h3');
+        var blocks = Array.prototype.slice.call(card.children).filter(function(el){ return el !== part && el !== h3; });
+        var pageNo = 0, page;
+        function newPage(){
+          page = document.createElement('article'); page.className = 'card';
+          page.dataset.id = card.dataset.id + (pageNo ? 'p' + (pageNo + 1) : '');
+          page.appendChild(part.cloneNode(true));
+          if (pageNo === 0) page.appendChild(h3);
+          else { var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; page.appendChild(c); }
+          pageNo++; d.track.appendChild(page); out.push(page); page._n = 0;
+        }
+        function tooTall(){ return page.offsetHeight > maxH; }
+        function add(el){
+          page.appendChild(el); page._n++;
+          if (!tooTall() || page._n === 1) {
+            // a single block that is still too tall: split lists item by item
+            if (tooTall() && /^(UL|OL)$/.test(el.tagName) && el.children.length > 1) splitList(el);
+            return;
+          }
+          page.removeChild(el); page._n--; newPage(); add(el);
+        }
+        function splitList(list){
+          var items = Array.prototype.slice.call(list.children), start = 0;
+          while (tooTall() && list.children.length > 1) {
+            var moved = [];
+            while (tooTall() && list.children.length > 1) moved.unshift(list.removeChild(list.lastElementChild));
+            start += list.children.length;
+            var rest = list.cloneNode(false);
+            if (list.tagName === 'OL') { rest.setAttribute('start', start + 1); rest.style.counterReset = 'c ' + start; }
+            moved.forEach(function(li){ rest.appendChild(li); });
+            newPage(); page.appendChild(rest); page._n = 1; list = rest;
+          }
+        }
+        newPage();
+        var first = out.length - 1;
+        blocks.forEach(add);
+        // even out: don't leave a tiny last card for this section
+        var pages = out.slice(first);
+        while (pages.length > 1) {
+          var last = pages[pages.length - 1], prev = pages[pages.length - 2];
+          var prevBlocks = Array.prototype.slice.call(prev.children).slice(2);
+          if (last.offsetHeight > maxH * 0.55 || prevBlocks.length < 2) break;
+          var mv = prevBlocks[prevBlocks.length - 1];
+          last.insertBefore(mv, last.children[2] || null);
+          if (last.offsetHeight > maxH) { prev.appendChild(mv); break; }
+        }
+      });
+      cards = out;
+    }
+    var n = cards.length;
+    d.cards = cards; d.dotsEl.innerHTML = ''; d.current = -1; d.seen = 0;
+    cards.forEach(function(card, i){
+      card.id = card.dataset.id;
+      card.setAttribute('aria-roledescription','card');
+      card.setAttribute('aria-label', (i+1) + ' of ' + n);
+      var sb = document.createElement('button');
+      sb.type = 'button'; sb.className = 'share'; sb.setAttribute('aria-label','Share this card');
+      sb.innerHTML = '<svg aria-hidden="true"><use href="#i-share"/></svg>';
+      sb.addEventListener('click', function(){ shareCard(card); });
+      card.appendChild(sb);
+      if (i < n-1) {
+        var foot = document.createElement('div'); foot.className = 'card-foot';
+        var left = n-1-i;
+        foot.innerHTML = '<span>' + left + ' more card' + (left === 1 ? '' : 's') + '</span>';
+        var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'next-link'; nb.innerHTML = 'Next card &#8594;';
+        nb.addEventListener('click', function(){ go(d, i+1); });
+        foot.appendChild(nb); card.appendChild(foot);
+      }
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label','Go to card ' + (i+1));
+      b.addEventListener('click', function(){ go(d, i); });
+      li.appendChild(b); d.dotsEl.appendChild(li);
+    });
+    d.dots = d.dotsEl.querySelectorAll('button');
+    var label = document.querySelector('[data-chapter="' + d.name + '"]');
+    if (label) label.innerHTML = n + ' cards<br>' + d.mins + ' min read';
+    var start = 0;
+    if (keepId) { var kb = keepId.replace(/p\d+$/, ''), hit = -1; cards.forEach(function(c, k){ if (c.dataset.id === keepId) hit = k; else if (hit < 0 && c.dataset.id === kb) start = k; }); if (hit >= 0) start = hit; }
+    d.track.scrollLeft = start ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
+    setIndex(d, start);
+  }
+
+  function step(d){ return d.cards.length > 1 ? d.cards[1].offsetLeft - d.cards[0].offsetLeft : 1; }
+  function nearest(d){ return Math.max(0, Math.min(d.cards.length - 1, Math.round(d.track.scrollLeft / step(d)))); }
+  function go(d, i){
+    i = Math.max(0, Math.min(d.cards.length - 1, i));
+    d.track.scrollTo({left: i * step(d), behavior: 'smooth'});
+  }
+  function setIndex(d, i){
+    if (i === d.current) return;
+    d.current = i; if (i > d.seen) d.seen = i;
+    var n = d.cards.length;
+    for (var k = 0; k < n; k++) {
+      var dot = d.dots[k];
+      dot.className = (k <= d.seen ? 'seen' : '') + (k === i ? ' current' : '');
+      if (k === i) dot.setAttribute('aria-current','step'); else dot.removeAttribute('aria-current');
+    }
+    d.countEl.innerHTML = '<b>' + (i+1) + '</b> / ' + n;
+    d.prev.disabled = i === 0; d.next.disabled = i === n-1;
+    var left = n-1-i;
+    d.hintEl.innerHTML = left ? 'Swipe for ' + left + ' more card' + (left === 1 ? '' : 's') + ' <span>&#8594;</span>' : 'You’ve reached the end of this section';
+    d.track.style.height = d.cards[i].offsetHeight + 14 + 'px';
+  }
+  function settle(d){
+    // after a swipe from deep inside a long card, bring the new card's top into view
+    var top = d.deck.getBoundingClientRect().top;
+    if (top < -40) window.scrollTo({top: window.scrollY + top - (MOBILE.matches ? 40 : 70), behavior: 'smooth'});
+  }
+  function fitHeights(){ decks.forEach(function(d){ if (d.cards[d.current]) d.track.style.height = d.cards[d.current].offsetHeight + 14 + 'px'; }); }
+
+  function openFromHash(){
+    var id = location.hash.slice(1); if (!id) return;
+    var base = id.replace(/p\d+$/, '');
+    var found = decks.some(function(d){ return d.cards.some(function(c){ return c.dataset.id === id; }); });
+    decks.forEach(function(d){
+      d.cards.forEach(function(c, k){
+        if (c.dataset.id === id || (!found && c.dataset.id === base)) { found = true;
+          d.track.scrollLeft = k * step(d); setIndex(d, k);
+          setTimeout(function(){ d.deck.scrollIntoView({behavior:'auto', block:'start'}); }, 50);
+        }
+      });
+    });
+  }
+
+  decks.forEach(function(d){ build(d); });
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('load', fitHeights);
+  var rT, lastW = window.innerWidth; window.addEventListener('resize', function(){ fitHeights(); clearTimeout(rT); rT = setTimeout(function(){ if (MOBILE.matches && window.innerWidth !== lastW) { lastW = window.innerWidth; onChange(); } }, 400); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeights);
+  var onChange = function(){ decks.forEach(function(d){ var c = d.cards[d.current]; build(d, c && c.dataset.id); }); };
+  if (MOBILE.addEventListener) MOBILE.addEventListener('change', onChange); else MOBILE.addListener(onChange);
+})();
