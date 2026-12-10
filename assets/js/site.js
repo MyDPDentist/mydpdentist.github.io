@@ -23,6 +23,14 @@
     document.querySelectorAll('[data-captcha]').forEach(function(slot){
       slot._wid = window.turnstile.render(slot, { sitekey: window.SITE.turnstileSiteKey, theme: 'light', size: 'flexible' });
     });
+    // Learn page: a hidden human check. It only appears if Cloudflare needs the visitor to tick a box.
+    document.querySelectorAll('[data-captcha-quiet]').forEach(function(slot){
+      if (!window.track || !window.track.needsCheck()) return;
+      window.turnstile.render(slot, {
+        sitekey: window.SITE.turnstileSiteKey, appearance: 'interaction-only', theme: 'light',
+        callback: function(token){ window.track.verified(token); }
+      });
+    });
   };
   window.resetCaptcha = function(form){
     var slot = form.querySelector('[data-captcha]');
