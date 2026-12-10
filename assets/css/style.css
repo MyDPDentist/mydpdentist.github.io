@@ -307,3 +307,29 @@
 
   .captcha-quiet{display:flex; justify-content:center; margin:8px 0}
   .captcha-quiet:empty{margin:0}
+
+  /* ===== Pyramid "shine" — a light pulse climbing from the gums to the tooth =====
+     Experiment here:
+       --pyr-cycle : how often it repeats
+       --pyr-step  : delay between one tier and the next (bigger = slower climb)
+       --pyr-glint : brightness of the sweeping light (0 to 1)                        */
+  .pyr{--pyr-cycle:3.5s; --pyr-step:.16s; --pyr-glint:.7}
+  .tier .band{position:relative; animation:pyrPulse var(--pyr-cycle) ease-in-out infinite}
+  .tier .band::after{content:""; position:absolute; inset:-2px 0; pointer-events:none;
+    background:linear-gradient(100deg, transparent 25%, rgba(255,255,255,var(--pyr-glint)) 50%, transparent 75%);
+    transform:translateX(-130%); animation:pyrSweep var(--pyr-cycle) ease-in-out infinite}
+  .tier .num{animation:pyrNum var(--pyr-cycle) ease-in-out infinite}
+  .t1 .band, .t1 .band::after, .t1 .num{animation-delay:0s}
+  .t2 .band, .t2 .band::after, .t2 .num{animation-delay:calc(var(--pyr-step) * 1)}
+  .t3 .band, .t3 .band::after, .t3 .num{animation-delay:calc(var(--pyr-step) * 2)}
+  .t4 .band, .t4 .band::after, .t4 .num{animation-delay:calc(var(--pyr-step) * 3)}
+  .t5 .tooth, .t5 .num{animation-delay:calc(var(--pyr-step) * 4)}
+  .t5 .tooth{animation:toothGlow var(--pyr-cycle) ease-in-out calc(var(--pyr-step) * 4) infinite}
+  .t5 .num{animation-name:pyrNum}
+  @keyframes pyrSweep{0%{transform:translateX(-130%)} 16%{transform:translateX(130%)} 100%{transform:translateX(130%)}}
+  @keyframes pyrPulse{0%,24%,100%{filter:none} 8%{filter:brightness(1.1) saturate(1.15)}}
+  @keyframes pyrNum{0%,24%,100%{transform:scale(1); box-shadow:none} 8%{transform:scale(1.14); box-shadow:0 0 0 4px rgba(224,127,144,.18)}}
+  @keyframes toothGlow{
+    0%,30%,100%{filter:drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    11%{filter:drop-shadow(0 0 10px rgba(255,240,205,1)) drop-shadow(0 0 22px rgba(255,214,150,.65)) brightness(1.06)}}
+  @media (prefers-reduced-motion:reduce){ .tier .band, .tier .band::after, .tier .num, .t5 .tooth{animation:none} }
