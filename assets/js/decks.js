@@ -38,9 +38,59 @@
     }, {passive:true});
   });
 
+  // Cliffhangers: a <div class="beat"> ends the card with centred dots; the punchline opens the next card
+  function splitBeats(d, cards){
+    var out = [];
+    cards.forEach(function(card){
+      if (!card.querySelector(':scope > .beat')) { out.push(card); return; }
+      var part = card.querySelector('.part'), h3 = card.querySelector('h3'), n = 0, cur = card;
+      var nodes = Array.prototype.slice.call(card.childNodes);
+      nodes.forEach(function(node){
+        if (node.nodeType === 1 && node.classList.contains('beat')) {
+          var dots = document.createElement('p'); dots.className = 'pause'; dots.setAttribute('aria-hidden', 'true');
+          dots.innerHTML = '<span>&middot;</span><span>&middot;</span><span>&middot;</span>';
+          cur.appendChild(dots); out.push(cur); n++;
+          cur = document.createElement('article'); cur.className = 'card moment';
+          cur.dataset.id = card.dataset.id + 'r' + n;
+          cur.appendChild(part.cloneNode(true));
+          var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; cur.appendChild(c);
+          node.remove();
+        } else if (cur !== card) cur.appendChild(node);
+      });
+      out.push(cur);
+    });
+    d.track.innerHTML = ''; out.forEach(function(c){ d.track.appendChild(c); });
+    // a reveal card with little else on it is centred vertically
+    out.forEach(function(c){ if (c.classList.contains('moment') && c.querySelectorAll(':scope > p, :scope > ul, :scope > ol, :scope > div').length <= 4) c.classList.add('moment-center'); });
+    return out;
+  }
+
+  // Yes / No polls: record the answer (anonymously) and move on to the next card
+  function wirePolls(d){
+    d.track.querySelectorAll('.poll').forEach(function(poll){
+      var id = poll.getAttribute('data-poll'), key = 'poll:' + id, prev = null;
+      try { prev = localStorage.getItem(key); } catch (e) {}
+      function mark(ans){
+        poll.querySelectorAll('[data-answer]').forEach(function(b){ b.classList.toggle('chosen', b.getAttribute('data-answer') === ans); b.setAttribute('aria-pressed', b.getAttribute('data-answer') === ans ? 'true' : 'false'); });
+        var t = poll.querySelector('.poll-thanks'); if (t) t.hidden = false;
+      }
+      if (prev) mark(prev);
+      poll.querySelectorAll('[data-answer]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var ans = b.getAttribute('data-answer');
+          mark(ans);
+          try { localStorage.setItem(key, ans); } catch (e) {}
+          window.track && window.track.poll(id, ans);
+          var card = poll.closest('.card'), k = d.cards.indexOf(card);
+          setTimeout(function(){ go(d, (k > -1 ? k : d.current) + 1); }, 450);
+        });
+      });
+    });
+  }
+
   function build(d, keepId){
     d.track.innerHTML = d.src;
-    var cards = Array.prototype.slice.call(d.track.children);
+    var cards = splitBeats(d, Array.prototype.slice.call(d.track.children));
     if (MOBILE.matches) {
       // Phones: re-flow each section into screen-sized cards (more, shorter cards)
       var maxH = Math.max(470, window.innerHeight - 240);
@@ -48,11 +98,11 @@
       d.track.innerHTML = '';
       cards.forEach(function(card){
         card.querySelectorAll('hr.split').forEach(function(h){ h.remove(); });
-        var part = card.querySelector('.part'), h3 = card.querySelector('h3');
+        var part = card.querySelector('.part'), h3 = card.querySelector('h3') || card.querySelector('.cont');
         var blocks = Array.prototype.slice.call(card.children).filter(function(el){ return el !== part && el !== h3; });
         var pageNo = 0, page;
         function newPage(){
-          page = document.createElement('article'); page.className = 'card';
+          page = document.createElement('article'); page.className = pageNo ? 'card' : card.className;
           page.dataset.id = card.dataset.id + (pageNo ? 'p' + (pageNo + 1) : '');
           page.appendChild(part.cloneNode(true));
           if (pageNo === 0) page.appendChild(h3);
@@ -61,6 +111,7 @@
         }
         function tooTall(){ return page.offsetHeight > maxH; }
         function add(el){
+          if (el.classList && el.classList.contains('pause')) { page.appendChild(el); return; }
           page.appendChild(el); page._n++;
           if (!tooTall() || page._n === 1) {
             // a single block that is still too tall: split lists item by item
@@ -122,10 +173,11 @@
       li.appendChild(b); d.dotsEl.appendChild(li);
     });
     d.dots = d.dotsEl.querySelectorAll('button');
+    wirePolls(d);
     var label = document.querySelector('[data-chapter="' + d.name + '"]');
     if (label) label.innerHTML = n + ' cards<br>' + d.mins + ' min read';
     var start = 0;
-    if (keepId) { var kb = keepId.replace(/p\d+$/, ''), hit = -1; cards.forEach(function(c, k){ if (c.dataset.id === keepId) hit = k; else if (hit < 0 && c.dataset.id === kb) start = k; }); if (hit >= 0) start = hit; }
+    if (keepId) { var kb = keepId.replace(/(r\d+)?(p\d+)?$/, ''), hit = -1; cards.forEach(function(c, k){ if (c.dataset.id === keepId) hit = k; else if (hit < 0 && c.dataset.id === kb) start = k; }); if (hit >= 0) start = hit; }
     d.track.scrollLeft = start ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
     setIndex(d, start);
   }
@@ -150,6 +202,7 @@
     var left = n-1-i;
     d.hintEl.innerHTML = left ? 'Swipe for ' + left + ' more card' + (left === 1 ? '' : 's') + ' <span>&#8594;</span>' : 'You’ve reached the end of this section';
     d.track.style.height = d.cards[i].offsetHeight + 14 + 'px';
+    window.track && window.track.progress(d.name, i + 1, n, d.cards[i].dataset.id, MOBILE.matches ? 'phone' : 'desktop');
   }
   function settle(d){
     // after a swipe from deep inside a long card, bring the new card's top into view
@@ -160,7 +213,7 @@
 
   function openFromHash(){
     var id = location.hash.slice(1); if (!id) return;
-    var base = id.replace(/p\d+$/, '');
+    var base = id.replace(/(r\d+)?(p\d+)?$/, '');
     var found = decks.some(function(d){ return d.cards.some(function(c){ return c.dataset.id === id; }); });
     decks.forEach(function(d){
       d.cards.forEach(function(c, k){
