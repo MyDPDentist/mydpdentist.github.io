@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shawn O'Berry DDS | Biomimetic Dentistry | Dana Point, CA</title>
 <meta name="description" content="Biomimetic, tooth-saving dentistry in Dana Point, CA. Learn why teeth get caught in the Tooth Cycle of Death and how biomimetic dentistry helps you keep your teeth.">
+<meta property="og:title" content="Shawn O'Berry DDS | Biomimetic Dentistry">
+<meta property="og:description" content="Do you want to keep your teeth and avoid future problems? Learn how biomimetic dentistry works.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0E6352">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +22,13 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
   body{margin:0; font-family:var(--sans); font-size:17px; line-height:1.6; color:var(--ink); background:var(--paper)}
+  @media (max-width:640px){ body{font-size:16px; line-height:1.55} }
   img{max-width:100%; display:block}
   a{color:var(--deep)}
   .skip{position:absolute; left:-999px; top:0; background:#fff; padding:.6rem 1rem; z-index:100}
   .skip:focus{left:.5rem; top:.5rem}
   .wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+  @media (max-width:640px){ .wrap{padding:0 16px} }
 
   /* Header */
   header{position:sticky; top:0; z-index:50; background:rgba(251,252,251,.94); backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--line)}
@@ -34,14 +39,22 @@
   nav a:hover{background:var(--mist)}
   nav .cta{background:var(--deep); color:#fff}
   nav .cta:hover{background:var(--teal)}
-  @media (max-width:560px){ nav .hide-sm{display:none} nav a{padding:8px 10px} .brand{font-size:1.02rem} }
+  @media (max-width:640px){ nav .hide-sm{display:none} nav a{padding:8px 10px} .brand{font-size:1.02rem} }
 
   /* Hero */
-  .hero{background:linear-gradient(160deg,var(--deep) 0%, #17755F 55%, var(--teal) 100%); color:#fff; padding:64px 0 72px; position:relative; overflow:hidden}
-  .hero::after{content:""; position:absolute; right:-120px; top:-120px; width:380px; height:380px; border-radius:50%; background:rgba(170,216,207,.14)}
+  .hero{background:linear-gradient(160deg,var(--deep) 0%, #17755F 55%, var(--teal) 100%); color:#fff; padding:40px 0 56px; position:relative; overflow:hidden}
+  .hero::after{content:""; position:absolute; right:-140px; top:-140px; width:420px; height:420px; border-radius:50%; background:rgba(170,216,207,.14); pointer-events:none}
+  .hero-grid{position:relative; z-index:1; display:grid; gap:22px; grid-template-columns:1fr; grid-template-areas:"title" "photo" "copy"}
+  @media (min-width:820px){ .hero{padding:56px 0 64px} .hero-grid{grid-template-columns:1.1fr .9fr; grid-template-areas:"title photo" "copy photo"; column-gap:48px; align-items:end} }
+  .hero-title{grid-area:title} .hero-copy{grid-area:copy; align-self:start} .hero-photo{grid-area:photo; margin:0}
   .eyebrow{text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; font-weight:700; opacity:.85; margin:0 0 14px}
-  .hero h1{font-family:var(--serif); font-weight:500; font-size:clamp(2rem,6vw,3.3rem); line-height:1.12; margin:0 0 18px; max-width:18ch}
-  .hero p.lead{font-size:clamp(1.05rem,2.6vw,1.25rem); font-weight:300; max-width:36ch; margin:0 0 30px; opacity:.95}
+  .hero h1{font-family:var(--serif); font-weight:500; font-size:clamp(2rem,6vw,3.2rem); line-height:1.12; margin:0; max-width:18ch}
+  .hero p.lead{font-size:clamp(1.05rem,2.6vw,1.25rem); font-weight:300; max-width:36ch; margin:0 0 26px; opacity:.95}
+  .hero-photo{position:relative}
+  .hero-photo img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:top center; border-radius:24px; box-shadow:0 30px 60px -24px rgba(0,0,0,.45); background:rgba(255,255,255,.1)}
+  @media (min-width:820px){ .hero-photo img{aspect-ratio:3/4; max-height:640px} }
+  .hero-photo figcaption{position:absolute; left:14px; bottom:14px; right:14px; background:rgba(255,255,255,.95); color:var(--ink); border-radius:14px; padding:10px 14px; font-size:.9rem; box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+  .hero-photo figcaption b{display:block; font-family:var(--serif); font-weight:600; font-size:1.05rem; color:var(--deep)}
   .btns{display:flex; flex-wrap:wrap; gap:12px}
   .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; font-size:1rem; border:2px solid transparent; cursor:pointer; font-family:var(--sans)}
   .btn-light{background:#fff; color:var(--deep)}
@@ -49,80 +62,121 @@
   .btn-ghost:hover{background:rgba(255,255,255,.12)}
   .btn-deep{background:var(--deep); color:#fff}
   .btn-deep:hover{background:var(--teal)}
+  .btn-line{border-color:var(--deep); color:var(--deep)}
 
   /* Learn intro */
   section{scroll-margin-top:70px}
-  .learn-intro{padding:56px 0 8px; text-align:center}
-  .learn-intro h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,4.5vw,2.4rem); line-height:1.2; margin:0 0 10px}
+  .learn-intro{padding:52px 0 4px; text-align:center}
+  .learn-intro h2, .sec-title{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,4.5vw,2.4rem); line-height:1.2; margin:0 0 10px}
   .learn-intro p{color:var(--muted); margin:0 auto; max-width:40ch}
-  .chapters{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:28px auto 0; max-width:640px}
-  .chapters a{display:block; padding:14px 10px; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); background:#fff; font-weight:700; font-size:.95rem}
+  .chapters{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:24px auto 0; max-width:640px}
+  .chapters a{display:block; padding:14px 8px; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); background:#fff; font-weight:700; font-size:.95rem}
   .chapters a span{display:block; font-weight:400; font-size:.8rem; color:var(--muted)}
   .chapters a:hover{border-color:var(--teal)}
 
   /* Deck */
-  .deck-section{padding:48px 0 24px}
-  .deck-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:14px}
+  .deck-section{padding:44px 0 16px}
+  .deck-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:12px}
   .deck-label{text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; font-weight:700; color:var(--teal); margin:0 0 4px}
   .deck-section.problem .deck-label{color:var(--problem)}
   .deck-head h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.6rem,4.4vw,2.2rem); margin:0; line-height:1.15}
-  .arrows{display:flex; gap:8px; flex-shrink:0}
-  .arrow{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--deep); font-size:1.2rem; cursor:pointer; display:grid; place-items:center}
+  .head-right{display:flex; align-items:center; gap:10px; flex-shrink:0}
+  .count{font-size:.85rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .count b{color:var(--ink)}
+  .arrows{display:flex; gap:8px}
+  .arrow{width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--deep); font-size:1.15rem; cursor:pointer; display:grid; place-items:center}
   .arrow:hover:not(:disabled){border-color:var(--teal); background:var(--mist)}
   .arrow:disabled{opacity:.35; cursor:default}
+  @media (max-width:640px){ .arrows{display:none} }
 
-  .progress{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px}
-  .dots{display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:0; margin:0; list-style:none}
-  .dots button{width:10px; height:10px; padding:0; border-radius:999px; border:1.5px solid var(--teal); background:transparent; cursor:pointer; transition:all .25s ease}
+  .dots{display:flex; flex-wrap:wrap; gap:5px; align-items:center; padding:0; margin:0 0 12px; list-style:none}
+  .dots li{display:flex}
+  .dots button{width:9px; height:9px; padding:0; border-radius:999px; border:1.5px solid var(--teal); background:transparent; cursor:pointer; transition:width .15s ease, background-color .1s linear}
   .dots button.seen{background:var(--teal)}
-  .dots button.current{background:var(--deep); border-color:var(--deep); width:26px}
+  .dots button.current{background:var(--deep); border-color:var(--deep); width:22px}
   .problem .dots button{border-color:var(--problem)}
   .problem .dots button.seen{background:var(--problem)}
-  .count{font-size:.85rem; color:var(--muted); white-space:nowrap}
-  .count b{color:var(--ink)}
+  .problem .dots button.current{background:#8E3033; border-color:#8E3033}
+  @media (max-width:640px){ .dots{gap:4px} .dots button{width:7px; height:7px; border-width:1.3px} .dots button.current{width:18px} }
 
-  .track{display:flex; align-items:flex-start; gap:14px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:4px 2px 10px; transition:height .3s ease; overscroll-behavior-x:contain}
+  .track{display:flex; align-items:flex-start; gap:12px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:4px 2px 10px; transition:height .25s ease; overscroll-behavior-x:contain; outline:none}
   .track::-webkit-scrollbar{display:none}
-  .card{flex:0 0 86%; max-width:640px; scroll-snap-align:start; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 24px 22px; position:relative}
-  @media (min-width:760px){ .card{flex-basis:600px; padding:34px 36px 28px} }
-  .card .part{display:inline-block; font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--deep); background:var(--mist); border-radius:999px; padding:4px 10px; margin-bottom:12px}
+  .card{flex:0 0 88%; max-width:640px; scroll-snap-align:start; scroll-snap-stop:always; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 18px 16px; position:relative}
+  @media (min-width:641px){ .card{flex-basis:600px; padding:32px 34px 26px} }
+  .card .part{display:inline-block; max-width:calc(100% - 34px); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--deep); background:var(--mist); border-radius:999px; padding:4px 10px; margin-bottom:10px}
   .problem .card .part{color:var(--problem); background:#F8ECEC}
-  .card h3{font-family:var(--serif); font-weight:500; font-size:1.45rem; line-height:1.2; margin:0 0 6px}
-  .card h4{font-family:var(--serif); font-weight:500; font-size:1.12rem; margin:22px 0 4px; color:var(--deep)}
-  .card .sub{color:var(--muted); font-style:italic; margin:0 0 14px}
-  .card p{margin:0 0 .7em}
-  .card ul, .card ol{margin:.2em 0 .9em; padding-left:1.25em}
-  .card li{margin:.25em 0}
-  .card blockquote{margin:14px 0; padding:12px 16px; border-left:3px solid var(--teal); background:var(--mist); border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.05rem}
-  .callout{background:var(--mist); border-radius:12px; padding:14px 16px; margin:14px 0}
-  .callout p:last-child{margin-bottom:0}
-  .callout dt{font-weight:700; color:var(--deep); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em}
-  .callout dd{margin:0 0 10px}
+  .card h3{font-family:var(--serif); font-weight:500; font-size:1.3rem; line-height:1.2; margin:0 0 8px}
+  @media (min-width:641px){ .card h3{font-size:1.45rem} }
+  .card .cont{font-family:var(--serif); color:var(--muted); font-size:1rem; margin:0 0 10px}
+  .card .cont::after{content:" · continued"; font-family:var(--sans); font-size:.8rem}
+  .card h4{font-family:var(--serif); font-weight:500; font-size:1.1rem; margin:18px 0 4px; color:var(--deep)}
+  .card h4:first-of-type{margin-top:6px}
+  .card .sub{color:var(--muted); font-style:italic; margin:0 0 12px}
+  .card p{margin:0 0 .6em}
+  .card ul, .card ol{margin:.2em 0 .8em; padding-left:1.25em}
+  .card li{margin:.2em 0}
+  .card blockquote{margin:12px 0; padding:10px 14px; border-left:3px solid var(--teal); background:var(--mist); border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.03rem}
+  .card hr.split{display:none}
+  .callout{background:var(--mist); border-radius:12px; padding:12px 14px; margin:12px 0}
+  .callout dt{font-weight:700; color:var(--deep); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em}
+  .callout dd{margin:0 0 8px}
   .callout dd:last-child{margin-bottom:0}
-  .cycle{list-style:none; padding:0; margin:12px 0; counter-reset:c}
-  .cycle li{position:relative; padding:8px 12px 8px 40px; margin:6px 0; background:#F8ECEC; border-radius:10px}
+  .cycle{list-style:none; padding:0 !important; margin:10px 0; counter-reset:c}
+  .cycle li{position:relative; padding:7px 12px 7px 40px; margin:6px 0; background:#F8ECEC; border-radius:10px}
   .cycle li::before{counter-increment:c; content:counter(c); position:absolute; left:10px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; background:var(--problem); color:#fff; font-size:.75rem; font-weight:700; display:grid; place-items:center}
-  .pyramid{list-style:none; padding:0; margin:14px 0; display:flex; flex-direction:column-reverse; align-items:center; gap:5px}
-  .pyramid li{text-align:center; background:var(--teal); color:#fff; border-radius:8px; padding:8px 10px; font-size:.92rem; margin:0}
-  .pyramid li:nth-child(1){width:100%; background:var(--deep)}
-  .pyramid li:nth-child(2){width:90%; background:#1A6E5C}
-  .pyramid li:nth-child(3){width:80%}
-  .pyramid li:nth-child(4){width:70%; background:#6FA196}
-  .pyramid li:nth-child(5){width:60%; background:var(--mint); color:var(--deep)}
-  .values{display:grid; gap:10px; margin:12px 0}
-  .values div{padding:12px 14px; border:1px solid var(--line); border-radius:12px}
+  .values{display:grid; gap:8px; margin:10px 0}
+  .values div{padding:10px 12px; border:1px solid var(--line); border-radius:12px}
   .values b{color:var(--deep)}
-  .big{font-family:var(--serif); font-size:1.2rem; color:var(--deep); margin-top:14px !important}
-  .card-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line); font-size:.88rem; color:var(--muted)}
-  .next-link{font-weight:700; color:var(--deep); background:none; border:0; cursor:pointer; font-size:.95rem; padding:8px 0; font-family:var(--sans)}
-  .swipe-hint{font-size:.85rem; color:var(--muted); text-align:center; margin:4px 0 0}
+  .big{font-family:var(--serif); font-size:1.15rem; color:var(--deep); margin-top:12px !important}
+  .card-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted)}
+  .next-link{font-weight:700; color:var(--deep); background:none; border:0; cursor:pointer; font-size:.95rem; padding:8px 0; font-family:var(--sans); text-decoration:none}
+  .swipe-hint{font-size:.85rem; color:var(--muted); text-align:center; margin:2px 0 0; min-height:1.4em}
   .swipe-hint span{display:inline-block; animation:nudge 1.6s ease-in-out infinite}
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
-  @media (prefers-reduced-motion:reduce){ .swipe-hint span{animation:none} html{scroll-behavior:auto} .track{transition:none} }
-  .portrait{float:right; width:38%; max-width:170px; margin:0 0 10px 14px; border-radius:14px; aspect-ratio:3/4; object-fit:cover; object-position:top}
+
+  /* Share */
+  .share{position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; border:0; background:transparent; color:var(--muted); opacity:.35; cursor:pointer; display:grid; place-items:center; transition:opacity .2s, background-color .2s}
+  .share:hover, .share:focus-visible{opacity:1; background:var(--mist)}
+  .share svg{width:17px; height:17px}
+  .toast{position:fixed; left:50%; bottom:92px; transform:translate(-50%,20px); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:.9rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:80}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  @media (min-width:700px){ .toast{bottom:28px} }
+
+  /* Pyramid: gum-pink base fading to tooth white, with a tooth for a tip */
+  .pyr{margin:16px 0 14px; display:grid; gap:4px}
+  .tier{display:grid; grid-template-columns:24px 1fr; column-gap:10px; align-items:center}
+  @media (min-width:641px){ .tier{grid-template-columns:28px 1fr; column-gap:14px} }
+  .tier .num{width:24px; height:24px; border-radius:50%; border:2px solid #C9707F; color:#9C4555; font-weight:700; font-size:.8rem; display:grid; place-items:center; background:#fff}
+  .band{height:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#4A2830; line-height:1.15; padding:0 14%}
+  .band b{font-size:.86rem}
+  .band small{font-size:.72rem; opacity:.8; margin-top:2px}
+  @media (min-width:641px){ .band b{font-size:.95rem} .band small{font-size:.8rem} }
+  .t1 .band{background:linear-gradient(to top,#E07F90,#E89AA7); clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+  .t2 .band{background:linear-gradient(to top,#E89AA7,#EFB8BF); clip-path:polygon(14% 0,86% 0,93% 100%,7% 100%); padding:0 17%}
+  .t3 .band{background:linear-gradient(to top,#EFB8BF,#F4D6D2); clip-path:polygon(21% 0,79% 0,86% 100%,14% 100%); padding:0 23%}
+  .t4 .band{background:linear-gradient(to top,#F4D6D2,#F7EEE4); clip-path:polygon(28% 0,72% 0,79% 100%,21% 100%); padding:0 25% 8px; height:96px; justify-content:flex-end}
+  @media (min-width:641px){ .t4 .band{height:84px} }
+  .t5{position:relative; z-index:2; margin-bottom:-34px}
+  .t5 .num{align-self:start; margin-top:30%}
+  .tooth{position:relative; width:52%; max-width:200px; margin:0 auto; aspect-ratio:732/833; filter:drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+  .tooth-art, .tooth-art svg, .tooth-art img{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .tooth-text{position:absolute; left:12%; right:12%; top:14%; height:40%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#4A3A28; line-height:1.1}
+  .tooth-text b{font-size:.72rem}
+  .tooth-text{font-size:.62rem}
+  @media (min-width:641px){ .tooth{width:40%} .tooth-text b{font-size:.9rem} .tooth-text{font-size:.74rem} }
+
+  /* First visit */
+  .visit{padding:52px 0 20px}
+  .visit .intro{color:var(--muted); max-width:52ch; margin:0 0 22px}
+  .steps-list{list-style:none; padding:0; margin:0; display:grid; gap:12px; counter-reset:s}
+  @media (min-width:760px){ .steps-list{grid-template-columns:1fr 1fr} }
+  .steps-list li{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px 60px; position:relative; box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
+  .steps-list li::before{counter-increment:s; content:counter(s); position:absolute; left:16px; top:16px; width:30px; height:30px; border-radius:50%; background:var(--mist); color:var(--deep); font-weight:700; display:grid; place-items:center}
+  .steps-list b{display:block; font-family:var(--serif); font-weight:500; font-size:1.08rem; margin-bottom:2px}
+  .steps-list p{margin:0; color:var(--muted); font-size:.95rem}
 
   /* Contact */
-  .contact{background:var(--mist); padding:56px 0 60px; margin-top:40px}
+  .contact{background:var(--mist); padding:52px 0 56px; margin-top:36px}
   .contact-grid{display:grid; gap:28px; grid-template-columns:1fr}
   @media (min-width:820px){ .contact-grid{grid-template-columns:1fr 1.2fr; align-items:start} }
   .contact h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,4.5vw,2.3rem); margin:0 0 10px; line-height:1.15}
@@ -131,7 +185,11 @@
   .info li{margin:0 0 10px}
   .info a{text-decoration:none; font-weight:700}
   .info small{display:block; color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em}
-  form{background:#fff; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); border:1px solid var(--line)}
+  .socials{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0; padding:0; list-style:none}
+  .socials a{display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); text-decoration:none; color:var(--ink); font-size:.88rem; font-weight:700}
+  .socials a:hover{border-color:var(--teal)}
+  .socials svg{width:18px; height:18px; fill:var(--deep)}
+  form{background:#fff; border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); border:1px solid var(--line)}
   .row{display:grid; gap:12px; grid-template-columns:1fr 1fr}
   @media (max-width:480px){ .row{grid-template-columns:1fr} }
   label{display:block; font-size:.88rem; font-weight:700; margin:0 0 4px}
@@ -143,9 +201,12 @@
   form .btn{width:100%}
   .hp{position:absolute; left:-9999px}
 
-  footer{background:var(--deep); color:#DCEDE8; padding:30px 0 90px; font-size:.92rem}
-  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
+  footer{background:var(--deep); color:#DCEDE8; padding:30px 0 96px; font-size:.92rem}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:14px 24px; justify-content:space-between; align-items:center}
   footer a{color:#fff}
+  footer .socials{margin:0}
+  footer .socials a{background:transparent; border-color:rgba(255,255,255,.3); color:#fff; padding:8px}
+  footer .socials svg{fill:#fff}
   @media (min-width:700px){ footer{padding-bottom:30px} }
 
   /* Mobile action bar */
@@ -153,10 +214,22 @@
   .actionbar a{min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; text-decoration:none; font-weight:700; font-size:.92rem; border:1.5px solid var(--deep); color:var(--deep)}
   .actionbar a.primary{background:var(--deep); color:#fff}
   @media (min-width:700px){ .actionbar{display:none} }
+  @media (prefers-reduced-motion:reduce){ .swipe-hint span{animation:none} html{scroll-behavior:auto} .track{transition:none} }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+
+<!-- Icons used on the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="s-instagram" viewBox="0 0 40 40"><path d="M20,7c4.2,0,4.7,0,6.3,0.1c1.5,0.1,2.3,0.3,3,0.5C30,8,30.5,8.3,31.1,8.9c0.5,0.5,0.9,1.1,1.2,1.8c0.2,0.5,0.5,1.4,0.5,3C33,15.3,33,15.8,33,20s0,4.7-0.1,6.3c-0.1,1.5-0.3,2.3-0.5,3c-0.3,0.7-0.6,1.2-1.2,1.8c-0.5,0.5-1.1,0.9-1.8,1.2c-0.5,0.2-1.4,0.5-3,0.5C24.7,33,24.2,33,20,33s-4.7,0-6.3-0.1c-1.5-0.1-2.3-0.3-3-0.5C10,32,9.5,31.7,8.9,31.1C8.4,30.6,8,30,7.7,29.3c-0.2-0.5-0.5-1.4-0.5-3C7,24.7,7,24.2,7,20s0-4.7,0.1-6.3c0.1-1.5,0.3-2.3,0.5-3C8,10,8.3,9.5,8.9,8.9C9.4,8.4,10,8,10.7,7.7c0.5-0.2,1.4-0.5,3-0.5C15.3,7.1,15.8,7,20,7z M20,4.3c-4.3,0-4.8,0-6.5,0.1c-1.6,0-2.8,0.3-3.8,0.7C8.7,5.5,7.8,6,6.9,6.9C6,7.8,5.5,8.7,5.1,9.7c-0.4,1-0.6,2.1-0.7,3.8c-0.1,1.7-0.1,2.2-0.1,6.5s0,4.8,0.1,6.5c0,1.6,0.3,2.8,0.7,3.8c0.4,1,0.9,1.9,1.8,2.8c0.9,0.9,1.7,1.4,2.8,1.8c1,0.4,2.1,0.6,3.8,0.7c1.6,0.1,2.2,0.1,6.5,0.1s4.8,0,6.5-0.1c1.6-0.1,2.9-0.3,3.8-0.7c1-0.4,1.9-0.9,2.8-1.8c0.9-0.9,1.4-1.7,1.8-2.8c0.4-1,0.6-2.1,0.7-3.8c0.1-1.6,0.1-2.2,0.1-6.5s0-4.8-0.1-6.5c-0.1-1.6-0.3-2.9-0.7-3.8c-0.4-1-0.9-1.9-1.8-2.8c-0.9-0.9-1.7-1.4-2.8-1.8c-1-0.4-2.1-0.6-3.8-0.7C24.8,4.3,24.3,4.3,20,4.3z"/><path d="M20,11.9c-4.5,0-8.1,3.7-8.1,8.1s3.7,8.1,8.1,8.1s8.1-3.7,8.1-8.1S24.5,11.9,20,11.9z M20,25.2c-2.9,0-5.2-2.3-5.2-5.2s2.3-5.2,5.2-5.2s5.2,2.3,5.2,5.2S22.9,25.2,20,25.2z"/><path d="M30.6,11.6c0,1-0.8,1.9-1.9,1.9c-1,0-1.9-0.8-1.9-1.9s0.8-1.9,1.9-1.9C29.8,9.7,30.6,10.5,30.6,11.6z"/></symbol>
+  <symbol id="s-facebook" viewBox="0 0 40 40"><path d="M27.2,4.7v4.9h-2.9c-1.1,0-1.8,0.2-2.1,0.6c-0.4,0.5-0.6,1.1-0.6,2v3.5H27l-0.7,5.4h-4.7v14H16v-14h-4.7v-5.4H16v-4.1c0-2.3,0.6-4.1,1.9-5.3s2.9-1.9,5.2-1.9C24.8,4.4,26.2,4.5,27.2,4.7L27.2,4.7z"/></symbol>
+  <symbol id="s-tiktok" viewBox="0 0 40 40"><path d="M36.1,11.7v5c-3.3,0-6.3-1-8.8-2.8v12.9c0,6.5-5.2,11.7-11.7,11.7c-2.4,0-4.6-0.7-6.5-2c-3.1-2.1-5.2-5.7-5.2-9.7c0-6.5,5.2-11.7,11.7-11.7c0.5,0,1.1,0,1.6,0.1v6.4c-0.5-0.2-1.1-0.3-1.6-0.3c-2.9,0-5.3,2.4-5.3,5.4c0,2.1,1.2,3.9,2.9,4.8c0.7,0.4,1.5,0.6,2.4,0.6c2.9,0,5.3-2.4,5.3-5.3V1.5h6.3v0.8c0,0.2,0.1,0.5,0.1,0.7c0.4,2.5,1.9,4.7,4,6c1.4,0.9,3,1.3,4.7,1.3V11.7"/></symbol>
+  <symbol id="s-yelp" viewBox="0 0 40 40"><path d="M20.1,27.2v2.5c0,3.9-0.1,5.9-0.1,6.1c-0.2,0.4-0.5,0.7-1,0.8c-0.7,0.1-1.9-0.1-3.6-0.8s-2.8-1.2-3.3-1.8c-0.2-0.2-0.3-0.4-0.3-0.7c0-0.2,0-0.3,0.1-0.5c0.1-0.1,0.3-0.4,0.7-0.9c0.4-0.5,1.6-1.9,3.6-4.3c0,0,0.4-0.5,1.2-1.4c0.2-0.3,0.5-0.4,0.8-0.5s0.7-0.1,1,0.1c0.3,0.1,0.6,0.3,0.8,0.6C20,26.6,20.1,26.9,20.1,27.2z M17.1,22.1c0,0.7-0.4,1.2-1,1.4l-2.4,0.8C10,25.5,8,26.1,7.8,26.1c-0.5,0-0.8-0.3-1.1-0.7c-0.2-0.3-0.3-0.8-0.3-1.5c-0.1-1-0.1-2.1,0-3.3c0.1-1.2,0.3-2,0.6-2.5c0.3-0.5,0.7-0.7,1.1-0.6c0.2,0,1.5,0.5,4.1,1.5c0.9,0.4,1.7,0.7,2.3,0.9l1.7,0.7c0.3,0.1,0.5,0.3,0.7,0.6C17,21.5,17.1,21.8,17.1,22.1z M33.7,28.1c-0.1,0.7-0.7,1.8-1.8,3.2c-1.1,1.4-2,2.3-2.7,2.5c-0.5,0.2-0.9,0.1-1.3-0.1c-0.2-0.1-1.4-2.1-3.7-5.8l-0.9-1.5C23,26.2,23,25.8,23,25.5c0-0.3,0.2-0.6,0.4-0.9c0.5-0.6,1-0.7,1.7-0.5c0,0,0.8,0.3,2.4,0.8c2.7,0.9,4.3,1.4,4.9,1.6c0.5,0.2,0.8,0.3,0.9,0.4C33.6,27.2,33.8,27.6,33.7,28.1z M20.2,15.4c0.1,1.4-0.3,2.2-1.1,2.4c-0.8,0.2-1.5-0.2-2.3-1.4l-7.6-12C9.1,4,9.3,3.6,9.6,3.2c0.5-0.6,1.9-1.2,4.2-1.8s3.7-0.8,4.5-0.6c0.5,0.1,0.9,0.4,1,0.9c0,0.2,0.2,2.3,0.4,6.1C20,11.6,20.1,14.2,20.2,15.4z M33.5,17.6c0,0.5-0.1,0.9-0.5,1.2c-0.2,0.1-2.4,0.7-6.6,1.7c-0.9,0.2-1.5,0.4-1.8,0.5c-0.3,0.1-0.6,0.1-0.9-0.1c-0.3-0.1-0.6-0.3-0.7-0.6c-0.4-0.6-0.4-1.2,0-1.7c0,0,0.5-0.7,1.5-2c1.7-2.3,2.7-3.7,3-4.1c0.3-0.4,0.6-0.7,0.7-0.8c0.4-0.3,0.8-0.3,1.3,0c0.6,0.3,1.5,1.2,2.5,2.7C32.9,15.6,33.4,16.8,33.5,17.6z"/></symbol>
+  <symbol id="s-google" viewBox="0 0 40 40"><path d="M35,20.5c0,2.9-0.6,5.5-1.8,7.7c-1.2,2.2-2.9,4-5.1,5.2c-2.2,1.2-4.8,2-7.7,2c-2.1,0-4-0.4-6-1.2c-2-0.9-3.5-1.8-4.9-3.3c-1.3-1.5-2.4-2.9-3.3-4.9C5.4,24.1,5,22.1,5,20s0.4-4,1.2-6S8,10.5,9.5,9.1s2.9-2.4,4.9-3.3c1.8-0.9,3.9-1.2,6-1.2c3.9,0,7.3,1.3,10.2,4l-4.1,4c-1.6-1.6-3.7-2.3-6.1-2.3c-1.7,0-3.3,0.5-4.8,1.3c-1.5,0.9-2.6,2.1-3.4,3.5s-1.2,3-1.2,4.9c0,1.8,0.4,3.4,1.2,4.9s2,2.7,3.4,3.5c1.5,0.9,3,1.3,4.8,1.3c1.1,0,2.2-0.1,3.2-0.5c1-0.4,1.7-0.7,2.4-1.2c0.6-0.5,1.2-1,1.6-1.6c0.5-0.6,0.9-1.2,1-1.7c0.2-0.5,0.4-1.1,0.5-1.6h-8.7V18h14.4C34.9,18.8,35,19.6,35,20.5z"/></symbol>
+  <symbol id="s-feedback" viewBox="0 0 40 40"><path d="M23.7,29.2c-0.2-0.2-0.5-0.3-0.8-0.3h-6.5c-0.3,0-0.5,0.1-0.8,0.3c-0.2,0.2-0.3,0.5-0.3,0.8v6.5c0,0.3,0.1,0.5,0.3,0.8c0.2,0.2,0.5,0.3,0.8,0.3H23c0.3,0,0.5-0.1,0.8-0.3c0.2-0.2,0.3-0.5,0.3-0.8v-6.5C24.1,29.6,24,29.4,23.7,29.2z M31.6,9.3c-0.7-1.4-1.7-2.5-2.9-3.5c-1.2-0.9-2.5-1.7-4-2.3s-2.9-0.8-4.4-0.8c-5.5,0-9.7,2.4-12.6,7.2c-0.1,0.2-0.2,0.5-0.1,0.8c0,0.3,0.2,0.5,0.4,0.7l4.5,3.4c0.2,0.1,0.5,0.2,0.7,0.2c0.3,0,0.6-0.1,0.8-0.4c1.3-1.6,2.3-2.7,2.9-3.1c0.8-0.5,1.8-0.8,2.9-0.8c1.1,0,2.1,0.3,2.9,0.9c0.8,0.6,1.3,1.3,1.3,2c0,0.9-0.2,1.5-0.7,2.1s-1.2,1-2.3,1.5c-1.4,0.6-2.7,1.6-3.9,3s-1.8,2.8-1.8,4.3v1.2c0,0.3,0.1,0.7,0.3,1c0.2,0.3,0.4,0.5,0.7,0.5h6.5c0.3,0,0.5-0.1,0.8-0.4c0.2-0.3,0.3-0.6,0.3-0.9c0-0.5,0.2-1.1,0.7-1.8c0.5-0.8,1.1-1.4,1.9-1.8c0.7-0.4,1.3-0.7,1.7-1c0.4-0.2,0.9-0.6,1.6-1.2c0.6-0.5,1.1-1.1,1.5-1.6c0.4-0.5,0.7-1.2,1-2.1c0.3-0.9,0.4-1.8,0.4-2.8C32.7,12.1,32.3,10.6,31.6,9.3z"/></symbol>
+</svg>
 
 <header>
   <div class="wrap bar">
@@ -165,6 +238,7 @@
       <ul>
         <li class="hide-sm"><a href="#top">Home</a></li>
         <li><a href="#learn">Learn More</a></li>
+        <li class="hide-sm"><a href="#first-visit">First Visit</a></li>
         <li><a class="cta" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -173,13 +247,22 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Biomimetic Dentistry · Dana Point, CA</p>
-      <h1>Do you want to keep your teeth and avoid future problems?</h1>
-      <p class="lead">Work with the dentist who has helped thousands of patients do just that.</p>
-      <div class="btns">
-        <a class="btn btn-light" href="#contact">Yes! Save My Teeth!</a>
-        <a class="btn btn-ghost" href="#learn">Learn more</a>
+    <div class="wrap hero-grid">
+      <div class="hero-title">
+        <p class="eyebrow">Biomimetic Dentistry · Dana Point, CA</p>
+        <h1>Do you want to keep your teeth and avoid future problems?</h1>
+      </div>
+      <!-- Upload the photo to the repo as dr-oberry.jpg (standing portrait). If it's missing, this block hides itself. -->
+      <figure class="hero-photo">
+        <img src="dr-oberry.jpg" alt="Dr. Shawn O'Berry, DDS" fetchpriority="high" onerror="this.parentNode.remove()">
+        <figcaption><b>Dr. Shawn O'Berry, DDS</b>20+ years of tooth-saving dentistry</figcaption>
+      </figure>
+      <div class="hero-copy">
+        <p class="lead">Work with the dentist who has helped thousands of patients do just that.</p>
+        <div class="btns">
+          <a class="btn btn-light" href="#contact">Yes! Save My Teeth!</a>
+          <a class="btn btn-ghost" href="#learn">Learn more</a>
+        </div>
       </div>
     </div>
   </section>
@@ -189,9 +272,9 @@
       <h2>What is biomimetic dentistry?</h2>
       <p>And how is it different from what other dentists do? The answers may surprise you.</p>
       <div class="chapters">
-        <a href="#problem">The Problem<span>13 cards</span></a>
-        <a href="#answers">The Answers<span>12 cards</span></a>
-        <a href="#solution">Your Solution<span>8 cards</span></a>
+        <a href="#problem">The Problem<span data-chapter="problem"></span></a>
+        <a href="#answers">The Answers<span data-chapter="answers"></span></a>
+        <a href="#solution">Your Solution<span data-chapter="solution"></span></a>
       </div>
     </div>
   </section>
@@ -199,22 +282,22 @@
   <!-- ============ THE PROBLEM ============ -->
   <section class="deck-section problem" id="problem">
     <div class="wrap">
-      <div class="deck" data-deck>
+      <div class="deck" data-deck="problem">
         <div class="deck-head">
           <div><p class="deck-label">Section 1</p><h2>The Problem</h2></div>
-          <div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div>
+          <div class="head-right"><span class="count" data-count></span><div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div></div>
         </div>
-        <div class="progress"><ol class="dots" data-dots aria-label="Card progress"></ol><span class="count" data-count></span></div>
+        <ol class="dots" data-dots aria-label="Card progress"></ol>
         <div class="track" data-track aria-roledescription="carousel" aria-label="The Problem">
 
-          <article class="card">
+          <article class="card" data-id="problem-1">
             <span class="part">Part 1 · The Twenty-Thousand-Dollar Question</span>
             <h3>What should you do about a cavity?</h3>
-            <h4>Introduction</h4>
             <p>Deciding what to do with a cavity is not just a small decision made in the dental chair.</p>
             <p>It is a decision that will stay with you for the rest of your life.</p>
             <p>You are forced off the road of being cavity-free and have to choose a different path.</p>
             <p>As you look around there are several roads you can follow. There are reasons posted as to why one road may be better than another.</p>
+            <hr class="split" data-id="problem-1b">
             <p>But the problem is none of them tell you where the roads lead.</p>
             <p>If you put your trust in the road, your destination may be very different from what you wanted.</p>
             <p>That's what makes this information different. It talks about the destination.</p>
@@ -226,12 +309,13 @@
             <p>This information will help you see where each road leads. Which will empower you to make well informed decisions.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-2">
             <span class="part">Part 1 · Quick Reference</span>
             <h3>About Cavities</h3>
             <h4>What is a cavity?</h4>
             <p>A hole or void in a tooth caused by bacteria.</p>
             <p>Bacteria in the mouth feed on sugars left over from food. They metabolize the sugar and excrete acid. Acid dissolves tooth structure. As tooth structure is lost, it forms a cavity.</p>
+            <hr class="split" data-id="problem-2b">
             <h4>Why are cavities bad?</h4>
             <p>A cavity weakens a tooth in two different ways.</p>
             <ol>
@@ -240,7 +324,7 @@
             </ol>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-3">
             <span class="part">Part 1 · Option #1</span>
             <h3>Do Nothing</h3>
             <p>If you do nothing different, the cavity will get bigger.</p>
@@ -248,6 +332,7 @@
             <p>This continues until bacteria reach the pulp, or nerve, of the tooth. Now bacteria have direct access to the inside of your body.</p>
             <p>Your body does its best to fight off the bacteria. But occasionally this bacterial invasion can lead to serious infection or even death.</p>
             <p>Of the person. Not just the tooth.</p>
+            <hr class="split" data-id="problem-3b">
             <dl class="callout">
               <dt>Destination</dt><dd>Early death. Tooth loss. Or both.</dd>
               <dt>Note about the journey</dt><dd>Cavities do not always hurt, even when they get big. Abscesses don't always hurt either. But there is a high chance that somewhere along the way, there is going to be a lot of pain.</dd>
@@ -256,16 +341,18 @@
             <p><em>The author does not recommend this option. For anyone.</em></p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-4">
             <span class="part">Part 1 · Option #2</span>
             <h3>Change Habits—with or Without Supplements</h3>
             <p>Changing habits may slow down how fast the cavity grows. So this isn't a bad place to start.</p>
             <p>But how much does it help?</p>
             <p>In theory, it might be possible to slow down the cavity so much that we could say it has stopped. The extreme measures you would have to take would probably impact your quality of life.</p>
             <p>But this path only stops more tooth material from dissolving. It does not improve the integrity of the tooth.</p>
+            <hr class="split" data-id="problem-4b">
             <p>Supplementation may help strengthen the remaining tooth material. But it does not return the tooth to its original strength.</p>
             <p>Think of a support beam for a bridge. If a portion of the beam is taken away, it doesn't matter how strong you make the beam. It's still too short. The bridge remains compromised.</p>
             <p>This problem can also be compensated for by changing habits. If you don't ever use your teeth for chewing and biting, they don't need to be strong. But again, this would probably impact your quality of life.</p>
+            <hr class="split" data-id="problem-4c">
             <dl class="callout">
               <dt>Destination</dt><dd>The same as doing nothing—just not as quickly.</dd>
               <dt>Note about the journey</dt><dd>In theory, you may be able to keep your teeth. But the impact on your quality of life is so great that most people don't want to make the trade.</dd>
@@ -273,7 +360,7 @@
             </dl>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-5">
             <span class="part">Part 1 · Option #3</span>
             <h3>Traditional Dentistry</h3>
             <p>Fillings and crowns. This is what many people are used to.</p>
@@ -283,6 +370,7 @@
               <li>They don't last long. They last years, not decades.</li>
               <li>And when they fail, they fail in a way that further damages the tooth.</li>
             </ul>
+            <hr class="split" data-id="problem-5b">
             <p>It's called the <strong>Tooth Cycle of Death</strong>.</p>
             <ol class="cycle">
               <li>Small fillings become bigger fillings.</li>
@@ -291,6 +379,7 @@
               <li>Over and over again until there is no more natural tooth.</li>
               <li>The tooth comes out and a dental implant goes in.</li>
             </ol>
+            <hr class="split" data-id="problem-5c">
             <dl class="callout">
               <dt>Destination</dt><dd>Lose time, money, and tooth.</dd>
               <dt>Note about the journey</dt><dd>Usually, the cheaper and faster the dentistry, the sooner it fails—and the Tooth Cycle of Death speeds up.</dd>
@@ -298,19 +387,20 @@
             </dl>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-6">
             <span class="part">Part 1 · Summary</span>
             <h3>There you have it</h3>
             <p>The three most common options people have.</p>
             <p>All of them are expensive. And if you live long enough, they all lead to tooth loss.</p>
             <p>Almost every dental practice in America will mix and mingle these options into its philosophy on how to treat teeth. But in the end, these are the only options they offer.</p>
+            <hr class="split" data-id="problem-6b">
             <p>Being able to regrow tooth structure on an already damaged tooth would be the ultimate solution. But there are still major hurdles to overcome before that can happen.</p>
             <p>Scientists are working on regrowing teeth. But again, this would mean losing a tooth first and then regrowing it. That sounds better than an implant, but still not as good as keeping your original tooth.</p>
             <p>Too bad there isn't another solution to the problem.</p>
             <p class="big">…or is there? Have you heard of <strong>biomimetic dentistry</strong>?</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-7">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>How Did We Get Here?</h3>
             <p class="sub">How a system built to repair teeth gradually became a cycle of repeated treatment.</p>
@@ -322,41 +412,45 @@
             <p class="big">The system slowly changed.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-8">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>It Started With a Choice</h3>
             <p>Go back several decades.</p>
             <p>Dentists had different ways to repair damaged teeth.</p>
             <p>Some methods were excellent. They preserved more of the tooth and could last a very long time.</p>
             <p>But excellent dentistry was often difficult. It took more time, more skill, and sometimes more expensive materials.</p>
+            <hr class="split" data-id="problem-8b">
             <p>There were also other ways to fix teeth. They weren't necessarily as good or didn't last as long. But they were faster, simpler, and easier to provide.</p>
             <p>For a long time, patients had a choice between the two.</p>
             <p class="big">Then something changed.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-9">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>Dental Insurance Arrived</h3>
             <p>Dental insurance sounded like a great idea: help people pay for dental care. And it can still be very useful.</p>
             <p>But insurance companies had to decide what they were willing to pay for.</p>
             <p>They didn't necessarily pay for the best possible treatment. They paid for treatments that met their standards at a price they were willing to pay.</p>
             <p>That created a problem.</p>
+            <hr class="split" data-id="problem-9b">
             <p>The harder treatment might be better for the tooth. But insurance might only pay for the easier treatment.</p>
             <p>Now the dentist who wanted to provide something better had an even harder job. They had to explain why. They had to educate the patient and convince them that the better option was worth paying for.</p>
             <p>In other words, doing the best thing became even harder. Doing the easier thing became easier.</p>
             <p>And soon, many dentists stopped offering the more difficult option.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-10">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>Then the Materials Changed</h3>
             <p>Dentistry changed again as new materials became popular.</p>
             <p>Tooth-colored restorations were preferred far more than their metal counterparts. But the way they were initially used came with a price.</p>
             <p>To make restorations stay in the tooth, dentists often had to remove additional healthy tooth structure.</p>
             <p>That may seem like a small difference. It isn't.</p>
+            <hr class="split" data-id="problem-10b">
             <p>Your natural tooth is something you can never replace.</p>
             <p>The more tooth structure that is removed, the weaker the tooth becomes. That makes it more prone to fracture. It can also increase the chance that the tooth will eventually need a root canal.</p>
             <p>And although tooth-colored restorations looked nice, early techniques did not always seal or hold up as well as hoped.</p>
+            <hr class="split" data-id="problem-10c">
             <p>All these factors helped create what we call the <strong>Tooth Cycle of Death</strong>.</p>
             <ol class="cycle">
               <li>A small filling becomes a larger filling.</li>
@@ -367,7 +461,7 @@
             </ol>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-11">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>But We Got Used to It</h3>
             <p>This didn't happen overnight.</p>
@@ -381,22 +475,24 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-12">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>Then Dentistry Became a Commodity</h3>
             <p>As dentistry became more standardized, it became easier to sell it like other products and services.</p>
             <p>A filling was a filling. A crown was a crown. A dentist was a dentist.</p>
             <p>The biggest differences appeared to be price, convenience, insurance coverage, location, and how quickly you could get an appointment.</p>
+            <hr class="split" data-id="problem-12b">
             <p>Large dental companies recognized the opportunity. If dentistry could be standardized, it could also be scaled.</p>
             <p>Systems could be created to maximize insurance reimbursement. Dentists could be trained to perform the same procedures in the same way. More procedures could be completed in less time.</p>
             <p>That can make a dental business very efficient and very profitable. The business of dentistry recognizes this and tries to maximize it.</p>
+            <hr class="split" data-id="problem-12c">
             <p>The more often the business can work on a tooth, the more profitable that tooth becomes. The faster a tooth moves through the cycle of death, the more revenue it can generate.</p>
             <p>So while the people working in a dental office may genuinely want to help—and may truly believe they are helping—the business sees things differently.</p>
             <p>The business does not make money by preventing treatment. It makes money by doing treatment.</p>
             <p>And the more treatment a patient needs over a lifetime, the more valuable that patient becomes to the business.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="problem-13">
             <span class="part">Part 2 · How Did We Get Here?</span>
             <h3>And Here We Are</h3>
             <p>None of this means dentists are bad people.</p>
@@ -404,6 +500,7 @@
             <p>The problem is bigger than any individual dentist. The problem is the way we have learned to think about repairing teeth.</p>
             <p>We have become very used to simply fixing what breaks. Which means we are caught in the cycle.</p>
             <p>And because that cycle happens over many years, it doesn't look like failure. It just looks like dentistry.</p>
+            <hr class="split" data-id="problem-13b">
             <p>But maybe we should ask a different question.</p>
             <blockquote>Instead of asking: "What does this tooth need today?"</blockquote>
             <blockquote>Maybe we should ask: "What gives this tooth the best chance of still being here 30 or 40 years from now?"</blockquote>
@@ -421,15 +518,15 @@
   <!-- ============ THE ANSWERS ============ -->
   <section class="deck-section" id="answers">
     <div class="wrap">
-      <div class="deck" data-deck>
+      <div class="deck" data-deck="answers">
         <div class="deck-head">
           <div><p class="deck-label">Section 2</p><h2>The Answers</h2></div>
-          <div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div>
+          <div class="head-right"><span class="count" data-count></span><div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div></div>
         </div>
-        <div class="progress"><ol class="dots" data-dots aria-label="Card progress"></ol><span class="count" data-count></span></div>
+        <ol class="dots" data-dots aria-label="Card progress"></ol>
         <div class="track" data-track aria-roledescription="carousel" aria-label="The Answers">
 
-          <article class="card">
+          <article class="card" data-id="answers-1">
             <span class="part">Part 1 · Think Like a Structural Engineer</span>
             <h3>Think Like a Structural Engineer</h3>
             <p>When dental work fails, we usually ask: "How do we repair it?"</p>
@@ -443,7 +540,7 @@
             <p>If we want to stop the Tooth Cycle of Death, we must understand what keeps it moving.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-2">
             <span class="part">Part 1 · Think Like a Structural Engineer</span>
             <h3>Consider a Bridge</h3>
             <p>Imagine that a crack appears in a bridge.</p>
@@ -455,12 +552,13 @@
               <li>How much of the original structure is still sound?</li>
               <li>And how can the repair prevent another failure?</li>
             </ul>
+            <hr class="split" data-id="answers-2b">
             <p>The goal would not be to simply fill the crack.</p>
             <p>The goal would be to restore the structure while preserving as much of the original bridge as possible.</p>
             <p class="big">A tooth should be approached the same way.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-3">
             <span class="part">Part 1 · Think Like a Structural Engineer</span>
             <h3>A Tooth Is a Living Structure</h3>
             <p>A tooth may look like a solid block, but it is not.</p>
@@ -471,6 +569,7 @@
               <li>Its shape helps direct chewing forces.</li>
             </ul>
             <p>And the more natural tooth structure it retains, the better it can manage those forces.</p>
+            <hr class="split" data-id="answers-3b">
             <p>When part of the tooth is removed, the remaining structure must carry more of the load. Remove too much, and the tooth becomes weaker.</p>
             <p>That means repairing a tooth is not simply a matter of filling a hole. <strong>It is an engineering problem.</strong></p>
             <ul>
@@ -481,7 +580,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-4">
             <span class="part">Part 1 · Think Like a Structural Engineer</span>
             <h3>Understand Before You Repair</h3>
             <p>A broken filling is not merely an old filling that needs to be replaced. It is evidence that something failed.</p>
@@ -491,7 +590,7 @@
             <p class="big">That is where a different kind of dentistry begins.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-5">
             <span class="part">Part 2 · The Tooth Comes Before the Procedure</span>
             <h3>The Tooth Comes Before the Procedure</h3>
             <p>Traditional dentistry often begins by choosing a procedure:</p>
@@ -504,12 +603,13 @@
               <li>Small filling becomes a larger filling.</li>
               <li>Larger filling becomes a crown, etc.</li>
             </ul>
+            <hr class="split" data-id="answers-5b">
             <p>Each procedure may solve the immediate problem. But each one can also remove more of the natural structure the tooth depends on.</p>
             <p>That creates a strange situation:</p>
             <blockquote>We remove more of the tooth to make the repair stronger. But in doing so, we may make the tooth itself weaker.</blockquote>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-6">
             <span class="part">Part 2 · The Tooth Comes Before the Procedure</span>
             <h3>Begin With the Tooth</h3>
             <p>A different approach does not begin by choosing between a filling and a crown. It begins by understanding the tooth.</p>
@@ -521,6 +621,7 @@
               <li>What forces are acting on it?</li>
               <li>And what will give this tooth the best chance of surviving?</li>
             </ul>
+            <hr class="split" data-id="answers-6b">
             <p>Only after answering those questions do we decide how to repair it.</p>
             <p>Sometimes the answer may be similar to what traditional dentistry would recommend. Sometimes it may be very different.</p>
             <p>But the decision is now being made around the tooth—not around a predetermined procedure.</p>
@@ -528,7 +629,7 @@
             <p class="big">The tooth comes first. The procedure comes second.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-7">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>Fillings and Crowns No More?</h3>
             <p>For years, dentistry has placed restorations into two main categories: fillings and crowns.</p>
@@ -540,7 +641,7 @@
             <blockquote>"How can we repair this tooth while preserving as much of it as possible?"</blockquote>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-8">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>What Does Biomimetic Mean?</h3>
             <p>Biomimetic means to imitate life.</p>
@@ -551,7 +652,7 @@
             <p class="big">What matters is how the restoration and the tooth work together.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-9">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>The Tooth Determines the Restoration</h3>
             <p>Traditional crowns require the tooth to be cut into a specific shape.</p>
@@ -562,24 +663,26 @@
             <p>A larger repair does not automatically mean the entire tooth must be cut down.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-10">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>Control the Stress</h3>
             <p>Teeth are exposed to pressure every time we bite. They also flex or bend slightly.</p>
             <p>If a restoration is too rigid, poorly shaped, or not properly bonded, those forces can cause the repair to separate or the tooth to crack.</p>
             <p>Biomimetic dentistry controls these stresses before they create another failure.</p>
+            <hr class="split" data-id="answers-10b">
             <h4>Maximize the Bond</h4>
             <p>Traditional fillings and crowns often depend on the shape of the tooth to hold them in place. That is one reason healthy tooth structure gets removed.</p>
             <p>Biomimetic restorations rely more heavily on bonding.</p>
             <p>A strong bond helps connect the restoration to the remaining tooth so they can function together.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-11">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>Protect the Tooth</h3>
             <p>Natural tooth structure is something we can never replace. Once it is drilled away, it is gone.</p>
             <p>The goal is to remove what is damaged, preserve what is healthy, and strengthen what remains.</p>
             <p>The more tooth we save today, the more tooth we still have tomorrow.</p>
+            <hr class="split" data-id="answers-11b">
             <h4>Act Like a Tooth</h4>
             <p>A successful restoration should do more than look like a tooth. It should act like one.</p>
             <ul>
@@ -592,7 +695,7 @@
             <p>The materials may look similar. The thinking, design, and process are very different.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="answers-12">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>Two Different Questions</h3>
             <blockquote>Traditional dentistry asks: "Does this tooth need a filling or a crown?"</blockquote>
@@ -616,17 +719,16 @@
   <!-- ============ YOUR SOLUTION ============ -->
   <section class="deck-section" id="solution">
     <div class="wrap">
-      <div class="deck" data-deck>
+      <div class="deck" data-deck="solution">
         <div class="deck-head">
           <div><p class="deck-label">Section 3</p><h2>Your Solution</h2></div>
-          <div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div>
+          <div class="head-right"><span class="count" data-count></span><div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div></div>
         </div>
-        <div class="progress"><ol class="dots" data-dots aria-label="Card progress"></ol><span class="count" data-count></span></div>
+        <ol class="dots" data-dots aria-label="Card progress"></ol>
         <div class="track" data-track aria-roledescription="carousel" aria-label="Your Solution">
 
-          <article class="card">
+          <article class="card" data-id="solution-1">
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
-            <img class="portrait" src="dr-oberry.jpg" alt="Dr. Shawn O'Berry" loading="lazy" onerror="this.remove()">
             <h3>Where Do You Find This Kind of Dentistry?</h3>
             <p>Knowing there is a better way to repair teeth is one thing.</p>
             <p>Finding a dentist who practices that way is another.</p>
@@ -636,29 +738,35 @@
             <p class="big">Do what is best for the tooth.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-2">
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
-            <h3>More Than Biomimetic Dentistry</h3>
-            <p>Biomimetic dentistry is an important part of what I do.</p>
-            <p>But saving teeth requires more than placing better restorations. It requires looking at the whole picture.</p>
-            <ol class="pyramid" aria-label="The Pyramid of No Dental Problems, from the foundation up">
-              <li>1. Healthy gums</li>
-              <li>2. Protection from decay and other chemical damage</li>
-              <li>3. Protection from wear, cracks, and other physical damage</li>
-              <li>4. Biomimetic restorations when a tooth needs repair</li>
-              <li>5. Cosmetic treatment only when you want it</li>
-            </ol>
+            <h3>The Pyramid of No Dental Problems</h3>
+            <p>Biomimetic dentistry is an important part of what I do. But saving teeth requires more than placing better restorations. It requires looking at the whole picture.</p>
+            <div class="pyr" role="list" aria-label="The Pyramid of No Dental Problems, top to bottom">
+              <div class="tier t5" role="listitem"><span class="num">5</span>
+                <div class="tooth">
+                  <span class="tooth-art"><svg viewBox="178 184 732 833" aria-hidden="true"><path fill-rule="evenodd" fill="#FFFCF5" d="M 834.1 313.4 C 807.6 270.2 769.6 242.1 726.4 239.6 C 717.2 239.1 708.3 239.7 699.6 241.3 C 690.6 243.0 681.8 245.8 673.1 249.7 L 672.6 249.9 C 667.3 252.3 662.1 255.1 657.1 258.1 C 652.0 261.3 646.8 264.9 641.6 269.1 L 641.2 269.4 L 640.2 270.0 C 624.9 279.5 612.4 287.1 601.4 292.7 C 601.4 292.7 507.2 355.3 473.4 339.6 C 439.7 323.9 474.2 315.6 479.4 318.9 C 498.5 331.0 524.8 315.9 546.1 303.0 C 526.9 298.3 507.6 284.1 476.7 259.4 L 475.9 258.8 L 475.6 258.5 C 471.6 254.5 467.6 251.0 463.7 247.8 C 459.7 244.6 455.7 241.7 451.6 239.0 L 451.2 238.8 C 442.6 233.3 433.6 229.0 424.1 225.8 C 415.1 222.8 405.6 221.0 395.9 220.4 C 348.7 217.7 311.5 239.7 283.9 274.4 C 249.1 318.3 229.4 381.9 224.0 442.5 C 212.6 572.4 235.8 611.0 280.6 679.8 C 288.8 692.5 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 788.7 731.7 834.4 640.6 857.6 568.3 C 865.8 542.8 871.1 514.8 872.8 485.3 C 876.6 419.1 861.6 358.2 834.1 313.4 Z M 558.3 832.3 Z M 601.4 292.7 L 601.4 292.7 "/><path fill-rule="evenodd" fill="#F0E5D1" d="M 550.5 749.4 C 494.9 761.4 444.8 805.8 398.3 785.4 C 357.8 767.7 279.0 656.7 222.6 576.2 C 226.8 614.2 248.1 649.3 272.0 686.0 C 280.3 698.7 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 736.8 905.8 684.3 903.1 658.3 790.9 C 644.5 731.4 620.3 734.5 550.5 749.4 Z M 558.3 832.3 L 558.3 832.3 "/><path fill-rule="evenodd" fill="#D8C6A6" d="M 601.4 292.7 C 601.4 292.7 507.2 355.3 473.4 339.6 C 439.7 323.9 474.2 315.6 479.4 318.9 C 498.5 331.0 524.8 315.9 546.1 303.0 C 526.9 298.3 507.6 284.1 476.7 259.4 L 475.9 258.8 L 475.6 258.5 C 471.6 254.5 467.6 251.0 463.7 247.8 C 459.7 244.6 455.7 241.7 451.6 239.0 L 451.2 238.8 C 442.6 233.3 433.6 229.0 424.1 225.8 C 415.1 222.8 405.6 221.0 395.9 220.4 C 348.7 217.7 311.5 239.7 283.9 274.4 C 249.1 318.3 229.4 381.9 224.0 442.5 C 212.6 572.4 235.8 611.0 280.6 679.8 C 288.8 692.5 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 788.7 731.7 834.4 640.6 857.6 568.3 C 865.8 542.8 871.1 514.8 872.8 485.3 C 876.6 419.1 861.6 358.2 834.1 313.4 C 807.6 270.2 769.6 242.1 726.4 239.6 C 717.2 239.1 708.3 239.7 699.6 241.3 C 690.6 243.0 681.8 245.8 673.1 249.7 L 672.6 249.9 C 667.3 252.3 662.1 255.1 657.1 258.1 C 652.0 261.3 646.8 264.9 641.6 269.1 L 641.2 269.4 L 640.2 270.0 C 624.9 279.5 612.4 287.1 601.4 292.7 Z M 728.0 212.0 C 780.8 215.1 826.5 248.1 857.7 299.0 C 888.0 348.4 904.6 414.9 900.4 486.9 C 898.6 518.6 892.8 548.9 883.8 576.8 C 860.1 650.6 816.4 731.1 810.2 803.4 C 805.6 855.5 783.8 903.9 755.3 949.6 C 743.0 969.3 728.9 987.4 710.7 997.6 C 690.9 1008.6 667.7 1010.1 639.1 994.6 C 622.5 985.6 619.9 975.1 615.2 955.9 C 612.8 946.2 609.7 933.7 602.8 916.7 C 595.5 898.6 585.5 880.4 574.2 869.3 C 569.9 865.1 565.5 862.1 561.2 860.7 C 557.9 859.6 554.3 859.6 550.5 861.2 C 546.9 862.6 543.1 865.3 539.2 869.4 C 532.5 876.1 526.2 884.9 520.8 895.8 C 516.0 905.6 511.9 917.1 509.2 930.6 C 506.4 944.6 503.0 959.7 498.8 971.9 C 493.5 987.1 486.3 999 476.2 1002.9 C 463.2 1007.9 443.8 1009.1 424.4 1005.0 C 408.1 1001.5 391.3 994.3 377.7 982.4 C 356.0 963.6 343.1 925.2 328.0 880.3 C 321.2 859.9 264.6 705.9 257.4 694.8 C 209.3 620.9 184.3 579.5 196.6 440.2 C 202.3 374.7 224.0 305.5 262.3 257.2 C 295.2 215.8 340.1 189.5 397.5 192.8 C 409.6 193.5 421.4 195.9 432.8 199.6 C 448.6 204.8 454.9 206.5 466.7 216.0 C 471.7 219.2 476.4 222.6 481.0 226.3 C 485.8 230.2 490.4 234.2 494.7 238.5 C 526.4 263.8 543.5 276.3 558.7 277.1 C 573.8 278.0 591.8 267.6 624.8 247.2 C 630.4 242.7 636.4 238.5 642.7 234.7 C 662.1 222.7 672.2 218.4 694.6 214.2 C 705.6 212.1 716.7 211.4 728.0 212.0 "/></svg></span>
+                  <span class="tooth-text"><b>Cosmetic treatment</b>Only when you want it</span>
+                </div>
+              </div>
+              <div class="tier t4" role="listitem"><span class="num">4</span><div class="band"><b>Biomimetic restorations</b><small>When a tooth needs repair</small></div></div>
+              <div class="tier t3" role="listitem"><span class="num">3</span><div class="band"><b>Protection from wear &amp; cracks</b><small>And other physical damage</small></div></div>
+              <div class="tier t2" role="listitem"><span class="num">2</span><div class="band"><b>Protection from decay</b><small>And other chemical damage</small></div></div>
+              <div class="tier t1" role="listitem"><span class="num">1</span><div class="band"><b>Healthy gums</b><small>The foundation</small></div></div>
+            </div>
+            <hr class="split" data-id="solution-2b">
             <p>I call this the <strong>Pyramid of No Dental Problems</strong>.</p>
             <p>Each level supports the one above it.</p>
             <p>If we ignore the foundation, we may repair a tooth without solving the reason it was damaged.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-3">
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
             <h3>My Job Is to Keep You Out of My Chair</h3>
             <p>Dentistry often makes more money when patients need more treatment.</p>
             <p>My goal is the opposite.</p>
             <p>I want to help you understand what is happening, correct the causes, and need as little dentistry as possible in the future.</p>
+            <hr class="split" data-id="solution-3b">
             <p>That means being:</p>
             <div class="values">
               <div><b>Gentle.</b> Treatment should not feel rushed or unnecessarily stressful.</div>
@@ -668,20 +776,21 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-4">
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
             <h3>We Look at It Together</h3>
             <p>You should not have to take a dentist's word for everything.</p>
             <p>I use photographs, X-rays, and a careful examination to show you what I see.</p>
             <p>We look at the evidence together.</p>
             <p>I explain what is healthy, what is damaged, and what may become a problem.</p>
+            <hr class="split" data-id="solution-4b">
             <p>Then we decide what needs attention now, what can wait, and what may only need to be watched.</p>
             <p>This is called <strong>co-diagnosis</strong>.</p>
             <p>You are not being sold a treatment plan.</p>
             <p class="big">You are being given the information needed to make a good decision.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-5">
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
             <h3>Science and Common Sense</h3>
             <p>Good dentistry should make sense.</p>
@@ -694,7 +803,7 @@
             <p class="big">That is science combined with common sense.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-6">
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
             <h3>The Approach</h3>
             <p>Different patients. Different problems. But the same approach:</p>
@@ -707,7 +816,7 @@
             <p class="big">That is what tooth-saving dentistry looks like.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-7">
             <span class="part">Part 2 · What Do You Want From Your Dentist?</span>
             <h3>What Do You Want From Your Dentist?</h3>
             <p>Maybe you want to keep your teeth healthy and looking natural.</p>
@@ -718,7 +827,7 @@
             <p class="big">They are outcomes.</p>
           </article>
 
-          <article class="card">
+          <article class="card" data-id="solution-8">
             <span class="part">Part 2 · What Do You Want From Your Dentist?</span>
             <h3>What Does Success Look Like to You?</h3>
             <ul>
@@ -728,18 +837,36 @@
               <li>Confidence after a difficult experience?</li>
               <li>A dental office where you feel heard, respected, and cared for?</li>
             </ul>
+            <hr class="split" data-id="solution-8b">
             <p>Where you want to end up is personal.</p>
             <p>If you want to keep your teeth and stop worrying that they are destined for bigger problems, call our office.</p>
             <p class="big">That is the future we work toward every day.</p>
-            <div class="btns" style="margin-top:16px">
-              <a class="btn btn-deep" href="#contact">Schedule an Appointment</a>
-              <a class="btn" style="border-color:var(--deep);color:var(--deep)" href="tel:+19494966413">Call (949) 496-6413</a>
+            <div class="btns" style="margin-top:14px">
+              <a class="btn btn-deep" href="#first-visit">What to expect</a>
+              <a class="btn btn-line" href="tel:+19494966413">Call (949) 496-6413</a>
             </div>
           </article>
 
         </div>
         <p class="swipe-hint" data-hint></p>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ FIRST VISIT ============ -->
+  <section class="visit" id="first-visit">
+    <div class="wrap">
+      <p class="deck-label">Your first visit</p>
+      <h2 class="sec-title">What to expect from your first visit and consultation</h2>
+      <p class="intro">No rush, no pressure, no surprises. Here's how getting started works.</p>
+      <ol class="steps-list">
+        <li><b>Reach out</b><p>Send the form below, call, or text. Our team gets back to you during business hours (M–F 8am–5pm) to find a time that works for you.</p></li>
+        <li><b>We call before your visit</b><p>We'll check in ahead of your appointment to confirm and answer any questions, so you know exactly what to expect.</p></li>
+        <li><b>Start with a conversation</b><p>Tell us what's going on, what has happened in the past, and what you want from your dental care. Where you want to end up guides everything else.</p></li>
+        <li><b>A careful, gentle examination</b><p>Photographs, X-rays, and a thorough exam of your gums, teeth and bite, so we understand why problems happen, not just where.</p></li>
+        <li><b>We look at it together</b><p>We show you what we see and explain what's healthy, what's damaged, and what may become a problem. This is co-diagnosis.</p></li>
+        <li><b>A plan you control</b><p>Together we decide what needs attention now, what can wait, and what only needs to be watched. Your choices, your teeth, explained clearly.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -758,6 +885,14 @@
           <li><small>Call</small><a href="tel:+19494966413">(949) 496-6413</a></li>
           <li><small>Text</small><a href="sms:+19493810030">(949) 381-0030</a></li>
           <li><small>Email</small><a href="mailto:oberryfrontoffice@gmail.com">oberryfrontoffice@gmail.com</a></li>
+        </ul>
+        <ul class="socials" aria-label="Follow and review us">
+          <li><a href="https://www.instagram.com/oberrydental/" target="_blank" rel="noopener"><svg><use href="#s-instagram"/></svg>Instagram</a></li>
+          <li><a href="https://www.facebook.com/OBerryDDS/" target="_blank" rel="noopener"><svg><use href="#s-facebook"/></svg>Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@oberrydental?lang=en" target="_blank" rel="noopener"><svg><use href="#s-tiktok"/></svg>TikTok</a></li>
+          <li><a href="https://g.page/r/CS2209CmApflEAg/review?rc" target="_blank" rel="noopener"><svg><use href="#s-google"/></svg>Google review</a></li>
+          <li><a href="https://www.yelp.com/biz/shawn-o-berry-dds-dana-point" target="_blank" rel="noopener"><svg><use href="#s-yelp"/></svg>Yelp</a></li>
+          <li><a href="https://forms.gle/qafCXBjLKiHmADqk7" target="_blank" rel="noopener"><svg><use href="#s-feedback"/></svg>Feedback</a></li>
         </ul>
       </div>
 
@@ -786,8 +921,14 @@
 
 <footer>
   <div class="wrap">
-    <span>Shawn O'Berry DDS · 33493 Del Obispo Street, Dana Point, CA 92629</span>
-    <span><a href="tel:+19494966413">(949) 496-6413</a></span>
+    <span>Shawn O'Berry DDS · 33493 Del Obispo Street, Dana Point, CA 92629 · <a href="tel:+19494966413">(949) 496-6413</a></span>
+    <ul class="socials" aria-label="Social media">
+      <li><a href="https://www.instagram.com/oberrydental/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#s-instagram"/></svg></a></li>
+      <li><a href="https://www.facebook.com/OBerryDDS/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#s-facebook"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@oberrydental?lang=en" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#s-tiktok"/></svg></a></li>
+      <li><a href="https://g.page/r/CS2209CmApflEAg/review?rc" target="_blank" rel="noopener" aria-label="Leave a Google review"><svg><use href="#s-google"/></svg></a></li>
+      <li><a href="https://www.yelp.com/biz/shawn-o-berry-dds-dana-point" target="_blank" rel="noopener" aria-label="Yelp"><svg><use href="#s-yelp"/></svg></a></li>
+    </ul>
   </div>
 </footer>
 
@@ -796,79 +937,155 @@
   <a href="sms:+19493810030">Text</a>
   <a class="primary" href="#contact">Book</a>
 </div>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
 
 <script>
-document.querySelectorAll('[data-deck]').forEach(function(deck){
-  var track = deck.querySelector('[data-track]');
-  var cards = Array.prototype.slice.call(track.children);
-  var dotsEl = deck.querySelector('[data-dots]');
-  var countEl = deck.querySelector('[data-count]');
-  var hintEl = deck.querySelector('[data-hint]');
-  var prev = deck.querySelector('[data-prev]');
-  var next = deck.querySelector('[data-next]');
-  var seen = 0, current = -1, n = cards.length;
+(function(){
+  var MOBILE = window.matchMedia('(max-width: 640px)');
+  var toastEl = document.querySelector('[data-toast]'), toastT;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800); }
 
-  cards.forEach(function(card, i){
-    card.setAttribute('aria-roledescription','card');
-    card.setAttribute('aria-label', (i+1) + ' of ' + n);
-    var li = document.createElement('li');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label','Go to card ' + (i+1));
-    b.addEventListener('click', function(){ go(i); });
-    li.appendChild(b); dotsEl.appendChild(li);
-    // "Next card" link at the bottom of every card except the last
-    if (i < n-1) {
-      var foot = document.createElement('div');
-      foot.className = 'card-foot';
-      foot.innerHTML = '<span>' + (n-1-i) + ' more card' + (n-1-i === 1 ? '' : 's') + '</span>';
-      var nb = document.createElement('button');
-      nb.type = 'button'; nb.className = 'next-link'; nb.innerHTML = 'Next card &#8594;';
-      nb.addEventListener('click', function(){ go(i+1); });
-      foot.appendChild(nb); card.appendChild(foot);
-    }
+  // Optional: if you upload your own vector icons to /icons (gums.svg, decay.svg, cracks.svg, biomimetic.svg, cosmetic.svg), they replace the built-in ones.
+  document.querySelectorAll('[data-icon]').forEach(function(slot){
+    var img = new Image(); img.alt = '';
+    img.onload = function(){ slot.innerHTML = ''; slot.appendChild(img); };
+    img.src = 'icons/' + slot.getAttribute('data-icon') + '.svg';
   });
-  var dots = dotsEl.querySelectorAll('button');
 
-  function go(i){
-    i = Math.max(0, Math.min(n-1, i));
-    track.scrollTo({left: cards[i].offsetLeft - track.offsetLeft - 2, behavior: 'smooth'});
+  function shareCard(card){
+    var url = location.href.split('#')[0] + '#' + card.dataset.id;
+    var title = card.querySelector('h3') ? card.querySelector('h3').textContent : document.title;
+    if (navigator.share) { navigator.share({title: title + ' | Shawn O\'Berry DDS', url: url}).catch(function(){}); return; }
+    var done = function(){ toast('Link copied'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){ prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
   }
-  function update(i){
-    if (i === current) return;
-    current = i; if (i > seen) seen = i;
-    dots.forEach(function(d, k){
-      d.classList.toggle('seen', k <= seen);
-      d.classList.toggle('current', k === i);
-      if (k === i) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current');
+
+  var decks = [];
+  document.querySelectorAll('[data-deck]').forEach(function(deck){
+    var d = { name: deck.getAttribute('data-deck'), deck: deck, track: deck.querySelector('[data-track]'),
+      dotsEl: deck.querySelector('[data-dots]'), countEl: deck.querySelector('[data-count]'), hintEl: deck.querySelector('[data-hint]'),
+      prev: deck.querySelector('[data-prev]'), next: deck.querySelector('[data-next]'), cards: [], dots: [], current: -1, seen: 0, raf: 0 };
+    d.src = d.track.innerHTML;
+    decks.push(d);
+
+    d.prev.addEventListener('click', function(){ go(d, d.current - 1); });
+    d.next.addEventListener('click', function(){ go(d, d.current + 1); });
+    d.track.tabIndex = 0;
+    d.track.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); go(d, d.current + 1); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); go(d, d.current - 1); }
     });
-    countEl.innerHTML = '<b>' + (i+1) + '</b> / ' + n;
-    prev.disabled = i === 0; next.disabled = i === n-1;
-    var left = n-1-i;
-    hintEl.innerHTML = left ? 'Swipe for ' + left + ' more card' + (left === 1 ? '' : 's') + ' <span>&#8594;</span>' : 'You’ve reached the end of this section';
-    track.style.height = cards[i].offsetHeight + 14 + 'px';
-    // keep the top of the card in view after swiping from deep inside a long card
-    var top = deck.getBoundingClientRect().top;
-    if (top < 0 && current !== -1) window.scrollTo({top: window.scrollY + top - 70, behavior: 'smooth'});
-  }
-  function nearest(){
-    var x = track.scrollLeft, best = 0, bd = Infinity;
-    cards.forEach(function(c, k){ var d = Math.abs(c.offsetLeft - track.offsetLeft - x); if (d < bd){ bd = d; best = k; } });
-    return best;
-  }
-  var t;
-  track.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(function(){ update(nearest()); }, 80); }, {passive:true});
-  prev.addEventListener('click', function(){ go(current-1); });
-  next.addEventListener('click', function(){ go(current+1); });
-  track.tabIndex = 0;
-  track.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowRight'){ e.preventDefault(); go(current+1); }
-    if (e.key === 'ArrowLeft'){ e.preventDefault(); go(current-1); }
+    // Live indicator: update on every animation frame while scrolling
+    d.track.addEventListener('scroll', function(){
+      if (!d.raf) d.raf = requestAnimationFrame(function(){ d.raf = 0; setIndex(d, nearest(d)); });
+      clearTimeout(d.settle); d.settle = setTimeout(function(){ settle(d); }, 140);
+    }, {passive:true});
   });
-  window.addEventListener('resize', function(){ track.style.height = cards[current].offsetHeight + 14 + 'px'; });
-  window.addEventListener('load', function(){ track.style.height = cards[current].offsetHeight + 14 + 'px'; });
-  current = -1; update(0);
-});
+
+  function build(d, keepId){
+    d.track.innerHTML = d.src;
+    var cards = Array.prototype.slice.call(d.track.children);
+    if (MOBILE.matches) {
+      var out = [];
+      cards.forEach(function(card){
+        if (!card.querySelector(':scope > hr.split')) { out.push(card); return; }
+        var part = card.querySelector('.part'), h3 = card.querySelector('h3');
+        var cur = document.createElement('article'); cur.className = 'card'; cur.dataset.id = card.dataset.id;
+        Array.prototype.slice.call(card.childNodes).forEach(function(node){
+          if (node.nodeType === 1 && node.matches('hr.split')) {
+            out.push(cur);
+            cur = document.createElement('article'); cur.className = 'card'; cur.dataset.id = node.dataset.id;
+            cur.appendChild(part.cloneNode(true));
+            var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; cur.appendChild(c);
+          } else cur.appendChild(node);
+        });
+        out.push(cur);
+      });
+      d.track.innerHTML = ''; out.forEach(function(c){ d.track.appendChild(c); }); cards = out;
+    }
+    var n = cards.length;
+    d.cards = cards; d.dotsEl.innerHTML = ''; d.current = -1; d.seen = 0;
+    cards.forEach(function(card, i){
+      card.id = card.dataset.id;
+      card.setAttribute('aria-roledescription','card');
+      card.setAttribute('aria-label', (i+1) + ' of ' + n);
+      var sb = document.createElement('button');
+      sb.type = 'button'; sb.className = 'share'; sb.setAttribute('aria-label','Share this card');
+      sb.innerHTML = '<svg aria-hidden="true"><use href="#i-share"/></svg>';
+      sb.addEventListener('click', function(){ shareCard(card); });
+      card.appendChild(sb);
+      if (i < n-1) {
+        var foot = document.createElement('div'); foot.className = 'card-foot';
+        var left = n-1-i;
+        foot.innerHTML = '<span>' + left + ' more card' + (left === 1 ? '' : 's') + '</span>';
+        var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'next-link'; nb.innerHTML = 'Next card &#8594;';
+        nb.addEventListener('click', function(){ go(d, i+1); });
+        foot.appendChild(nb); card.appendChild(foot);
+      }
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label','Go to card ' + (i+1));
+      b.addEventListener('click', function(){ go(d, i); });
+      li.appendChild(b); d.dotsEl.appendChild(li);
+    });
+    d.dots = d.dotsEl.querySelectorAll('button');
+    var label = document.querySelector('[data-chapter="' + d.name + '"]');
+    if (label) label.textContent = n + ' cards';
+    var start = 0;
+    if (keepId) { cards.forEach(function(c, k){ if (c.dataset.id === keepId || c.querySelector('[data-id="' + keepId + '"]')) start = k; }); }
+    d.track.scrollLeft = start ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
+    setIndex(d, start);
+  }
+
+  function step(d){ return d.cards.length > 1 ? d.cards[1].offsetLeft - d.cards[0].offsetLeft : 1; }
+  function nearest(d){ return Math.max(0, Math.min(d.cards.length - 1, Math.round(d.track.scrollLeft / step(d)))); }
+  function go(d, i){
+    i = Math.max(0, Math.min(d.cards.length - 1, i));
+    d.track.scrollTo({left: i * step(d), behavior: 'smooth'});
+  }
+  function setIndex(d, i){
+    if (i === d.current) return;
+    d.current = i; if (i > d.seen) d.seen = i;
+    var n = d.cards.length;
+    for (var k = 0; k < n; k++) {
+      var dot = d.dots[k];
+      dot.className = (k <= d.seen ? 'seen' : '') + (k === i ? ' current' : '');
+      if (k === i) dot.setAttribute('aria-current','step'); else dot.removeAttribute('aria-current');
+    }
+    d.countEl.innerHTML = '<b>' + (i+1) + '</b> / ' + n;
+    d.prev.disabled = i === 0; d.next.disabled = i === n-1;
+    var left = n-1-i;
+    d.hintEl.innerHTML = left ? 'Swipe for ' + left + ' more card' + (left === 1 ? '' : 's') + ' <span>&#8594;</span>' : 'You’ve reached the end of this section';
+    d.track.style.height = d.cards[i].offsetHeight + 14 + 'px';
+  }
+  function settle(d){
+    // after a swipe from deep inside a long card, bring the new card's top into view
+    var top = d.deck.getBoundingClientRect().top;
+    if (top < -40) window.scrollTo({top: window.scrollY + top - 70, behavior: 'smooth'});
+  }
+  function fitHeights(){ decks.forEach(function(d){ if (d.cards[d.current]) d.track.style.height = d.cards[d.current].offsetHeight + 14 + 'px'; }); }
+
+  function openFromHash(){
+    var id = location.hash.slice(1); if (!id) return;
+    decks.forEach(function(d){
+      d.cards.forEach(function(c, k){
+        if (c.dataset.id === id || c.querySelector('[data-id="' + id + '"]')) {
+          d.track.scrollLeft = k * step(d); setIndex(d, k);
+          setTimeout(function(){ d.deck.scrollIntoView({behavior:'auto', block:'start'}); }, 50);
+        }
+      });
+    });
+  }
+
+  decks.forEach(function(d){ build(d); });
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('load', fitHeights);
+  window.addEventListener('resize', fitHeights);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeights);
+  var onChange = function(){ decks.forEach(function(d){ var c = d.cards[d.current]; build(d, c && c.dataset.id); }); };
+  if (MOBILE.addEventListener) MOBILE.addEventListener('change', onChange); else MOBILE.addListener(onChange);
+})();
 </script>
 </body>
 </html>
