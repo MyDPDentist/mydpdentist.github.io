@@ -496,3 +496,18 @@
     100%{filter:brightness(1.081) saturate(1.102) drop-shadow(0 0 6.1px rgba(255,236,200,0.386)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
   }
   @media (prefers-reduced-motion:reduce){ .tier .band, .tier .band::after, .tier .num, .t5 .tooth, .t5 .tooth-sweep{animation:none} }
+
+  /* "Hear it" speaker button */
+  .say{display:inline-grid; place-items:center; vertical-align:super; width:.62em; height:.62em; margin:0 .08em 0 .06em; padding:.08em; border:0; border-radius:50%;
+    background:var(--mist); color:var(--deep); cursor:pointer; line-height:1; font-size:1em; box-sizing:content-box; transition:background .15s, transform .15s}
+  .say svg{width:100%; height:100%; display:block}
+  .say:hover{background:#DDEEE9} .say:active{transform:scale(.92)}
+  .say:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  @media (max-width:640px){ .say{width:.9em; height:.9em; vertical-align:.35em} }
+  .say.playing .w1{animation:sayWave .9s ease-in-out infinite} .say.playing .w2{animation:sayWave .9s ease-in-out .15s infinite}
+  @keyframes sayWave{0%,100%{opacity:.25} 50%{opacity:1}}
+  .poll-btns .say-round{min-width:48px; width:48px; height:48px; padding:12px; vertical-align:middle; margin:0; border:2px solid currentColor; background:#fff; font-size:1rem; box-sizing:border-box}
+  .problem .poll-btns .say-round{color:#8E3033}
+  .poll-btns .say-round:hover{background:#fff4f4}
+  @media (prefers-reduced-motion:reduce){ .say.playing .w1, .say.playing .w2{animation:none} }
+  .nowrap{white-space:nowrap}
