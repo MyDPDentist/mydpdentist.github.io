@@ -39,7 +39,7 @@
   nav a:hover{background:var(--mist)}
   nav .cta{background:var(--deep); color:#fff}
   nav .cta:hover{background:var(--teal)}
-  @media (max-width:640px){ nav .hide-sm{display:none} nav a{padding:8px 10px} .brand{font-size:1.02rem} }
+  @media (max-width:640px){ nav{display:none} .bar{height:32px; justify-content:center} .brand{font-size:.98rem} section{scroll-margin-top:40px} }
 
   /* Hero */
   .hero{background:linear-gradient(160deg,var(--deep) 0%, #17755F 55%, var(--teal) 100%); color:#fff; padding:40px 0 56px; position:relative; overflow:hidden}
@@ -71,7 +71,7 @@
   .learn-intro p{color:var(--muted); margin:0 auto; max-width:40ch}
   .chapters{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:24px auto 0; max-width:640px}
   .chapters a{display:block; padding:14px 8px; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); background:#fff; font-weight:700; font-size:.95rem}
-  .chapters a span{display:block; font-weight:400; font-size:.8rem; color:var(--muted)}
+  .chapters a span{display:block; font-weight:400; font-size:.78rem; line-height:1.35; color:var(--muted); margin-top:2px; white-space:nowrap}
   .chapters a:hover{border-color:var(--teal)}
 
   /* Deck */
@@ -80,6 +80,8 @@
   .deck-label{text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; font-weight:700; color:var(--teal); margin:0 0 4px}
   .deck-section.problem .deck-label{color:var(--problem)}
   .deck-head h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.6rem,4.4vw,2.2rem); margin:0; line-height:1.15}
+  .readtime{margin:4px 0 0; font-size:.82rem; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .readtime svg{width:14px; height:14px}
   .head-right{display:flex; align-items:center; gap:10px; flex-shrink:0}
   .count{font-size:.85rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
   .count b{color:var(--ink)}
@@ -290,7 +292,7 @@
     <div class="wrap">
       <div class="deck" data-deck="problem">
         <div class="deck-head">
-          <div><p class="deck-label">Section 1</p><h2>The Problem</h2></div>
+          <div><p class="deck-label">Section 1</p><h2>The Problem</h2><p class="readtime" data-read></p></div>
           <div class="head-right"><span class="count" data-count></span><div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div></div>
         </div>
         <ol class="dots" data-dots aria-label="Card progress"></ol>
@@ -526,7 +528,7 @@
     <div class="wrap">
       <div class="deck" data-deck="answers">
         <div class="deck-head">
-          <div><p class="deck-label">Section 2</p><h2>The Answers</h2></div>
+          <div><p class="deck-label">Section 2</p><h2>The Answers</h2><p class="readtime" data-read></p></div>
           <div class="head-right"><span class="count" data-count></span><div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div></div>
         </div>
         <ol class="dots" data-dots aria-label="Card progress"></ol>
@@ -727,7 +729,7 @@
     <div class="wrap">
       <div class="deck" data-deck="solution">
         <div class="deck-head">
-          <div><p class="deck-label">Section 3</p><h2>Your Solution</h2></div>
+          <div><p class="deck-label">Section 3</p><h2>Your Solution</h2><p class="readtime" data-read></p></div>
           <div class="head-right"><span class="count" data-count></span><div class="arrows"><button class="arrow" data-prev aria-label="Previous card">&#8592;</button><button class="arrow" data-next aria-label="Next card">&#8594;</button></div></div>
         </div>
         <ol class="dots" data-dots aria-label="Card progress"></ol>
@@ -974,6 +976,10 @@
       dotsEl: deck.querySelector('[data-dots]'), countEl: deck.querySelector('[data-count]'), hintEl: deck.querySelector('[data-hint]'),
       prev: deck.querySelector('[data-prev]'), next: deck.querySelector('[data-next]'), cards: [], dots: [], current: -1, seen: 0, raf: 0 };
     d.src = d.track.innerHTML;
+    var tmp = document.createElement('div'); tmp.innerHTML = d.src;
+    var words = (tmp.textContent.match(/\S+/g) || []).length;
+    d.mins = Math.max(1, Math.round(words / 220));
+    deck.querySelector('[data-read]').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About ' + d.mins + ' min read';
     decks.push(d);
 
     d.prev.addEventListener('click', function(){ go(d, d.current - 1); });
@@ -1075,7 +1081,7 @@
     });
     d.dots = d.dotsEl.querySelectorAll('button');
     var label = document.querySelector('[data-chapter="' + d.name + '"]');
-    if (label) label.textContent = n + ' cards';
+    if (label) label.innerHTML = n + ' cards<br>' + d.mins + ' min read';
     var start = 0;
     if (keepId) { var kb = keepId.replace(/p\d+$/, ''), hit = -1; cards.forEach(function(c, k){ if (c.dataset.id === keepId) hit = k; else if (hit < 0 && c.dataset.id === kb) start = k; }); if (hit >= 0) start = hit; }
     d.track.scrollLeft = start ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
@@ -1106,7 +1112,7 @@
   function settle(d){
     // after a swipe from deep inside a long card, bring the new card's top into view
     var top = d.deck.getBoundingClientRect().top;
-    if (top < -40) window.scrollTo({top: window.scrollY + top - 70, behavior: 'smooth'});
+    if (top < -40) window.scrollTo({top: window.scrollY + top - (MOBILE.matches ? 40 : 70), behavior: 'smooth'});
   }
   function fitHeights(){ decks.forEach(function(d){ if (d.cards[d.current]) d.track.style.height = d.cards[d.current].offsetHeight + 14 + 'px'; }); }
 
