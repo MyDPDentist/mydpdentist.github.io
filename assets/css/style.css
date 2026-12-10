@@ -66,9 +66,10 @@
   .learn-intro{padding:52px 0 4px; text-align:center}
   .learn-intro h2, .sec-title{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,4.5vw,2.4rem); line-height:1.2; margin:0 0 10px}
   .learn-intro p{color:var(--muted); margin:0 auto; max-width:40ch}
-  .chapters{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:24px auto 0; max-width:640px}
+  .chapters{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:24px auto 0; max-width:640px}
   .chapters a{display:block; padding:14px 8px; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); background:#fff; font-weight:700; font-size:.95rem}
-  .chapters a span{display:block; font-weight:400; font-size:.78rem; line-height:1.35; color:var(--muted); margin-top:2px; white-space:nowrap}
+  .chapters a span{display:block; font-weight:400; font-size:.78rem; line-height:1.35; color:var(--muted); margin-top:2px; white-space:normal}
+  @media (max-width:640px){ .chapters{gap:8px} .chapters a{padding:12px 6px; font-size:.88rem; line-height:1.25} .chapters a span{font-size:.74rem} }
   .chapters a:hover{border-color:var(--teal)}
 
   /* Deck */
