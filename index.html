@@ -11,18 +11,18 @@
 <meta name="theme-color" content="#0E6352">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --deep:#0E6352; --teal:#4F8A7E; --mint:#AAD8CF; --mist:#EEF6F4; --paper:#FBFCFB;
     --ink:#1D2725; --muted:#5C6966; --line:#D7E6E2; --problem:#B4474A;
     --radius:18px; --shadow:0 10px 30px -14px rgba(14,99,82,.35);
-    --serif:"Fraunces", Georgia, serif; --sans:"Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif; --sans:"Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
   body{margin:0; font-family:var(--sans); font-size:17px; line-height:1.6; color:var(--ink); background:var(--paper)}
-  @media (max-width:640px){ body{font-size:16px; line-height:1.55} }
+  @media (max-width:640px){ body{font-size:18px; line-height:1.55} }
   img{max-width:100%; display:block}
   a{color:var(--deep)}
   .skip{position:absolute; left:-999px; top:0; background:#fff; padding:.6rem 1rem; z-index:100}
@@ -89,7 +89,7 @@
   .arrow:disabled{opacity:.35; cursor:default}
   @media (max-width:640px){ .arrows{display:none} }
 
-  .dots{display:flex; flex-wrap:wrap; gap:5px; align-items:center; padding:0; margin:0 0 12px; list-style:none}
+  .dots{display:flex; flex-wrap:wrap; gap:5px; row-gap:6px; align-items:center; padding:0; margin:0 0 12px; list-style:none}
   .dots li{display:flex}
   .dots button{width:9px; height:9px; padding:0; border-radius:999px; border:1.5px solid var(--teal); background:transparent; cursor:pointer; transition:width .15s ease, background-color .1s linear}
   .dots button.seen{background:var(--teal)}
@@ -101,8 +101,16 @@
 
   .track{display:flex; align-items:flex-start; gap:12px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:4px 2px 10px; transition:height .25s ease; overscroll-behavior-x:contain; outline:none}
   .track::-webkit-scrollbar{display:none}
-  .card{flex:0 0 88%; max-width:640px; scroll-snap-align:start; scroll-snap-stop:always; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 18px 16px; position:relative}
+  .card{flex:0 0 100%; max-width:640px; scroll-snap-align:start; scroll-snap-stop:always; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 18px 16px; position:relative}
   @media (min-width:641px){ .card{flex-basis:600px; padding:32px 34px 26px} }
+  @media (max-width:640px){
+    .dots{gap:3px} .dots button{width:7px; height:7px; border-width:1.3px} .dots button.current{width:16px}
+    .track{margin:0 -16px; padding:4px 16px 10px; gap:32px; scroll-padding:0 16px}
+    .card{flex:0 0 100%; max-width:none; padding:22px 20px 16px; scroll-snap-align:center}
+    .card h3{font-size:1.5rem}
+    .card .part{font-size:.72rem}
+    .card blockquote{font-size:1.1rem}
+  }
   .card .part{display:inline-block; max-width:calc(100% - 34px); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--deep); background:var(--mist); border-radius:999px; padding:4px 10px; margin-bottom:10px}
   .problem .card .part{color:var(--problem); background:#F8ECEC}
   .card h3{font-family:var(--serif); font-weight:500; font-size:1.3rem; line-height:1.2; margin:0 0 8px}
@@ -138,9 +146,8 @@
   .share{position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; border:0; background:transparent; color:var(--muted); opacity:.35; cursor:pointer; display:grid; place-items:center; transition:opacity .2s, background-color .2s}
   .share:hover, .share:focus-visible{opacity:1; background:var(--mist)}
   .share svg{width:17px; height:17px}
-  .toast{position:fixed; left:50%; bottom:92px; transform:translate(-50%,20px); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:.9rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:80}
+  .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:.9rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:80}
   .toast.show{opacity:1; transform:translate(-50%,0)}
-  @media (min-width:700px){ .toast{bottom:28px} }
 
   /* Pyramid: gum-pink base fading to tooth white, with a tooth for a tip */
   .pyr{margin:16px 0 14px; display:grid; gap:4px}
@@ -154,13 +161,13 @@
   .t1 .band{background:linear-gradient(to top,#E07F90,#E89AA7); clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
   .t2 .band{background:linear-gradient(to top,#E89AA7,#EFB8BF); clip-path:polygon(14% 0,86% 0,93% 100%,7% 100%); padding:0 17%}
   .t3 .band{background:linear-gradient(to top,#EFB8BF,#F4D6D2); clip-path:polygon(21% 0,79% 0,86% 100%,14% 100%); padding:0 23%}
-  .t4 .band{background:linear-gradient(to top,#F4D6D2,#F7EEE4); clip-path:polygon(28% 0,72% 0,79% 100%,21% 100%); padding:0 25% 8px; height:96px; justify-content:flex-end}
-  @media (min-width:641px){ .t4 .band{height:84px} }
-  .t5{position:relative; z-index:2; margin-bottom:-34px}
+  .t4 .band{background:linear-gradient(to top,#F4D6D2,#F7EEE4); clip-path:polygon(28% 0,72% 0,79% 100%,21% 100%); padding:0 25% 8px; height:108px; justify-content:flex-end}
+  @media (min-width:641px){ .t4 .band{height:96px} }
+  .t5{position:relative; z-index:2; margin-bottom:-46px}
   .t5 .num{align-self:start; margin-top:30%}
   .tooth{position:relative; width:52%; max-width:200px; margin:0 auto; aspect-ratio:732/833; filter:drop-shadow(0 4px 6px rgba(120,80,60,.18))}
   .tooth-art, .tooth-art svg, .tooth-art img{position:absolute; inset:0; width:100%; height:100%; display:block}
-  .tooth-text{position:absolute; left:12%; right:12%; top:14%; height:40%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#4A3A28; line-height:1.1}
+  .tooth-text{position:absolute; left:12%; right:12%; top:21%; height:38%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#4A3A28; line-height:1.1}
   .tooth-text b{font-size:.72rem}
   .tooth-text{font-size:.62rem}
   @media (min-width:641px){ .tooth{width:40%} .tooth-text b{font-size:.9rem} .tooth-text{font-size:.74rem} }
@@ -201,16 +208,15 @@
   form .btn{width:100%}
   .hp{position:absolute; left:-9999px}
 
-  footer{background:var(--deep); color:#DCEDE8; padding:30px 0 96px; font-size:.92rem}
+  footer{background:var(--deep); color:#DCEDE8; padding:26px 0; font-size:.9rem}
   footer .wrap{display:flex; flex-wrap:wrap; gap:14px 24px; justify-content:space-between; align-items:center}
   footer a{color:#fff}
   footer .socials{margin:0}
   footer .socials a{background:transparent; border-color:rgba(255,255,255,.3); color:#fff; padding:8px}
   footer .socials svg{fill:#fff}
-  @media (min-width:700px){ footer{padding-bottom:30px} }
 
   /* Mobile action bar */
-  .actionbar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); border-top:1px solid var(--line)}
+  .actionbar{display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:8px; padding:16px; background:var(--paper); border-top:1px solid var(--line)}
   .actionbar a{min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; text-decoration:none; font-weight:700; font-size:.92rem; border:1.5px solid var(--deep); color:var(--deep)}
   .actionbar a.primary{background:var(--deep); color:#fff}
   @media (min-width:700px){ .actionbar{display:none} }
@@ -919,6 +925,11 @@
   </section>
 </main>
 
+<div class="actionbar" aria-label="Quick contact">
+  <a href="tel:+19494966413">Call</a>
+  <a href="sms:+19493810030">Text</a>
+  <a class="primary" href="#contact">Book</a>
+</div>
 <footer>
   <div class="wrap">
     <span>Shawn O'Berry DDS · 33493 Del Obispo Street, Dana Point, CA 92629 · <a href="tel:+19494966413">(949) 496-6413</a></span>
@@ -932,11 +943,7 @@
   </div>
 </footer>
 
-<div class="actionbar" aria-label="Quick contact">
-  <a href="tel:+19494966413">Call</a>
-  <a href="sms:+19493810030">Text</a>
-  <a class="primary" href="#contact">Book</a>
-</div>
+
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
 <script>
@@ -987,22 +994,60 @@
     d.track.innerHTML = d.src;
     var cards = Array.prototype.slice.call(d.track.children);
     if (MOBILE.matches) {
+      // Phones: re-flow each section into screen-sized cards (more, shorter cards)
+      var maxH = Math.max(470, window.innerHeight - 240);
       var out = [];
+      d.track.innerHTML = '';
       cards.forEach(function(card){
-        if (!card.querySelector(':scope > hr.split')) { out.push(card); return; }
+        card.querySelectorAll('hr.split').forEach(function(h){ h.remove(); });
         var part = card.querySelector('.part'), h3 = card.querySelector('h3');
-        var cur = document.createElement('article'); cur.className = 'card'; cur.dataset.id = card.dataset.id;
-        Array.prototype.slice.call(card.childNodes).forEach(function(node){
-          if (node.nodeType === 1 && node.matches('hr.split')) {
-            out.push(cur);
-            cur = document.createElement('article'); cur.className = 'card'; cur.dataset.id = node.dataset.id;
-            cur.appendChild(part.cloneNode(true));
-            var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; cur.appendChild(c);
-          } else cur.appendChild(node);
-        });
-        out.push(cur);
+        var blocks = Array.prototype.slice.call(card.children).filter(function(el){ return el !== part && el !== h3; });
+        var pageNo = 0, page;
+        function newPage(){
+          page = document.createElement('article'); page.className = 'card';
+          page.dataset.id = card.dataset.id + (pageNo ? 'p' + (pageNo + 1) : '');
+          page.appendChild(part.cloneNode(true));
+          if (pageNo === 0) page.appendChild(h3);
+          else { var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; page.appendChild(c); }
+          pageNo++; d.track.appendChild(page); out.push(page); page._n = 0;
+        }
+        function tooTall(){ return page.offsetHeight > maxH; }
+        function add(el){
+          page.appendChild(el); page._n++;
+          if (!tooTall() || page._n === 1) {
+            // a single block that is still too tall: split lists item by item
+            if (tooTall() && /^(UL|OL)$/.test(el.tagName) && el.children.length > 1) splitList(el);
+            return;
+          }
+          page.removeChild(el); page._n--; newPage(); add(el);
+        }
+        function splitList(list){
+          var items = Array.prototype.slice.call(list.children), start = 0;
+          while (tooTall() && list.children.length > 1) {
+            var moved = [];
+            while (tooTall() && list.children.length > 1) moved.unshift(list.removeChild(list.lastElementChild));
+            start += list.children.length;
+            var rest = list.cloneNode(false);
+            if (list.tagName === 'OL') { rest.setAttribute('start', start + 1); rest.style.counterReset = 'c ' + start; }
+            moved.forEach(function(li){ rest.appendChild(li); });
+            newPage(); page.appendChild(rest); page._n = 1; list = rest;
+          }
+        }
+        newPage();
+        var first = out.length - 1;
+        blocks.forEach(add);
+        // even out: don't leave a tiny last card for this section
+        var pages = out.slice(first);
+        while (pages.length > 1) {
+          var last = pages[pages.length - 1], prev = pages[pages.length - 2];
+          var prevBlocks = Array.prototype.slice.call(prev.children).slice(2);
+          if (last.offsetHeight > maxH * 0.55 || prevBlocks.length < 2) break;
+          var mv = prevBlocks[prevBlocks.length - 1];
+          last.insertBefore(mv, last.children[2] || null);
+          if (last.offsetHeight > maxH) { prev.appendChild(mv); break; }
+        }
       });
-      d.track.innerHTML = ''; out.forEach(function(c){ d.track.appendChild(c); }); cards = out;
+      cards = out;
     }
     var n = cards.length;
     d.cards = cards; d.dotsEl.innerHTML = ''; d.current = -1; d.seen = 0;
@@ -1032,7 +1077,7 @@
     var label = document.querySelector('[data-chapter="' + d.name + '"]');
     if (label) label.textContent = n + ' cards';
     var start = 0;
-    if (keepId) { cards.forEach(function(c, k){ if (c.dataset.id === keepId || c.querySelector('[data-id="' + keepId + '"]')) start = k; }); }
+    if (keepId) { var kb = keepId.replace(/p\d+$/, ''), hit = -1; cards.forEach(function(c, k){ if (c.dataset.id === keepId) hit = k; else if (hit < 0 && c.dataset.id === kb) start = k; }); if (hit >= 0) start = hit; }
     d.track.scrollLeft = start ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
     setIndex(d, start);
   }
@@ -1067,9 +1112,11 @@
 
   function openFromHash(){
     var id = location.hash.slice(1); if (!id) return;
+    var base = id.replace(/p\d+$/, '');
+    var found = decks.some(function(d){ return d.cards.some(function(c){ return c.dataset.id === id; }); });
     decks.forEach(function(d){
       d.cards.forEach(function(c, k){
-        if (c.dataset.id === id || c.querySelector('[data-id="' + id + '"]')) {
+        if (c.dataset.id === id || (!found && c.dataset.id === base)) { found = true;
           d.track.scrollLeft = k * step(d); setIndex(d, k);
           setTimeout(function(){ d.deck.scrollIntoView({behavior:'auto', block:'start'}); }, 50);
         }
@@ -1081,7 +1128,7 @@
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
   window.addEventListener('load', fitHeights);
-  window.addEventListener('resize', fitHeights);
+  var rT, lastW = window.innerWidth; window.addEventListener('resize', function(){ fitHeights(); clearTimeout(rT); rT = setTimeout(function(){ if (MOBILE.matches && window.innerWidth !== lastW) { lastW = window.innerWidth; onChange(); } }, 400); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeights);
   var onChange = function(){ decks.forEach(function(d){ var c = d.cards[d.current]; build(d, c && c.dataset.id); }); };
   if (MOBILE.addEventListener) MOBILE.addEventListener('change', onChange); else MOBILE.addListener(onChange);
