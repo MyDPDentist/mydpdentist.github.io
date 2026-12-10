@@ -11,7 +11,7 @@
   All page links are relative, so nothing else needs to change when the domain moves.
 */
 window.SITE = {
-  appointmentsUrl: 'PASTE_APPOINTMENTS_WEB_APP_URL',
-  testimonialsUrl: 'PASTE_TESTIMONIALS_WEB_APP_URL',
-  turnstileSiteKey: 'PASTE_TURNSTILE_SITE_KEY'
+  appointmentsUrl: 'https://script.google.com/macros/s/AKfycbwtq1aGARGZ4qNkUxp045C6597aBGOGdJ2v30UlRkLfcHnDBXVnolXhe2ezTRroqf0W/exec',
+  testimonialsUrl: 'https://script.google.com/macros/s/AKfycbx191VZ7qrZETJDVeV809pD2YsI9cGXuOlIHBDa17beZX9RaywxnKlsZ4esYl8Z02pAkw/exec',
+  turnstileSiteKey: '0x4AAAAAAGovdpxShPcSwkI4'
 };
