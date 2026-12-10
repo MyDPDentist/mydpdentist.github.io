@@ -309,27 +309,63 @@
   .captcha-quiet:empty{margin:0}
 
   /* ===== Pyramid "shine" — a light pulse climbing from the gums to the tooth =====
-     Experiment here:
-       --pyr-cycle : how often it repeats
-       --pyr-step  : delay between one tier and the next (bigger = slower climb)
-       --pyr-glint : brightness of the sweeping light (0 to 1)                        */
-  .pyr{--pyr-cycle:3.5s; --pyr-step:.16s; --pyr-glint:.7}
+     Experiment here (one line):
+       --pyr-cycle : how often it repeats (the pulse shape: quick spike ~0.7s, two step-down
+                     plateaus, low resting glow from ~3s; it stretches with this value)
+       --pyr-glint : brightness of the sweeping light (0 to 1)
+       --d2..--d5  : when tiers 2, 3, 4 and the tooth start (tier 1 starts at 0s).
+                     Big gaps early + small gaps later = slow start that speeds up.   */
+  .pyr{--pyr-cycle:4s; --pyr-glint:.35; --d2:.5s; --d3:.75s; --d4:.9s; --d5:1s}
   .tier .band{position:relative; animation:pyrPulse var(--pyr-cycle) ease-in-out infinite}
   .tier .band::after{content:""; position:absolute; inset:-2px 0; pointer-events:none;
     background:linear-gradient(100deg, transparent 25%, rgba(255,255,255,var(--pyr-glint)) 50%, transparent 75%);
     transform:translateX(-130%); animation:pyrSweep var(--pyr-cycle) ease-in-out infinite}
   .tier .num{animation:pyrNum var(--pyr-cycle) ease-in-out infinite}
   .t1 .band, .t1 .band::after, .t1 .num{animation-delay:0s}
-  .t2 .band, .t2 .band::after, .t2 .num{animation-delay:calc(var(--pyr-step) * 1)}
-  .t3 .band, .t3 .band::after, .t3 .num{animation-delay:calc(var(--pyr-step) * 2)}
-  .t4 .band, .t4 .band::after, .t4 .num{animation-delay:calc(var(--pyr-step) * 3)}
-  .t5 .tooth, .t5 .num{animation-delay:calc(var(--pyr-step) * 4)}
-  .t5 .tooth{animation:toothGlow var(--pyr-cycle) ease-in-out calc(var(--pyr-step) * 4) infinite}
+  .t2 .band, .t2 .band::after, .t2 .num{animation-delay:var(--d2)}
+  .t3 .band, .t3 .band::after, .t3 .num{animation-delay:var(--d3)}
+  .t4 .band, .t4 .band::after, .t4 .num{animation-delay:var(--d4)}
+  .t5 .tooth, .t5 .num{animation-delay:var(--d5)}
+  .t5 .tooth{animation:toothGlow var(--pyr-cycle) ease-in-out var(--d5) infinite}
   .t5 .num{animation-name:pyrNum}
-  @keyframes pyrSweep{0%{transform:translateX(-130%)} 16%{transform:translateX(130%)} 100%{transform:translateX(130%)}}
-  @keyframes pyrPulse{0%,24%,100%{filter:none} 8%{filter:brightness(1.1) saturate(1.15)}}
-  @keyframes pyrNum{0%,24%,100%{transform:scale(1); box-shadow:none} 8%{transform:scale(1.14); box-shadow:0 0 0 4px rgba(224,127,144,.18)}}
+  @keyframes pyrSweep{0%,12%{transform:translateX(-130%)} 22%{transform:translateX(130%)} 100%{transform:translateX(130%)}}
+  @keyframes pyrPulse{
+    0%{filter:brightness(1.010) saturate(1.012)}
+    12%{filter:brightness(1.012) saturate(1.015)}
+    17.5%{filter:brightness(1.200) saturate(1.250)}
+    22%{filter:brightness(1.110) saturate(1.137)}
+    27%{filter:brightness(1.084) saturate(1.105)}
+    40%{filter:brightness(1.084) saturate(1.105)}
+    47%{filter:brightness(1.060) saturate(1.075)}
+    56%{filter:brightness(1.060) saturate(1.075)}
+    63%{filter:brightness(1.054) saturate(1.067)}
+    72%{filter:brightness(1.014) saturate(1.018)}
+    100%{filter:brightness(1.010) saturate(1.012)}
+  }
+  @keyframes pyrNum{
+    0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    12%{transform:scale(1.010); box-shadow:0 0 0 0.2px rgba(224,127,144,0.015)}
+    17.5%{transform:scale(1.160); box-shadow:0 0 0 4.0px rgba(224,127,144,0.250)}
+    22%{transform:scale(1.088); box-shadow:0 0 0 2.2px rgba(224,127,144,0.138)}
+    27%{transform:scale(1.067); box-shadow:0 0 0 1.7px rgba(224,127,144,0.105)}
+    40%{transform:scale(1.067); box-shadow:0 0 0 1.7px rgba(224,127,144,0.105)}
+    47%{transform:scale(1.048); box-shadow:0 0 0 1.2px rgba(224,127,144,0.075)}
+    56%{transform:scale(1.048); box-shadow:0 0 0 1.2px rgba(224,127,144,0.075)}
+    63%{transform:scale(1.043); box-shadow:0 0 0 1.1px rgba(224,127,144,0.068)}
+    72%{transform:scale(1.011); box-shadow:0 0 0 0.3px rgba(224,127,144,0.018)}
+    100%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+  }
   @keyframes toothGlow{
-    0%,30%,100%{filter:drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    11%{filter:drop-shadow(0 0 10px rgba(255,240,205,1)) drop-shadow(0 0 22px rgba(255,214,150,.65)) brightness(1.06)}}
+    0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    12%{filter:drop-shadow(0 0 2.6px rgba(255,236,200,0.057)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    17.5%{filter:drop-shadow(0 0 12.0px rgba(255,236,200,0.950)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    22%{filter:drop-shadow(0 0 7.5px rgba(255,236,200,0.522)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    27%{filter:drop-shadow(0 0 6.2px rgba(255,236,200,0.399)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    40%{filter:drop-shadow(0 0 6.2px rgba(255,236,200,0.399)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    47%{filter:drop-shadow(0 0 5.0px rgba(255,236,200,0.285)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    56%{filter:drop-shadow(0 0 5.0px rgba(255,236,200,0.285)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    63%{filter:drop-shadow(0 0 4.7px rgba(255,236,200,0.257)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    72%{filter:drop-shadow(0 0 2.7px rgba(255,236,200,0.067)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    100%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+  }
   @media (prefers-reduced-motion:reduce){ .tier .band, .tier .band::after, .tier .num, .t5 .tooth{animation:none} }
