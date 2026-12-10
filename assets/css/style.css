@@ -308,64 +308,189 @@
   .captcha-quiet{display:flex; justify-content:center; margin:8px 0}
   .captcha-quiet:empty{margin:0}
 
-  /* ===== Pyramid "shine" — a light pulse climbing from the gums to the tooth =====
-     Experiment here (one line):
-       --pyr-cycle : how often it repeats (the pulse shape: quick spike ~0.7s, two step-down
-                     plateaus, low resting glow from ~3s; it stretches with this value)
-       --pyr-glint : brightness of the sweeping light (0 to 1)
-       --d2..--d5  : when tiers 2, 3, 4 and the tooth start (tier 1 starts at 0s).
-                     Big gaps early + small gaps later = slow start that speeds up.   */
-  .pyr{--pyr-cycle:4s; --pyr-glint:.35; --d2:.5s; --d3:.75s; --d4:.9s; --d5:1s}
-  .tier .band{position:relative; animation:pyrPulse var(--pyr-cycle) ease-in-out infinite}
-  .tier .band::after{content:""; position:absolute; inset:-2px 0; pointer-events:none;
-    background:linear-gradient(100deg, transparent 25%, rgba(255,255,255,var(--pyr-glint)) 50%, transparent 75%);
-    transform:translateX(-130%); animation:pyrSweep var(--pyr-cycle) ease-in-out infinite}
-  .tier .num{animation:pyrNum var(--pyr-cycle) ease-in-out infinite}
+  /* ===== Pyramid pulse (made with pyramid-pulse-demo.html) =====
+     Settings: repeat 4s; tiers start 0 / 0.5 / 0.75 / 0.9 / 1s; glow 2.40s, 2.40s, 2.40s, 2.40s, 2.40s;
+     plateaus 42% / 30%, rest 5%, smoothness 0.15s; brightness +20%, color +25%,
+     sweep 35% over 0.4s, number pop 16%, tooth halo 10px at 95%  */
+  .pyr{--pyr-cycle:4s; --pyr-glint:0.35; --d2:0.5s; --d3:0.75s; --d4:0.9s; --d5:1s}
+  .tier .band, .tier .num, .t5 .tooth{animation-duration:var(--pyr-cycle); animation-timing-function:linear; animation-iteration-count:infinite}
+  .tier .band{position:relative}
+  .tier .band::after{content:""; position:absolute; inset:-2px 0; pointer-events:none; transform:translateX(-130%);
+    background:linear-gradient(100deg, transparent 8%, rgba(255,255,255,calc(var(--pyr-glint) * .5)) 30%, rgba(255,255,255,var(--pyr-glint)) 50%, rgba(255,255,255,calc(var(--pyr-glint) * .5)) 70%, transparent 92%);
+    animation:pyrSweep var(--pyr-cycle) cubic-bezier(.45,0,.55,1) infinite}
+  .t1 .band{animation-name:pyrPulse1}
+  .t1 .num{animation-name:pyrNum1}
+  .t2 .band{animation-name:pyrPulse1}
+  .t2 .num{animation-name:pyrNum1}
+  .t3 .band{animation-name:pyrPulse1}
+  .t3 .num{animation-name:pyrNum1}
+  .t4 .band{animation-name:pyrPulse1}
+  .t4 .num{animation-name:pyrNum1}
+  .t5 .num{animation-name:pyrNum1}
+  .t5 .tooth{animation-name:toothGlow}
   .t1 .band, .t1 .band::after, .t1 .num{animation-delay:0s}
   .t2 .band, .t2 .band::after, .t2 .num{animation-delay:var(--d2)}
   .t3 .band, .t3 .band::after, .t3 .num{animation-delay:var(--d3)}
   .t4 .band, .t4 .band::after, .t4 .num{animation-delay:var(--d4)}
   .t5 .tooth, .t5 .num{animation-delay:var(--d5)}
-  .t5 .tooth{animation:toothGlow var(--pyr-cycle) ease-in-out var(--d5) infinite}
-  .t5 .num{animation-name:pyrNum}
-  @keyframes pyrSweep{0%,12%{transform:translateX(-130%)} 22%{transform:translateX(130%)} 100%{transform:translateX(130%)}}
-  @keyframes pyrPulse{
-    0%{filter:brightness(1.010) saturate(1.012)}
-    12%{filter:brightness(1.012) saturate(1.015)}
-    17.5%{filter:brightness(1.200) saturate(1.250)}
-    22%{filter:brightness(1.110) saturate(1.137)}
-    27%{filter:brightness(1.084) saturate(1.105)}
-    40%{filter:brightness(1.084) saturate(1.105)}
-    47%{filter:brightness(1.060) saturate(1.075)}
-    56%{filter:brightness(1.060) saturate(1.075)}
-    63%{filter:brightness(1.054) saturate(1.067)}
-    72%{filter:brightness(1.014) saturate(1.018)}
-    100%{filter:brightness(1.010) saturate(1.012)}
+  @keyframes pyrSweep{0%{transform:translateX(-130%)} 10.0%, 100%{transform:translateX(130%)}}
+  @keyframes pyrPulse1{
+    0.0%{filter:brightness(1.081) saturate(1.102)}
+    2.0%{filter:brightness(1.126) saturate(1.158)}
+    4.0%{filter:brightness(1.168) saturate(1.210)}
+    6.0%{filter:brightness(1.193) saturate(1.242)}
+    8.0%{filter:brightness(1.197) saturate(1.246)}
+    10.0%{filter:brightness(1.184) saturate(1.230)}
+    12.0%{filter:brightness(1.164) saturate(1.205)}
+    14.0%{filter:brightness(1.145) saturate(1.181)}
+    16.0%{filter:brightness(1.131) saturate(1.163)}
+    18.0%{filter:brightness(1.122) saturate(1.153)}
+    20.0%{filter:brightness(1.118) saturate(1.148)}
+    22.0%{filter:brightness(1.117) saturate(1.146)}
+    24.0%{filter:brightness(1.116) saturate(1.145)}
+    26.0%{filter:brightness(1.115) saturate(1.143)}
+    28.0%{filter:brightness(1.112) saturate(1.140)}
+    30.0%{filter:brightness(1.108) saturate(1.135)}
+    32.0%{filter:brightness(1.102) saturate(1.128)}
+    34.0%{filter:brightness(1.096) saturate(1.120)}
+    36.0%{filter:brightness(1.090) saturate(1.112)}
+    38.0%{filter:brightness(1.086) saturate(1.107)}
+    40.0%{filter:brightness(1.083) saturate(1.104)}
+    42.0%{filter:brightness(1.082) saturate(1.103)}
+    44.0%{filter:brightness(1.081) saturate(1.102)}
+    46.0%{filter:brightness(1.080) saturate(1.100)}
+    48.0%{filter:brightness(1.077) saturate(1.097)}
+    50.0%{filter:brightness(1.072) saturate(1.090)}
+    52.0%{filter:brightness(1.064) saturate(1.080)}
+    54.0%{filter:brightness(1.053) saturate(1.066)}
+    56.0%{filter:brightness(1.041) saturate(1.051)}
+    58.0%{filter:brightness(1.030) saturate(1.037)}
+    60.0%{filter:brightness(1.021) saturate(1.026)}
+    62.0%{filter:brightness(1.015) saturate(1.019)}
+    64.0%{filter:brightness(1.012) saturate(1.015)}
+    66.0%{filter:brightness(1.011) saturate(1.013)}
+    68.0%{filter:brightness(1.010) saturate(1.013)}
+    70.0%{filter:brightness(1.010) saturate(1.013)}
+    72.0%{filter:brightness(1.010) saturate(1.012)}
+    74.0%{filter:brightness(1.010) saturate(1.012)}
+    76.0%{filter:brightness(1.010) saturate(1.012)}
+    78.0%{filter:brightness(1.010) saturate(1.012)}
+    80.0%{filter:brightness(1.010) saturate(1.012)}
+    82.0%{filter:brightness(1.010) saturate(1.012)}
+    84.0%{filter:brightness(1.010) saturate(1.012)}
+    86.0%{filter:brightness(1.010) saturate(1.012)}
+    88.0%{filter:brightness(1.010) saturate(1.012)}
+    90.0%{filter:brightness(1.010) saturate(1.013)}
+    92.0%{filter:brightness(1.011) saturate(1.014)}
+    94.0%{filter:brightness(1.014) saturate(1.018)}
+    96.0%{filter:brightness(1.024) saturate(1.030)}
+    98.0%{filter:brightness(1.046) saturate(1.057)}
+    100%{filter:brightness(1.081) saturate(1.102)}
   }
-  @keyframes pyrNum{
-    0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
-    12%{transform:scale(1.010); box-shadow:0 0 0 0.2px rgba(224,127,144,0.015)}
-    17.5%{transform:scale(1.160); box-shadow:0 0 0 4.0px rgba(224,127,144,0.250)}
-    22%{transform:scale(1.088); box-shadow:0 0 0 2.2px rgba(224,127,144,0.138)}
-    27%{transform:scale(1.067); box-shadow:0 0 0 1.7px rgba(224,127,144,0.105)}
-    40%{transform:scale(1.067); box-shadow:0 0 0 1.7px rgba(224,127,144,0.105)}
-    47%{transform:scale(1.048); box-shadow:0 0 0 1.2px rgba(224,127,144,0.075)}
-    56%{transform:scale(1.048); box-shadow:0 0 0 1.2px rgba(224,127,144,0.075)}
-    63%{transform:scale(1.043); box-shadow:0 0 0 1.1px rgba(224,127,144,0.068)}
-    72%{transform:scale(1.011); box-shadow:0 0 0 0.3px rgba(224,127,144,0.018)}
-    100%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+  @keyframes pyrNum1{
+    0.0%{transform:scale(1.065); box-shadow:0 0 0 1.6px rgba(224,127,144,0.102)}
+    2.0%{transform:scale(1.101); box-shadow:0 0 0 2.5px rgba(224,127,144,0.158)}
+    4.0%{transform:scale(1.134); box-shadow:0 0 0 3.4px rgba(224,127,144,0.210)}
+    6.0%{transform:scale(1.155); box-shadow:0 0 0 3.9px rgba(224,127,144,0.242)}
+    8.0%{transform:scale(1.158); box-shadow:0 0 0 3.9px rgba(224,127,144,0.246)}
+    10.0%{transform:scale(1.147); box-shadow:0 0 0 3.7px rgba(224,127,144,0.230)}
+    12.0%{transform:scale(1.131); box-shadow:0 0 0 3.3px rgba(224,127,144,0.205)}
+    14.0%{transform:scale(1.116); box-shadow:0 0 0 2.9px rgba(224,127,144,0.181)}
+    16.0%{transform:scale(1.105); box-shadow:0 0 0 2.6px rgba(224,127,144,0.163)}
+    18.0%{transform:scale(1.098); box-shadow:0 0 0 2.4px rgba(224,127,144,0.153)}
+    20.0%{transform:scale(1.095); box-shadow:0 0 0 2.4px rgba(224,127,144,0.148)}
+    22.0%{transform:scale(1.093); box-shadow:0 0 0 2.3px rgba(224,127,144,0.146)}
+    24.0%{transform:scale(1.093); box-shadow:0 0 0 2.3px rgba(224,127,144,0.145)}
+    26.0%{transform:scale(1.092); box-shadow:0 0 0 2.3px rgba(224,127,144,0.143)}
+    28.0%{transform:scale(1.090); box-shadow:0 0 0 2.2px rgba(224,127,144,0.140)}
+    30.0%{transform:scale(1.087); box-shadow:0 0 0 2.2px rgba(224,127,144,0.135)}
+    32.0%{transform:scale(1.082); box-shadow:0 0 0 2.0px rgba(224,127,144,0.128)}
+    34.0%{transform:scale(1.077); box-shadow:0 0 0 1.9px rgba(224,127,144,0.120)}
+    36.0%{transform:scale(1.072); box-shadow:0 0 0 1.8px rgba(224,127,144,0.112)}
+    38.0%{transform:scale(1.069); box-shadow:0 0 0 1.7px rgba(224,127,144,0.107)}
+    40.0%{transform:scale(1.067); box-shadow:0 0 0 1.7px rgba(224,127,144,0.104)}
+    42.0%{transform:scale(1.066); box-shadow:0 0 0 1.6px rgba(224,127,144,0.103)}
+    44.0%{transform:scale(1.065); box-shadow:0 0 0 1.6px rgba(224,127,144,0.102)}
+    46.0%{transform:scale(1.064); box-shadow:0 0 0 1.6px rgba(224,127,144,0.100)}
+    48.0%{transform:scale(1.062); box-shadow:0 0 0 1.5px rgba(224,127,144,0.097)}
+    50.0%{transform:scale(1.058); box-shadow:0 0 0 1.4px rgba(224,127,144,0.090)}
+    52.0%{transform:scale(1.051); box-shadow:0 0 0 1.3px rgba(224,127,144,0.080)}
+    54.0%{transform:scale(1.042); box-shadow:0 0 0 1.1px rgba(224,127,144,0.066)}
+    56.0%{transform:scale(1.033); box-shadow:0 0 0 0.8px rgba(224,127,144,0.051)}
+    58.0%{transform:scale(1.024); box-shadow:0 0 0 0.6px rgba(224,127,144,0.037)}
+    60.0%{transform:scale(1.017); box-shadow:0 0 0 0.4px rgba(224,127,144,0.026)}
+    62.0%{transform:scale(1.012); box-shadow:0 0 0 0.3px rgba(224,127,144,0.019)}
+    64.0%{transform:scale(1.010); box-shadow:0 0 0 0.2px rgba(224,127,144,0.015)}
+    66.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    68.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    70.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    72.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    74.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    76.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    78.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    80.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    82.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    84.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    86.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    88.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    90.0%{transform:scale(1.008); box-shadow:0 0 0 0.2px rgba(224,127,144,0.013)}
+    92.0%{transform:scale(1.009); box-shadow:0 0 0 0.2px rgba(224,127,144,0.014)}
+    94.0%{transform:scale(1.012); box-shadow:0 0 0 0.3px rgba(224,127,144,0.018)}
+    96.0%{transform:scale(1.019); box-shadow:0 0 0 0.5px rgba(224,127,144,0.030)}
+    98.0%{transform:scale(1.037); box-shadow:0 0 0 0.9px rgba(224,127,144,0.057)}
+    100%{transform:scale(1.065); box-shadow:0 0 0 1.6px rgba(224,127,144,0.102)}
   }
   @keyframes toothGlow{
-    0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    12%{filter:drop-shadow(0 0 2.6px rgba(255,236,200,0.057)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    17.5%{filter:drop-shadow(0 0 12.0px rgba(255,236,200,0.950)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    22%{filter:drop-shadow(0 0 7.5px rgba(255,236,200,0.522)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    27%{filter:drop-shadow(0 0 6.2px rgba(255,236,200,0.399)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    40%{filter:drop-shadow(0 0 6.2px rgba(255,236,200,0.399)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    47%{filter:drop-shadow(0 0 5.0px rgba(255,236,200,0.285)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    56%{filter:drop-shadow(0 0 5.0px rgba(255,236,200,0.285)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    63%{filter:drop-shadow(0 0 4.7px rgba(255,236,200,0.257)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    72%{filter:drop-shadow(0 0 2.7px rgba(255,236,200,0.067)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
-    100%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    0.0%{filter:drop-shadow(0 0 6.1px rgba(255,236,200,0.386)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    2.0%{filter:drop-shadow(0 0 8.3px rgba(255,236,200,0.600)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    4.0%{filter:drop-shadow(0 0 10.4px rgba(255,236,200,0.798)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    6.0%{filter:drop-shadow(0 0 11.7px rgba(255,236,200,0.918)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    8.0%{filter:drop-shadow(0 0 11.8px rgba(255,236,200,0.936)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    10.0%{filter:drop-shadow(0 0 11.2px rgba(255,236,200,0.874)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    12.0%{filter:drop-shadow(0 0 10.2px rgba(255,236,200,0.778)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    14.0%{filter:drop-shadow(0 0 9.2px rgba(255,236,200,0.687)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    16.0%{filter:drop-shadow(0 0 8.5px rgba(255,236,200,0.621)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    18.0%{filter:drop-shadow(0 0 8.1px rgba(255,236,200,0.581)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    20.0%{filter:drop-shadow(0 0 7.9px rgba(255,236,200,0.562)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    22.0%{filter:drop-shadow(0 0 7.8px rgba(255,236,200,0.554)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    24.0%{filter:drop-shadow(0 0 7.8px rgba(255,236,200,0.550)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    26.0%{filter:drop-shadow(0 0 7.7px rgba(255,236,200,0.545)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    28.0%{filter:drop-shadow(0 0 7.6px rgba(255,236,200,0.534)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    30.0%{filter:drop-shadow(0 0 7.4px rgba(255,236,200,0.514)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    32.0%{filter:drop-shadow(0 0 7.1px rgba(255,236,200,0.486)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    34.0%{filter:drop-shadow(0 0 6.8px rgba(255,236,200,0.455)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    36.0%{filter:drop-shadow(0 0 6.5px rgba(255,236,200,0.427)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    38.0%{filter:drop-shadow(0 0 6.3px rgba(255,236,200,0.407)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    40.0%{filter:drop-shadow(0 0 6.2px rgba(255,236,200,0.396)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    42.0%{filter:drop-shadow(0 0 6.1px rgba(255,236,200,0.390)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    44.0%{filter:drop-shadow(0 0 6.1px rgba(255,236,200,0.387)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    46.0%{filter:drop-shadow(0 0 6.0px rgba(255,236,200,0.381)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    48.0%{filter:drop-shadow(0 0 5.9px rgba(255,236,200,0.368)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    50.0%{filter:drop-shadow(0 0 5.6px rgba(255,236,200,0.343)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    52.0%{filter:drop-shadow(0 0 5.2px rgba(255,236,200,0.303)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    54.0%{filter:drop-shadow(0 0 4.7px rgba(255,236,200,0.252)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    56.0%{filter:drop-shadow(0 0 4.1px rgba(255,236,200,0.195)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    58.0%{filter:drop-shadow(0 0 3.5px rgba(255,236,200,0.142)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    60.0%{filter:drop-shadow(0 0 3.1px rgba(255,236,200,0.100)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    62.0%{filter:drop-shadow(0 0 2.8px rgba(255,236,200,0.072)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    64.0%{filter:drop-shadow(0 0 2.6px rgba(255,236,200,0.057)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    66.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.050)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    68.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    70.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    72.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    74.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    76.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    78.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    80.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    82.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    84.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    86.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    88.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    90.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.048)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    92.0%{filter:drop-shadow(0 0 2.5px rgba(255,236,200,0.052)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    94.0%{filter:drop-shadow(0 0 2.7px rgba(255,236,200,0.069)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    96.0%{filter:drop-shadow(0 0 3.2px rgba(255,236,200,0.116)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    98.0%{filter:drop-shadow(0 0 4.3px rgba(255,236,200,0.217)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
+    100%{filter:drop-shadow(0 0 6.1px rgba(255,236,200,0.386)) drop-shadow(0 4px 6px rgba(120,80,60,.18))}
   }
   @media (prefers-reduced-motion:reduce){ .tier .band, .tier .band::after, .tier .num, .t5 .tooth{animation:none} }
