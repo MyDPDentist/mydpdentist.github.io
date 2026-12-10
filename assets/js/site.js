@@ -37,20 +37,29 @@
     if (slot && window.turnstile && slot._wid !== undefined) window.turnstile.reset(slot._wid);
   };
 
-  // "Hear it" buttons: play biomimetic.mp3 (top folder of the site)
-  var sayAudio = null;
+  // "Hear it" buttons: each tap plays the next voice (file names must match exactly, capital B)
+  var SAY_FILES = ['Biomimetic.mp3', 'Biomimetic1.mp3', 'Biomimetic2.mp3', 'Biomimetic3.mp3', 'Biomimetic4.mp3'];
+  var sayAudio = null, sayIdx = 0;
+  try { sayIdx = parseInt(localStorage.getItem('sayIdx') || '0', 10) % SAY_FILES.length || 0; } catch (e) {}
+  function stopWaves(){ document.querySelectorAll('[data-say].playing').forEach(function(x){ x.classList.remove('playing'); }); }
+  function playNext(btn, tries){
+    if (tries >= SAY_FILES.length) { stopWaves(); window.siteToast && window.siteToast('Sound could not play'); return; }
+    var file = SAY_FILES[sayIdx];
+    sayIdx = (sayIdx + 1) % SAY_FILES.length;
+    try { localStorage.setItem('sayIdx', String(sayIdx)); } catch (e) {}
+    if (sayAudio) { sayAudio.pause(); sayAudio.onended = sayAudio.onerror = null; }
+    sayAudio = new Audio(file);
+    sayAudio.onended = stopWaves;
+    sayAudio.onerror = function(){ playNext(btn, tries + 1); };      // missing file: try the next voice
+    btn.classList.add('playing');
+    var p = sayAudio.play();
+    if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') stopWaves(); });
+  }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-say]');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    if (!sayAudio) {
-      sayAudio = new Audio('biomimetic.mp3');
-      sayAudio.addEventListener('ended', function(){ document.querySelectorAll('[data-say].playing').forEach(function(x){ x.classList.remove('playing'); }); });
-    }
-    document.querySelectorAll('[data-say].playing').forEach(function(x){ x.classList.remove('playing'); });
-    sayAudio.currentTime = 0;
-    var p = sayAudio.play();
-    b.classList.add('playing');
-    if (p && p.catch) p.catch(function(){ b.classList.remove('playing'); window.siteToast && window.siteToast('Sound could not play'); });
+    stopWaves();
+    playNext(b, 0);
   });
 })();
