@@ -13,5 +13,6 @@
 window.SITE = {
   appointmentsUrl: 'https://script.google.com/macros/s/AKfycbwtq1aGARGZ4qNkUxp045C6597aBGOGdJ2v30UlRkLfcHnDBXVnolXhe2ezTRroqf0W/exec',
   testimonialsUrl: 'https://script.google.com/macros/s/AKfycbx191VZ7qrZETJDVeV809pD2YsI9cGXuOlIHBDa17beZX9RaywxnKlsZ4esYl8Z02pAkw/exec',
-  turnstileSiteKey: '0x4AAAAAAGovdpxShPcSwkI4'
+  turnstileSiteKey: '0x4AAAAAAGovdpxShPcSwkI4',
+  interactsUrl: 'https://script.google.com/macros/s/AKfycby_EQweUNnj7qnEHmiLXp5Pp9NSa6Dk2xbKYnSYw_NN2fr1ejWDqL1Kv_mxnjOJPS__TQ/exec'
 };
