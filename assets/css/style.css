@@ -304,3 +304,6 @@
   .problem .poll-btns button:hover{background:#fff4f4}
   .problem .poll-btns button.chosen{background:#8E3033; color:#fff}
   .poll-thanks{margin:12px 0 0 !important; font-size:.9rem; color:var(--muted)}
+
+  .captcha-quiet{display:flex; justify-content:center; margin:8px 0}
+  .captcha-quiet:empty{margin:0}
