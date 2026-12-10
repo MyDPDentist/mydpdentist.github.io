@@ -36,4 +36,21 @@
     var slot = form.querySelector('[data-captcha]');
     if (slot && window.turnstile && slot._wid !== undefined) window.turnstile.reset(slot._wid);
   };
+
+  // "Hear it" buttons: play biomimetic.mp3 (top folder of the site)
+  var sayAudio = null;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-say]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!sayAudio) {
+      sayAudio = new Audio('biomimetic.mp3');
+      sayAudio.addEventListener('ended', function(){ document.querySelectorAll('[data-say].playing').forEach(function(x){ x.classList.remove('playing'); }); });
+    }
+    document.querySelectorAll('[data-say].playing').forEach(function(x){ x.classList.remove('playing'); });
+    sayAudio.currentTime = 0;
+    var p = sayAudio.play();
+    b.classList.add('playing');
+    if (p && p.catch) p.catch(function(){ b.classList.remove('playing'); window.siteToast && window.siteToast('Sound could not play'); });
+  });
 })();
