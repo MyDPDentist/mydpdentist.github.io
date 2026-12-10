@@ -252,8 +252,14 @@
   @media (min-width:760px){ .t-list{grid-template-columns:1fr 1fr} }
   .t-card{margin:0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
   .t-card blockquote{white-space:pre-line; margin:6px 0 12px; font-size:1rem; line-height:1.55}
-  .t-card figcaption{display:flex; justify-content:space-between; gap:10px; font-size:.88rem; color:var(--muted)}
+  .t-card figcaption{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 12px; font-size:.88rem; color:var(--muted)}
+  .t-card figcaption > div:first-child{display:flex; flex-direction:column}
   .t-card figcaption b{color:var(--ink)}
+  .t-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .t-src{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:3px 8px; border-radius:999px; background:var(--mist); color:var(--deep)}
+  .t-src.t-google{background:#E8F0FE; color:#1A56C4} .t-src.t-yelp{background:#FDECEC; color:#B3261E}
+  .t-meta a{font-weight:700; font-size:.85rem; color:var(--deep); text-decoration:none}
+  .t-meta a:hover{text-decoration:underline}
   .stars{color:#E0A23A; letter-spacing:2px; font-size:1.05rem}
   .t-empty{color:var(--muted); padding:18px; text-align:center; background:#fff; border:1px dashed var(--line); border-radius:16px; margin:0; grid-column:1/-1}
   .t-share{background:var(--mist); padding:44px 0 52px; margin-top:30px}
