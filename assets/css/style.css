@@ -276,3 +276,31 @@
   .count-note{font-size:.78rem; color:var(--muted); text-align:right; margin-top:4px}
   .footer-links{display:flex; flex-wrap:wrap; gap:6px 16px; list-style:none; padding:0; margin:0}
   .footer-links a{color:#fff; text-decoration:none; font-weight:700}
+
+  /* Cliffhanger pause + reveal */
+  .pause{display:flex; justify-content:center; gap:14px; margin:34px 0 6px !important; font-size:2.4rem; line-height:1; color:var(--teal)}
+  .problem .pause{color:var(--problem)}
+  .pause span{animation:beat 1.6s ease-in-out infinite}
+  .pause span:nth-child(2){animation-delay:.2s} .pause span:nth-child(3){animation-delay:.4s}
+  @keyframes beat{0%,100%{opacity:.45; transform:translateY(0)} 40%{opacity:1; transform:translateY(-5px)}}
+  .reveal{font-family:var(--serif); font-weight:500; font-size:2rem; line-height:1.2; color:var(--deep); text-align:center; margin:22px 0 22px !important}
+  .problem .reveal{color:#8E3033}
+  .moment-center{display:flex; flex-direction:column; min-height:min(64vh, 520px)}
+  .moment-center .reveal{margin-top:auto !important}
+  .moment-center .reveal:last-of-type:not(:has(+ .poll)){margin-bottom:auto !important}
+  .moment-center .poll{margin-bottom:auto}
+  .moment-center .card-foot{margin-top:auto}
+  @media (prefers-reduced-motion:reduce){ .pause span{animation:none; opacity:.7} }
+
+  /* Yes / No poll */
+  .poll{margin:18px 0 6px; padding:18px 16px; border-radius:14px; background:var(--mist); text-align:center}
+  .problem .poll{background:#F8ECEC}
+  .poll-q{font-size:1.08rem; margin:0 0 14px !important}
+  .poll-btns{display:flex; gap:12px; justify-content:center}
+  .poll-btns button{min-width:110px; min-height:48px; padding:10px 22px; border-radius:999px; border:2px solid var(--deep); background:#fff; color:var(--deep); font:inherit; font-weight:700; cursor:pointer; transition:background .15s, color .15s}
+  .poll-btns button:hover{background:var(--mist)}
+  .poll-btns button.chosen{background:var(--deep); color:#fff}
+  .problem .poll-btns button{border-color:#8E3033; color:#8E3033}
+  .problem .poll-btns button:hover{background:#fff4f4}
+  .problem .poll-btns button.chosen{background:#8E3033; color:#fff}
+  .poll-thanks{margin:12px 0 0 !important; font-size:.9rem; color:var(--muted)}
