@@ -18,8 +18,20 @@
     var st = stars(t.rating); if (st) c.appendChild(st);
     var q = document.createElement('blockquote'); q.textContent = t.text; c.appendChild(q);
     var cap = document.createElement('figcaption');
-    var nm = document.createElement('b'); nm.textContent = t.name || 'Patient'; cap.appendChild(nm);
-    if (t.date) { var dt = document.createElement('span'); dt.textContent = t.date; cap.appendChild(dt); }
+    var who = document.createElement('div');
+    var nm = document.createElement('b'); nm.textContent = t.name || 'Patient'; who.appendChild(nm);
+    if (t.date) { var dt = document.createElement('span'); dt.textContent = t.date; who.appendChild(dt); }
+    cap.appendChild(who);
+    var src = t.source && t.source !== 'Website' ? t.source : '';
+    if (src || t.link) {
+      var meta = document.createElement('div'); meta.className = 't-meta';
+      if (src) { var tag = document.createElement('span'); tag.className = 't-src t-' + src.toLowerCase(); tag.textContent = 'via ' + src; meta.appendChild(tag); }
+      if (t.link && /^https:\/\//.test(t.link)) {
+        var a = document.createElement('a'); a.href = t.link; a.target = '_blank'; a.rel = 'noopener nofollow';
+        a.textContent = 'Read on ' + (src || 'original site') + ' \u2192'; meta.appendChild(a);
+      }
+      cap.appendChild(meta);
+    }
     c.appendChild(cap);
     return c;
   }
