@@ -23,12 +23,31 @@
     // shown until Yelp's script draws the review (and if it can't load)
     var a = document.createElement('a'); a.href = t.link; a.target = '_blank'; a.rel = 'nofollow noopener';
     a.textContent = 'Read ' + (t.name || 'this patient') + '\u2019s review on Yelp \u2192';
-    span.appendChild(a); c.appendChild(span);
+    span.appendChild(a);
+    var fit = document.createElement('div'); fit.className = 'yelp-fit';
+    fit.appendChild(span); c.appendChild(fit);
+    fitYelp(fit);
     if (!yelpLoaded) { yelpLoaded = true; var sc = document.createElement('script'); sc.src = 'https://www.yelp.com/embed/widgets.js'; sc.async = true; document.body.appendChild(sc); }
     return c;
   }
+  // Yelp draws a fixed-width box; shrink it (never enlarge) so it fits the card, and keep the height right
+  function fitYelp(fit){
+    var span = fit.firstChild, busy = false;
+    function apply(){
+      if (busy) return; busy = true;
+      span.style.transform = 'none'; fit.style.height = 'auto';
+      var natural = span.scrollWidth, room = fit.clientWidth;
+      if (natural && room && span.firstElementChild && span.firstElementChild.tagName !== 'A') {
+        var k = Math.min(1, room / natural);
+        if (k < 1) { span.style.transform = 'scale(' + k + ')'; fit.style.height = Math.ceil(span.offsetHeight * k) + 'px'; }
+      }
+      requestAnimationFrame(function(){ busy = false; });
+    }
+    new MutationObserver(apply).observe(span, { childList: true });          // Yelp swapped in its box
+    if (window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(apply); }).observe(fit);
+  }
   function card(t){
-    var yid = t.source === 'Yelp' ? yelpId(t.link) : '';
+    var yid = t.source === 'Yelp' && !String(t.text || '').trim() ? yelpId(t.link) : '';
     if (yid) return yelpCard(t, yid);
     var c = document.createElement('figure'); c.className = 't-card';
     var st = stars(t.rating); if (st) c.appendChild(st);
@@ -41,7 +60,12 @@
     var src = t.source && t.source !== 'Website' ? t.source : '';
     if (src || t.link) {
       var meta = document.createElement('div'); meta.className = 't-meta';
-      if (src) { var tag = document.createElement('span'); tag.className = 't-src t-' + src.toLowerCase(); tag.textContent = 'via ' + src; meta.appendChild(tag); }
+      if (src) {
+        var tag = document.createElement('span'); tag.className = 't-src t-' + src.toLowerCase();
+        if (src === 'Yelp') { tag.innerHTML = '<svg aria-hidden="true"><use href="#s-yelp"/></svg>'; tag.appendChild(document.createTextNode('Yelp')); tag.setAttribute('aria-label', 'Review from Yelp'); }
+        else tag.textContent = 'via ' + src;
+        meta.appendChild(tag);
+      }
       if (t.link && /^https:\/\//.test(t.link)) {
         var a = document.createElement('a'); a.href = t.link; a.target = '_blank'; a.rel = 'noopener nofollow';
         a.textContent = 'Read on ' + (src || 'original site') + ' \u2192'; meta.appendChild(a);
@@ -52,6 +76,17 @@
     return c;
   }
   function message(text){ list.innerHTML = ''; var p = document.createElement('p'); p.className = 't-empty'; p.textContent = text; list.appendChild(p); }
+
+  (function yelpBadge(){
+    var box = document.getElementById('tBadges'); if (!box) return;
+    var S = window.SITE || {}, rating = S.yelpRating || 5, count = S.yelpReviews || 27,
+        href = S.yelpUrl || 'https://www.yelp.com/biz/shawn-o-berry-dds-dana-point';
+    var a = document.createElement('a'); a.className = 'yelp-badge'; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<svg aria-hidden="true"><use href="#s-yelp"/></svg>';
+    var st = document.createElement('span'); st.className = 'yb-stars'; st.textContent = '\u2605\u2605\u2605\u2605\u2605'.slice(0, Math.round(rating)); a.appendChild(st);
+    var tx = document.createElement('span'); tx.textContent = Number(rating).toFixed(1) + ' \u00b7 ' + count + ' reviews on Yelp'; a.appendChild(tx);
+    box.appendChild(a);
+  })();
 
   if (!configured) message('Testimonials are coming soon.');
   else fetch(url + '?action=list')
