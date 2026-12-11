@@ -13,42 +13,19 @@
     s.textContent = '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
     return s;
   }
-  // Yelp's official embed: used when a Yelp row's Review link has the review id (?hrid=...)
-  var yelpLoaded = false;
-  function yelpId(link){ var m = /^https:\/\/(www\.)?yelp\.com\/biz\/[^?#]+\?(?:[^#]*&)?hrid=([A-Za-z0-9_-]{10,40})/.exec(link || ''); return m ? m[2] : ''; }
-  function yelpCard(t, id){
-    var c = document.createElement('figure'); c.className = 't-card t-yelp-embed';
-    var span = document.createElement('span'); span.className = 'yelp-review';
-    span.setAttribute('data-review-id', id); span.setAttribute('data-hostname', 'www.yelp.com');
-    // shown until Yelp's script draws the review (and if it can't load)
-    var a = document.createElement('a'); a.href = t.link; a.target = '_blank'; a.rel = 'nofollow noopener';
-    a.textContent = 'Read ' + (t.name || 'this patient') + '\u2019s review on Yelp \u2192';
-    span.appendChild(a);
-    var fit = document.createElement('div'); fit.className = 'yelp-fit';
-    fit.appendChild(span); c.appendChild(fit);
-    fitYelp(fit);
-    if (!yelpLoaded) { yelpLoaded = true; var sc = document.createElement('script'); sc.src = 'https://www.yelp.com/embed/widgets.js'; sc.async = true; document.body.appendChild(sc); }
+  function yelpLinkCard(t){
+    var c = document.createElement('figure'); c.className = 't-card t-yelp-link';
+    var a = document.createElement('a'); a.href = t.link || 'https://www.yelp.com/biz/shawn-o-berry-dds-dana-point'; a.target = '_blank'; a.rel = 'nofollow noopener';
+    a.innerHTML = '<svg aria-hidden="true"><use href="#s-yelp"/></svg>';
+    var txt = document.createElement('span');
+    var b = document.createElement('b'); b.textContent = (t.name || 'A patient') + '\u2019s review'; txt.appendChild(b);
+    var sm = document.createElement('small'); sm.textContent = (t.date ? t.date + ' \u00b7 ' : '') + 'Read it on Yelp \u2192'; txt.appendChild(sm);
+    a.appendChild(txt); c.appendChild(a);
     return c;
   }
-  // Yelp draws a fixed-width box; shrink it (never enlarge) so it fits the card, and keep the height right
-  function fitYelp(fit){
-    var span = fit.firstChild, busy = false;
-    function apply(){
-      if (busy) return; busy = true;
-      span.style.transform = 'none'; fit.style.height = 'auto';
-      var natural = span.scrollWidth, room = fit.clientWidth;
-      if (natural && room && span.firstElementChild && span.firstElementChild.tagName !== 'A') {
-        var k = Math.min(1, room / natural);
-        if (k < 1) { span.style.transform = 'scale(' + k + ')'; fit.style.height = Math.ceil(span.offsetHeight * k) + 'px'; }
-      }
-      requestAnimationFrame(function(){ busy = false; });
-    }
-    new MutationObserver(apply).observe(span, { childList: true });          // Yelp swapped in its box
-    if (window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(apply); }).observe(fit);
-  }
   function card(t){
-    var yid = t.source === 'Yelp' && !String(t.text || '').trim() ? yelpId(t.link) : '';
-    if (yid) return yelpCard(t, yid);
+    // Yelp row with no text pasted yet: a small, tidy link card (Yelp's own widget is no longer used)
+    if (t.source === 'Yelp' && !String(t.text || '').trim()) return yelpLinkCard(t);
     var c = document.createElement('figure'); c.className = 't-card';
     var st = stars(t.rating); if (st) c.appendChild(st);
     var q = document.createElement('blockquote'); q.textContent = t.text; c.appendChild(q);
@@ -77,25 +54,87 @@
   }
   function message(text){ list.innerHTML = ''; var p = document.createElement('p'); p.className = 't-empty'; p.textContent = text; list.appendChild(p); }
 
-  (function yelpBadge(){
-    var box = document.getElementById('tBadges'); if (!box) return;
-    var S = window.SITE || {}, rating = S.yelpRating || 5, count = S.yelpReviews || 27,
-        href = S.yelpUrl || 'https://www.yelp.com/biz/shawn-o-berry-dds-dana-point';
-    var a = document.createElement('a'); a.className = 'yelp-badge'; a.href = href; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = '<svg aria-hidden="true"><use href="#s-yelp"/></svg>';
-    var st = document.createElement('span'); st.className = 'yb-stars'; st.textContent = '\u2605\u2605\u2605\u2605\u2605'.slice(0, Math.round(rating)); a.appendChild(st);
-    var tx = document.createElement('span'); tx.textContent = Number(rating).toFixed(1) + ' \u00b7 ' + count + ' reviews on Yelp'; a.appendChild(tx);
-    box.appendChild(a);
-  })();
+  // Rating summary badges (numbers can be updated in config.js: yelpRating, yelpReviews, googleRating, googleReviews)
+  function badge(kind){
+    var S = window.SITE || {}, isYelp = kind === 'Yelp';
+    var rating = isYelp ? (S.yelpRating || 5) : (S.googleRating || 4.9),
+        count  = isYelp ? (S.yelpReviews || 27) : (S.googleReviews || 41),
+        href   = isYelp ? (S.yelpUrl || 'https://www.yelp.com/biz/shawn-o-berry-dds-dana-point')
+                        : (S.googleUrl || 'https://www.google.com/maps/search/?api=1&query=Shawn%20O%27Berry%20DDS%2C%2033493%20Del%20Obispo%20St%2C%20Dana%20Point%2C%20CA');
+    var a = document.createElement('a'); a.className = 'rating-badge rb-' + kind.toLowerCase(); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<svg aria-hidden="true"><use href="#s-' + kind.toLowerCase() + '"/></svg>';
+    var st = document.createElement('span'); st.className = 'rb-stars'; st.textContent = '\u2605\u2605\u2605\u2605\u2605'.slice(0, Math.round(rating)); a.appendChild(st);
+    var tx = document.createElement('span'); tx.textContent = Number(rating).toFixed(1) + ' \u00b7 ' + count + ' reviews'; a.appendChild(tx);
+    a.setAttribute('aria-label', Number(rating).toFixed(1) + ' out of 5 stars from ' + count + ' reviews on ' + kind);
+    return a;
+  }
+
+  // ---- Three swipe rows: website, Yelp, Google ----
+  var ROWS = [
+    { key: 'Website', title: 'From our patients', sub: 'Shared on this website' },
+    { key: 'Yelp',    title: 'On Yelp',           sub: 'Reviews from Yelp' },
+    { key: 'Google',  title: 'On Google',         sub: 'Reviews from Google' }
+  ];
+  function inviteCard(key){
+    var c = document.createElement('figure'); c.className = 't-card t-invite';
+    if (key === 'Website') c.innerHTML = '<b>Be the first to share your story</b><span>Tell others what your visit was like.</span><a class="next-link" href="#share">Leave a testimonial &#8595;</a>';
+    else { c.innerHTML = '<b>Read our reviews on ' + key + '</b><span>See what patients are saying.</span>'; var l = badge(key); l.className += ' next-link'; c.appendChild(l); }
+    return c;
+  }
+  function buildRow(def, items){
+    var row = document.createElement('section'); row.className = 't-row t-row-' + def.key.toLowerCase();
+    var head = document.createElement('div'); head.className = 't-row-head';
+    var left = document.createElement('div');
+    var h = document.createElement('h2'); h.textContent = def.title; left.appendChild(h);
+    var sub = document.createElement('p'); sub.className = 't-row-sub';
+    sub.textContent = items.length ? items.length + (items.length === 1 ? ' review' : ' reviews') + ' \u00b7 ' + def.sub : def.sub;
+    left.appendChild(sub);
+    if (def.key === 'Yelp' || def.key === 'Google') left.appendChild(badge(def.key));
+    head.appendChild(left);
+    var arrows = document.createElement('div'); arrows.className = 'arrows';
+    arrows.innerHTML = '<button class="arrow" type="button" aria-label="Previous review">&#8592;</button><button class="arrow" type="button" aria-label="Next review">&#8594;</button>';
+    head.appendChild(arrows); row.appendChild(head);
+    var track = document.createElement('div'); track.className = 't-track'; track.tabIndex = 0;
+    track.setAttribute('aria-roledescription', 'carousel'); track.setAttribute('aria-label', def.title);
+    var cards = items.length ? items.map(card) : [inviteCard(def.key)];
+    cards.forEach(function(c, i){ c.setAttribute('aria-label', (i + 1) + ' of ' + cards.length); track.appendChild(c); });
+    row.appendChild(track);
+    var dots = document.createElement('ol'); dots.className = 'dots'; row.appendChild(dots);
+    var hint = document.createElement('p'); hint.className = 'swipe-hint'; row.appendChild(hint);
+    var n = cards.length, cur = -1, seen = 0, raf = 0;
+    cards.forEach(function(c, i){ var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Go to review ' + (i + 1)); b.addEventListener('click', function(){ go(i); }); li.appendChild(b); dots.appendChild(li); });
+    var dotBtns = dots.querySelectorAll('button'), prev = arrows.children[0], next = arrows.children[1];
+    function step(){ return n > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1; }
+    function perView(){ return Math.max(1, Math.round(track.clientWidth / step())); }
+    function go(i){ track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * step(), behavior: 'smooth' }); }
+    function set(i){
+      if (i === cur) return; cur = i;
+      var last = Math.min(n - 1, i + perView() - 1); if (last > seen) seen = last;
+      for (var k = 0; k < n; k++) dotBtns[k].className = (k <= seen ? 'seen' : '') + (k >= i && k <= last ? ' current' : '');
+      prev.disabled = i <= 0; next.disabled = last >= n - 1;
+      var left = n - 1 - last;
+      hint.innerHTML = left > 0 ? 'Swipe for ' + left + ' more <span>&#8594;</span>' : (n > 1 ? 'That\u2019s all for now' : '');
+    }
+    track.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; set(Math.round(track.scrollLeft / step())); }); }, { passive: true });
+    prev.addEventListener('click', function(){ go(cur - 1); });
+    next.addEventListener('click', function(){ go(cur + 1); });
+    track.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+    window.addEventListener('resize', function(){ cur = -1; set(Math.round(track.scrollLeft / step())); });
+    requestAnimationFrame(function(){ set(0); });
+    if (n < 2) { dots.style.display = 'none'; arrows.style.visibility = 'hidden'; }
+    return row;
+  }
 
   if (!configured) message('Testimonials are coming soon.');
   else fetch(url + '?action=list')
     .then(function(r){ return r.json(); })
     .then(function(res){
       var items = (res && res.items) || [];
-      if (!items.length) return message('No testimonials yet. Be the first to share your experience below.');
       list.innerHTML = '';
-      items.forEach(function(t){ list.appendChild(card(t)); });
+      ROWS.forEach(function(def){
+        var mine = items.filter(function(t){ return (t.source || 'Website') === def.key; });
+        list.appendChild(buildRow(def, mine));
+      });
     })
     .catch(function(){ message('Testimonials could not be loaded right now. Please try again later.'); });
 
