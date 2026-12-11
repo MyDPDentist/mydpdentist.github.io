@@ -13,7 +13,23 @@
     s.textContent = '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
     return s;
   }
+  // Yelp's official embed: used when a Yelp row's Review link has the review id (?hrid=...)
+  var yelpLoaded = false;
+  function yelpId(link){ var m = /^https:\/\/(www\.)?yelp\.com\/biz\/[^?#]+\?(?:[^#]*&)?hrid=([A-Za-z0-9_-]{10,40})/.exec(link || ''); return m ? m[2] : ''; }
+  function yelpCard(t, id){
+    var c = document.createElement('figure'); c.className = 't-card t-yelp-embed';
+    var span = document.createElement('span'); span.className = 'yelp-review';
+    span.setAttribute('data-review-id', id); span.setAttribute('data-hostname', 'www.yelp.com');
+    // shown until Yelp's script draws the review (and if it can't load)
+    var a = document.createElement('a'); a.href = t.link; a.target = '_blank'; a.rel = 'nofollow noopener';
+    a.textContent = 'Read ' + (t.name || 'this patient') + '\u2019s review on Yelp \u2192';
+    span.appendChild(a); c.appendChild(span);
+    if (!yelpLoaded) { yelpLoaded = true; var sc = document.createElement('script'); sc.src = 'https://www.yelp.com/embed/widgets.js'; sc.async = true; document.body.appendChild(sc); }
+    return c;
+  }
   function card(t){
+    var yid = t.source === 'Yelp' ? yelpId(t.link) : '';
+    if (yid) return yelpCard(t, yid);
     var c = document.createElement('figure'); c.className = 't-card';
     var st = stars(t.rating); if (st) c.appendChild(st);
     var q = document.createElement('blockquote'); q.textContent = t.text; c.appendChild(q);
