@@ -511,3 +511,8 @@
   .poll-btns .say-round:hover{background:#fff4f4}
   @media (prefers-reduced-motion:reduce){ .say.playing .w1, .say.playing .w2{animation:none} }
   .nowrap{white-space:nowrap}
+  /* Yelp official review embed */
+  .t-yelp-embed{padding:12px; overflow:hidden}
+  .t-yelp-embed .yelp-review{display:block; min-height:40px}
+  .t-yelp-embed .yelp-review > a{display:inline-block; padding:8px 4px; font-weight:700; color:#B3261E; text-decoration:none}
+  .t-yelp-embed iframe{max-width:100% !important}
