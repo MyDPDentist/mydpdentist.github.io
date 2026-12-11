@@ -511,8 +511,22 @@
   .poll-btns .say-round:hover{background:#fff4f4}
   @media (prefers-reduced-motion:reduce){ .say.playing .w1, .say.playing .w2{animation:none} }
   .nowrap{white-space:nowrap}
-  /* Yelp official review embed */
-  .t-yelp-embed{padding:12px; overflow:hidden}
+  /* Yelp official review embed: scaled to fit the card so nothing is cut off */
+  .t-yelp-embed{padding:10px; overflow:hidden}
   .t-yelp-embed .yelp-review{display:block; min-height:40px}
   .t-yelp-embed .yelp-review > a{display:inline-block; padding:8px 4px; font-weight:700; color:#B3261E; text-decoration:none}
-  .t-yelp-embed iframe{max-width:100% !important}
+  .t-yelp-embed .yelp-fit{position:relative; overflow:hidden}
+  .t-yelp-embed .yelp-fit > .yelp-review{transform-origin:0 0; width:max-content}
+  .t-jump{margin:10px 0 0 !important}
+  .t-jump a{font-weight:700; text-decoration:none}
+  .t-cta{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 18px; margin:22px 0 6px; padding:20px; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
+  .t-cta b{display:block; font-family:var(--serif); font-weight:500; font-size:1.3rem; color:var(--deep)}
+  .t-cta span{display:block; color:var(--muted); font-size:.95rem; max-width:44ch}
+  @media (max-width:640px){ .t-cta .btn{width:100%} }
+  .t-src.t-yelp{display:inline-flex; align-items:center; gap:4px}
+  .t-src.t-yelp svg{width:13px; height:13px; fill:#D32323}
+  .t-badges{margin:14px 0 0 !important}
+  .yelp-badge{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:#fff; border:1px solid var(--line); text-decoration:none; color:var(--ink); font-size:.9rem; font-weight:700}
+  .yelp-badge svg{width:18px; height:18px; fill:#D32323}
+  .yelp-badge .yb-stars{color:#D32323; letter-spacing:1px}
+  .yelp-badge:hover{border-color:#D32323}
