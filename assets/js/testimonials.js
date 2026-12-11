@@ -26,7 +26,7 @@
   function card(t){
     // Yelp row with no text pasted yet: a small, tidy link card (Yelp's own widget is no longer used)
     if (t.source === 'Yelp' && !String(t.text || '').trim()) return yelpLinkCard(t);
-    var c = document.createElement('figure'); c.className = 't-card';
+    var c = document.createElement('figure'); c.className = 't-card' + (t.source === 'Yelp' || t.source === 'Google' ? ' t-from-' + t.source.toLowerCase() : '');
     var st = stars(t.rating); if (st) c.appendChild(st);
     var q = document.createElement('blockquote'); q.textContent = t.text; c.appendChild(q);
     var cap = document.createElement('figcaption');
@@ -40,6 +40,7 @@
       if (src) {
         var tag = document.createElement('span'); tag.className = 't-src t-' + src.toLowerCase();
         if (src === 'Yelp') { tag.innerHTML = '<svg aria-hidden="true"><use href="#s-yelp"/></svg>'; tag.appendChild(document.createTextNode('Yelp')); tag.setAttribute('aria-label', 'Review from Yelp'); }
+        else if (src === 'Google') { tag.innerHTML = '<svg aria-hidden="true"><use href="#s-google-color"/></svg>'; tag.appendChild(document.createTextNode('Google')); tag.setAttribute('aria-label', 'Review from Google'); }
         else tag.textContent = 'via ' + src;
         meta.appendChild(tag);
       }
@@ -62,7 +63,7 @@
         href   = isYelp ? (S.yelpUrl || 'https://www.yelp.com/biz/shawn-o-berry-dds-dana-point')
                         : (S.googleUrl || 'https://www.google.com/maps/search/?api=1&query=Shawn%20O%27Berry%20DDS%2C%2033493%20Del%20Obispo%20St%2C%20Dana%20Point%2C%20CA');
     var a = document.createElement('a'); a.className = 'rating-badge rb-' + kind.toLowerCase(); a.href = href; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = '<svg aria-hidden="true"><use href="#s-' + kind.toLowerCase() + '"/></svg>';
+    a.innerHTML = '<svg aria-hidden="true"><use href="#s-' + (isYelp ? 'yelp' : 'google-color') + '"/></svg>';
     var st = document.createElement('span'); st.className = 'rb-stars'; st.textContent = '\u2605\u2605\u2605\u2605\u2605'.slice(0, Math.round(rating)); a.appendChild(st);
     var tx = document.createElement('span'); tx.textContent = Number(rating).toFixed(1) + ' \u00b7 ' + count + ' reviews'; a.appendChild(tx);
     a.setAttribute('aria-label', Number(rating).toFixed(1) + ' out of 5 stars from ' + count + ' reviews on ' + kind);
