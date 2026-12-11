@@ -27,6 +27,7 @@
     // Yelp row with no text pasted yet: a small, tidy link card (Yelp's own widget is no longer used)
     if (t.source === 'Yelp' && !String(t.text || '').trim()) return yelpLinkCard(t);
     var c = document.createElement('figure'); c.className = 't-card' + (t.source === 'Yelp' || t.source === 'Google' ? ' t-from-' + t.source.toLowerCase() : '');
+    if (/biomim[ae]tic/i.test(t.text || '')) c.className += ' t-bio';
     var st = stars(t.rating); if (st) c.appendChild(st);
     var q = document.createElement('blockquote'); q.textContent = t.text; c.appendChild(q);
     var cap = document.createElement('figcaption');
