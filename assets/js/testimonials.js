@@ -109,19 +109,28 @@
     function step(){ return n > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1; }
     function perView(){ return Math.max(1, Math.round(track.clientWidth / step())); }
     function go(i){ track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * step(), behavior: 'smooth' }); }
+    function fit(a, b){
+      // Track is only as tall as the card(s) on screen, not the longest review in the row
+      var h = 0; for (var k = a; k <= b; k++) h = Math.max(h, cards[k].offsetHeight);
+      var cs = getComputedStyle(track);
+      track.style.height = (h + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px';
+    }
     function set(i){
       if (i === cur) return; cur = i;
       var last = Math.min(n - 1, i + perView() - 1); if (last > seen) seen = last;
       for (var k = 0; k < n; k++) dotBtns[k].className = (k <= seen ? 'seen' : '') + (k >= i && k <= last ? ' current' : '');
       prev.disabled = i <= 0; next.disabled = last >= n - 1;
       var left = n - 1 - last;
+      fit(i, last);
       hint.innerHTML = left > 0 ? 'Swipe for ' + left + ' more <span>&#8594;</span>' : (n > 1 ? 'That\u2019s all for now' : '');
     }
     track.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; set(Math.round(track.scrollLeft / step())); }); }, { passive: true });
     prev.addEventListener('click', function(){ go(cur - 1); });
     next.addEventListener('click', function(){ go(cur + 1); });
     track.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
-    window.addEventListener('resize', function(){ cur = -1; set(Math.round(track.scrollLeft / step())); });
+    function refit(){ cur = -1; set(Math.round(track.scrollLeft / step())); }
+    window.addEventListener('resize', refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
     requestAnimationFrame(function(){ set(0); });
     if (n < 2) { dots.style.display = 'none'; arrows.style.visibility = 'hidden'; }
     return row;
