@@ -556,3 +556,17 @@
   .t-invite{justify-content:center; gap:6px; text-align:center; padding:26px 18px}
   .t-invite b{font-family:var(--serif); font-weight:500; font-size:1.25rem; color:var(--deep)}
   .t-invite span{color:var(--muted)}
+
+  /* Brand colours: Yelp red, Google's own colours */
+  .t-from-yelp .stars, .t-yelp-link .stars{color:#D32323}
+  .t-from-google .stars{color:#FBBC04}
+  .t-src.t-yelp{background:#D32323; color:#fff}
+  .t-src.t-yelp svg{fill:#fff}
+  .t-src.t-google{display:inline-flex; align-items:center; gap:5px; background:#fff; color:#3C4043; border:1px solid #DADCE0}
+  .t-src.t-google svg{width:13px; height:13px}
+  .t-from-yelp .t-meta a{color:#D32323}
+  .t-from-google .t-meta a{color:#1A73E8}
+  .rb-yelp{color:#fff; background:#D32323; border-color:#D32323}
+  .rb-yelp svg{fill:#fff} .rb-yelp .rb-stars{color:#fff}
+  .rb-google{color:#3C4043; border-color:#DADCE0}
+  .rb-google .rb-stars{color:#FBBC04}
