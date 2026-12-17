@@ -329,6 +329,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAttach); else renderAttach();
   window.StandQuiz = { open: open, saved: loadSaved };
 
+  // ---------- TEMPORARY: "Clear saved data" button for testing ----------
+  // Shows a small button in the bottom-left corner of any page that loads quiz.js.
+  // It wipes everything this site saved in the browser (quiz result, reading progress,
+  // visitor ID, the "Hear it" voice) and reloads the page. Set to false to hide it.
+  var SHOW_CLEAR_BUTTON = true;
+  if (SHOW_CLEAR_BUTTON) {
+    var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
+    cbtn.type = 'button';
+    cbtn.setAttribute('style', 'position:fixed;left:10px;bottom:10px;z-index:300;padding:8px 12px;border-radius:999px;border:1px solid #D7E6E2;background:#fff;color:#5C6966;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;opacity:.85');
+    cbtn.addEventListener('click', function(){
+      try { localStorage.clear(); } catch (e) {}
+      try { sessionStorage.clear(); } catch (e) {}
+      window.__standResult = null;
+      cbtn.textContent = 'Cleared \u2713';
+      setTimeout(function(){ location.reload(); }, 500);
+    });
+    var addBtn = function(){ document.body.appendChild(cbtn); };
+    if (document.body) addBtn(); else document.addEventListener('DOMContentLoaded', addBtn);
+  }
+
   // ---------- Button ----------
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-stand]'); if (!b) return;
