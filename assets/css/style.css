@@ -579,27 +579,71 @@
   .t-track{box-sizing:border-box; transition:height .25s ease}
   @media (prefers-reduced-motion:reduce){ .t-track{transition:none} }
 
-/* ===== Skimmable cards: bold key lines, red option names, big destinations ===== */
-  .card p.key, .card h4.key{font-weight:700; color:var(--ink)}
-  .card h3 .opt{color:var(--ink)}
-  .card h3 .hl{color:var(--deep)}
-  .problem .card h3 .hl{color:var(--problem)}
+/* ===== Learn page: the doctor's own structure and emphasis ===== */
+  :root{ --sec-problem:#1D2725; --sec-answers:#5E8A7E; --sec-solution:#3A6496; --dr-red:#D24345; --dr-blue:#3D9BE9 }
+
+  /* Three section blocks at the top, like his Learn More page */
+  .sections{display:grid; gap:14px; max-width:760px; margin:24px auto 0; text-align:left}
+  .sec{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); border-radius:16px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:0 8px 22px -16px rgba(0,0,0,.35)}
+  .sec-head{display:flex; flex-direction:column; justify-content:center; gap:4px; padding:18px 20px; color:#fff; text-decoration:none}
+  .sec-head b{font-family:var(--serif); font-weight:500; font-size:1.55rem; line-height:1.1}
+  .sec-head span{font-size:.78rem; opacity:.85; line-height:1.3}
+  .sec-problem .sec-head{background:var(--sec-problem)} .sec-answers .sec-head{background:var(--sec-answers)} .sec-solution .sec-head{background:var(--sec-solution)}
+  .sec ul{list-style:none; margin:0; padding:10px 16px; display:flex; flex-direction:column; justify-content:center}
+  .sec li a{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); text-decoration:none; font-weight:700; font-size:.95rem; line-height:1.3}
+  .sec li:last-child a{border-bottom:0}
+  .sec li a::after{content:"\2192"; flex-shrink:0; opacity:.6}
+  .sec-problem li a{color:var(--sec-problem)} .sec-answers li a{color:#3F6E62} .sec-solution li a{color:var(--sec-solution)}
+  @media (max-width:640px){ .sec{grid-template-columns:1fr} .sec-head{flex-direction:row; align-items:baseline; justify-content:space-between; padding:12px 16px} .sec-head b{font-size:1.3rem} .sec-head span br{display:none} .sec ul{padding:4px 16px} }
+
+  /* Section colors on the decks */
+  .deck-section.problem .deck-label{color:var(--sec-problem)} .deck-section.answers .deck-label{color:var(--sec-answers)} .deck-section.solution .deck-label{color:var(--sec-solution)}
+  .problem .card .part{background:var(--sec-problem); color:#fff}
+  .answers .card .part{background:var(--sec-answers); color:#fff}
+  .solution .card .part{background:var(--sec-solution); color:#fff}
+  .problem .dots button{border-color:var(--sec-problem)} .problem .dots button.seen{background:var(--sec-problem)} .problem .dots button.current{background:var(--sec-problem); border-color:var(--sec-problem)}
+  .answers .dots button{border-color:var(--sec-answers)} .answers .dots button.seen{background:var(--sec-answers)} .answers .dots button.current{background:#3F6E62; border-color:#3F6E62}
+  .solution .dots button{border-color:var(--sec-solution)} .solution .dots button.seen{background:var(--sec-solution)} .solution .dots button.current{background:#28497A; border-color:#28497A}
+
+  /* His emphasis: big bold titles, blue question, red subtitle, red options and destinations */
+  .card.part-start h3{font-size:1.65rem; font-weight:600}
+  .card.part-start h3::after{content:""; display:block; width:56px; height:3px; border-radius:3px; background:var(--dr-blue); margin-top:10px}
+  .card .lede{color:var(--dr-blue); font-family:var(--serif); font-size:1.2rem; margin:0 0 12px}
+  .card .sub{color:var(--dr-red); font-style:normal; font-weight:700}
+  .card h4{font-family:var(--sans); font-weight:800; color:var(--ink)}
+  .card h3 .opt{color:var(--ink)} .card h3 .hl, .card h4 .hl{color:var(--dr-red)}
+  .card .big{font-family:var(--sans); font-weight:800; font-size:1.08rem; color:var(--ink)}
   .callout{display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline; padding:14px 16px}
-  .callout dt{text-transform:none; letter-spacing:0; font-size:.95rem; font-weight:800; color:var(--ink)}
+  .callout dt{text-transform:none; letter-spacing:0; font-size:1rem; font-weight:800; color:var(--ink)}
   .callout dt::after{content:":"}
   .callout dd{margin:0}
-  .callout dt:first-of-type, .callout dt:first-of-type + dd{font-family:var(--serif); font-size:1.2rem; line-height:1.25}
-  .callout dt:first-of-type + dd{font-weight:600; color:var(--deep)}
-  .problem .callout dt:first-of-type + dd{color:var(--problem)}
+  .callout dt:first-of-type, .callout dt:first-of-type + dd{font-size:1.15rem; line-height:1.3}
+  .callout dt:first-of-type + dd{font-weight:800; color:var(--dr-red)}
   .callout dt:last-of-type, .callout dt:last-of-type + dd{font-weight:800}
-  @media (max-width:640px){ .callout{grid-template-columns:1fr; gap:2px} .callout dd{margin-bottom:8px} .callout dd:last-child{margin-bottom:0} }
+  @media (max-width:640px){ .callout{grid-template-columns:1fr; gap:2px} .callout dd{margin-bottom:8px} .callout dd:last-child{margin-bottom:0} .card.part-start h3{font-size:1.5rem} }
+
+  /* Gist cards */
+  .gist-list{list-style:none; counter-reset:g; padding:0 !important; margin:12px 0 !important}
+  .gist-list li{margin:0 !important; counter-increment:g}
+  .gist-list button{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:9px 8px; border:0; border-bottom:1px solid var(--line); background:none; font:inherit; font-weight:800; color:var(--ink); cursor:pointer}
+  .gist-list li:last-child button{border-bottom:0}
+  .gist-list button::before{content:counter(g); flex-shrink:0; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:.8rem; color:#fff; background:var(--deep)}
+  .problem .gist-list button::before{background:var(--sec-problem)} .answers .gist-list button::before{background:var(--sec-answers)} .solution .gist-list button::before{background:var(--sec-solution)}
+  .gist-list button::after{content:"\203A"; margin-left:auto; font-size:1.3rem; opacity:.45}
+  .gist-list button:hover{background:var(--mist)}
+  .gist-opt{margin:14px 0 0}
+  .gist-opt h4{margin:0 0 6px !important}
+  .gist-opt h4 button, .gist-h{background:none; border:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer}
+  .gist-opt h4 button:hover .hl, .gist-h:hover{text-decoration:underline}
+  .gist-opt .callout{margin:0}
+  .gist-more{margin:14px 0 0 !important}
+  .gist-card .values{grid-template-columns:1fr 1fr}
 
   /* "Just the gist" / "Read everything" switch */
-  .read-mode{display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:640px; margin:12px auto 0}
+  .read-mode{display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:760px; margin:14px auto 0}
   .read-mode button{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 8px; border-radius:14px; border:1.5px solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer}
   .read-mode button b{font-size:.95rem}
   .read-mode button span{font-size:.78rem; color:var(--muted)}
   .read-mode button.on{border-color:var(--deep); background:var(--deep); color:#fff}
   .read-mode button.on span{color:#DCEDE8}
   .mode-link{background:none; border:0; padding:0; font:inherit; font-weight:700; color:var(--deep); text-decoration:underline; cursor:pointer}
-  .read-gist .card .cycle li{padding-top:5px; padding-bottom:5px}
