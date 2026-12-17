@@ -196,6 +196,11 @@
       li.appendChild(b); d.dotsEl.appendChild(li);
     });
     d.dots = d.dotsEl.querySelectorAll('button');
+    if (window.ResizeObserver) {
+      if (d.ro) d.ro.disconnect();
+      d.ro = new ResizeObserver(function(){ var c = d.cards[d.current]; if (c) d.track.style.height = c.offsetHeight + 14 + 'px'; });
+      cards.forEach(function(c){ d.ro.observe(c); });
+    }
     wirePolls(d);
     var label = document.querySelector('[data-chapter="' + d.name + '"]');
     if (label) label.innerHTML = n + ' cards &middot; ' + d.mins + ' min read';
@@ -212,7 +217,7 @@
     d.track.scrollTo({left: i * step(d), behavior: 'smooth'});
   }
   function setIndex(d, i){
-    if (i === d.current) return;
+    if (i === d.current) { if (d.cards[i]) d.track.style.height = d.cards[i].offsetHeight + 14 + 'px'; return; }
     d.current = i; if (i > d.seen) d.seen = i;
     var n = d.cards.length;
     for (var k = 0; k < n; k++) {
