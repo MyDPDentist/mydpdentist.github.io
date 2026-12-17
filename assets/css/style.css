@@ -579,7 +579,7 @@
   .t-track{box-sizing:border-box; transition:height .25s ease}
   @media (prefers-reduced-motion:reduce){ .t-track{transition:none} }
 
-/* ===== Learn page: the doctor's own structure and emphasis ===== */
+  /* ===== Learn page: the doctor's own structure and emphasis ===== */
   :root{ --sec-problem:#1D2725; --sec-answers:#5E8A7E; --sec-solution:#3A6496; --dr-red:#D24345; --dr-blue:#3D9BE9 }
 
   /* Three section blocks at the top, like his Learn More page */
