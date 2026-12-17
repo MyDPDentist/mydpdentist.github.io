@@ -91,9 +91,9 @@
 .sq-bars{list-style:none; padding:0; margin:6px 0 10px; display:grid; gap:6px}\
 .sq-bars li{display:grid; grid-template-columns:22px 108px 1fr; align-items:center; gap:8px; font-size:.82rem}\
 .sq-bars .n{width:22px; height:22px; border-radius:50%; border:2px solid #C9707F; color:#9C4555; font-weight:700; font-size:.72rem; display:grid; place-items:center}\
-.sq-bars .bar{height:10px; border-radius:6px; background:#EEF2F1; overflow:hidden}\
-.sq-bars .bar i{display:block; height:100%; border-radius:6px; background:#AAD8CF; transition:width .6s ease}\
-.sq-bars li.flag .bar i{background:#E9A06F} .sq-bars li.here .bar i{background:#0E6352} .sq-bars li.here{font-weight:700}\
+.sq-bars .sq-bar{display:block; height:10px; border-radius:6px; background:#EEF2F1; overflow:hidden}\
+.sq-bars .sq-bar i{display:block; height:100%; border-radius:6px; background:#AAD8CF; transition:width .6s ease}\
+.sq-bars li.flag .sq-bar i{background:#E9A06F} .sq-bars li.here .sq-bar i{background:#0E6352} .sq-bars li.here{font-weight:700}\
 .sq-note{font-size:.78rem; color:#5C6966; margin-top:8px !important}\
 ';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -216,7 +216,7 @@
       '<h3>' + esc(cfg[key + '_title']) + '</h3><p>' + esc(cfg[key + '_text']) + '</p><ul class="sq-bars">';
     for (var t = 5; t >= 1; t--){
       var L = r.levels[t], pct = L.asked ? Math.round((L.avg - 1) / 4 * 100) : 0;
-      h += '<li class="' + (L.flag ? 'flag ' : '') + (!r.healthy && t === r.here ? 'here' : '') + '"><span class="n">' + t + '</span><span>' + esc(LEVEL_SHORT[t]) + '</span><span class="bar"><i style="width:' + Math.max(4, pct) + '%"></i></span></li>';
+      h += '<li class="' + (L.flag ? 'flag ' : '') + (!r.healthy && t === r.here ? 'here' : '') + '"><span class="n">' + t + '</span><span>' + esc(LEVEL_SHORT[t]) + '</span><span class="sq-bar"><i style="width:' + Math.max(4, pct) + '%"></i></span></li>';
     }
     h += '</ul><p class="sq-note">The pyramid is built from the bottom up, so the lowest level with a concern is where to start. This is a quick guide, not a diagnosis: an exam tells us for sure.</p>' +
       (onDone ? '<div class="sq-btns"><button type="button" class="btn btn-deep" data-use>Add this to my request</button></div>'
