@@ -54,16 +54,16 @@
 
   // ---------- Styles (kept here so style.css needs no changes) ----------
   var css = '\
-.stand-cta{display:flex; justify-content:center; margin:14px 0 4px}\
+.stand-cta{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:14px 0 4px}\
 .stand-cta .btn{min-height:46px; padding:10px 22px; font-size:.98rem}\
 .stand-cta .btn svg{width:18px; height:18px}\
 .tier .num{position:relative}\
 .tier.stand-here .band, .tier.stand-here .tooth{outline:3px solid #0E6352; outline-offset:2px; border-radius:6px}\
-.tier.stand-here .num{background:#0E6352; border-color:#0E6352; color:#fff; box-shadow:0 0 0 5px rgba(14,99,82,.18)}\
+.tier.stand-here .num{background:#0E6352; border-color:#0E6352; color:#fff; transform:scale(1.25); animation:standNum 2s ease-in-out infinite}\
+@keyframes standNum{0%,100%{box-shadow:0 0 0 4px rgba(14,99,82,.18)} 50%{box-shadow:0 0 0 9px rgba(14,99,82,.08)}}\
 .tier.stand-here .band small{display:none}\
 .stand-ar{position:absolute; left:-17px; top:50%; width:0; height:0; margin-top:-8px; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:11px solid #0E6352; animation:standNudge 1.4s ease-in-out infinite}\
 .stand-pill{display:inline-flex; align-items:center; gap:5px; margin-top:4px; background:#0E6352; color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; padding:3px 9px; border-radius:999px; box-shadow:0 4px 10px -4px rgba(14,99,82,.7); animation:standIn .5s cubic-bezier(.3,1.5,.5,1) both}\
-.stand-pill::before{content:""; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:6px solid #fff}\
 @keyframes standIn{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:scale(1)}}\
 @keyframes standNudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)}}\
 .sq-back{position:fixed; inset:0; z-index:200; background:rgba(16,30,27,.55); display:flex; align-items:center; justify-content:center; padding:16px; animation:sqFade .2s ease both}\
@@ -223,15 +223,16 @@
   function mark(r, quiet){
     var pyrs = document.querySelectorAll('.pyr');
     pyrs.forEach(function(p){
-      p.querySelectorAll('.stand-ar, .stand-pill').forEach(function(m){ m.remove(); });
+      p.querySelectorAll('.stand-pill').forEach(function(m){ m.remove(); });
       p.querySelectorAll('.stand-here').forEach(function(t){ t.classList.remove('stand-here'); });
       var tier = p.querySelector('.tier.t' + r.here); if (!tier) return;
       tier.classList.add('stand-here');
-      var num = tier.querySelector('.num'); if (num) num.appendChild(el('span', 'stand-ar'));
       var spot = tier.querySelector('.band') || tier.querySelector('.tooth-text');
       if (spot) spot.appendChild(el('span', 'stand-pill', r.healthy ? 'You\u2019re on top' : 'You are here'));
     });
-    document.querySelectorAll('[data-stand]').forEach(function(b){ b.innerHTML = b.innerHTML.replace('See where I stand', 'Check again'); });
+    document.querySelectorAll('.stand-cta').forEach(function(c){
+      c.innerHTML = '<a class="btn btn-deep" href="index.html#contact">Book now</a><button type="button" class="btn btn-line" data-stand>Check again</button>';
+    });
     if (quiet) return;
     var target = (lastPyr && document.body.contains(lastPyr)) ? lastPyr : pyrs[0];
     if (target) target.scrollIntoView({ behavior:'smooth', block:'center' });
@@ -264,16 +265,16 @@
   }
 
   // ---------- Appointment form: "Include my Where I stand result" ----------
-  var PYR_ICON = '<svg class="pyr-ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z" fill="#FFFCF5" stroke="#B89A6A" stroke-width="1"/><path d="M12.3 12h7.4l1.6 4H10.7z" fill="#F4D6D2"/><path d="M10.3 17h11.4l1.6 4H8.7z" fill="#EFB8BF"/><path d="M8.3 22h15.4l1.6 4H6.7z" fill="#E89AA7"/><path d="M6.3 27h19.4l1.3 3H5z" fill="#E07F90"/></svg>';
+  var PYR_ICON = '<svg class="pyr-ic" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z" fill="#FFFCF5" stroke="#B89A6A" stroke-width="1"/><path d="M12.3 12h7.4l1.6 4H10.7z" fill="#F4D6D2"/><path d="M10.3 17h11.4l1.6 4H8.7z" fill="#EFB8BF"/><path d="M8.3 22h15.4l1.6 4H6.7z" fill="#E89AA7"/><path d="M6.3 27h19.4l1.3 3H5z" fill="#E07F90"/></svg>';
   var css2 = '\
 .stand-attach{text-align:left; margin:4px 0 14px; padding:12px 14px; border:1px solid #D7E6E2; border-radius:14px; background:#F7FBFA}\
 .stand-attach .check{margin:0; align-items:center}\
 .stand-attach .check input:disabled + .pyr-ic, .stand-attach .check input:disabled ~ span{opacity:.5}\
-.stand-attach .pyr-ic{width:28px; height:28px; flex-shrink:0}\
-.stand-attach .sa-sum{margin:6px 0 0 30px; font-size:.84rem; color:#5C6966; line-height:1.4}\
+.stand-attach .pyr-ic{width:18px; height:18px; flex-shrink:0}\
+.stand-attach .sa-sum{margin:6px 0 0 0; font-size:.84rem; color:#5C6966; line-height:1.4}\
 .stand-attach .sa-sum b{color:#0E6352}\
-.stand-attach .sa-btn{display:inline-flex; align-items:center; gap:6px; margin:8px 0 0 30px; min-height:40px; padding:6px 14px; border-radius:999px; border:1.5px solid #0E6352; background:#fff; color:#0E6352; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer}\
-.stand-attach .sa-btn .pyr-ic{width:20px; height:20px}\
+.stand-attach .sa-btn{display:inline-flex; align-items:center; gap:6px; margin:8px 0 0 0; min-height:40px; padding:6px 14px; border-radius:999px; border:1.5px solid #0E6352; background:#fff; color:#0E6352; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer}\
+.stand-attach .sa-btn .pyr-ic{width:16px; height:16px}\
 .stand-attach .sa-link{background:none; border:0; padding:0; color:#0E6352; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}\
 ';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
