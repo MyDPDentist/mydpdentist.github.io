@@ -253,12 +253,17 @@
     for (var t = 1; t <= 5; t++){ var L = r.levels[t]; avg.push(L.asked ? Math.round(L.avg * 10) / 10 : null); flag.push(L.flag ? 1 : 0); }
     var key = r.healthy ? 'healthy' : 'level' + r.here;
     var rec = { v:1, level:r.here, healthy:r.healthy, title:String(cfg[key + '_title'] || ''), avg:avg, flag:flag, taken:(function(d){ return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })(new Date()) };
-    try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {}
+    var j = JSON.stringify(rec);
+    try { sessionStorage.setItem(KEY, j); } catch (e) {}
+    try { localStorage.setItem(KEY, j); } catch (e) {}
     renderAttach();
   }
   function loadSaved(){
     try {
-      var r = JSON.parse(localStorage.getItem(KEY) || 'null');
+      var raw = null;
+      try { raw = sessionStorage.getItem(KEY); } catch (e) {}
+      if (!raw) try { raw = localStorage.getItem(KEY); } catch (e) {}
+      var r = JSON.parse(raw || 'null');
       if (!r || !r.taken || (Date.now() - new Date(r.taken).getTime()) > 30 * 864e5) return null;
       return r;
     } catch (e) { return null; }
@@ -270,7 +275,7 @@
 .stand-attach{text-align:left; margin:4px 0 14px; padding:12px 14px; border:1px solid #D7E6E2; border-radius:14px; background:#F7FBFA}\
 .stand-attach .check{margin:0; align-items:center}\
 .stand-attach .check input:disabled + .pyr-ic, .stand-attach .check input:disabled ~ span{opacity:.5}\
-.stand-attach .pyr-ic{width:18px; height:18px; flex-shrink:0}\
+.stand-attach .pyr-ic{flex-shrink:0}\
 .stand-attach .sa-sum{margin:6px 0 0 0; font-size:.84rem; color:#5C6966; line-height:1.4}\
 .stand-attach .sa-sum b{color:#0E6352}\
 .stand-attach .sa-btn{display:inline-flex; align-items:center; gap:6px; margin:8px 0 0 0; min-height:40px; padding:6px 14px; border-radius:999px; border:1.5px solid #0E6352; background:#fff; color:#0E6352; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer}\
@@ -279,10 +284,25 @@
 ';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
   var NAMES = ['Gums', 'Decay', 'Wear & cracks', 'Repair', 'Cosmetic'];
+  // Mini pyramid icon; the reader's level is filled in dark green
+  function pyrIcon(level, size){
+    var on = '#0E6352', bands = [
+      [5, '<path d="M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z" stroke="#B89A6A" stroke-width="1" fill="', '#FFFCF5'],
+      [4, '<path d="M12.3 12h7.4l1.6 4H10.7z" fill="', '#F4D6D2'],
+      [3, '<path d="M10.3 17h11.4l1.6 4H8.7z" fill="', '#EFB8BF'],
+      [2, '<path d="M8.3 22h15.4l1.6 4H6.7z" fill="', '#E89AA7'],
+      [1, '<path d="M6.3 27h19.4l1.3 3H5z" fill="', '#E07F90']
+    ];
+    var h = '<svg class="pyr-ic" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" style="flex-shrink:0" aria-hidden="true">';
+    bands.forEach(function(b){ var hit = level && b[0] === level; h += b[1] + (hit ? on : b[2]) + '"' + (hit && b[0] === 5 ? ' stroke="' + on + '"' : '') + (level && !hit ? ' opacity=".45"' : '') + '/>'; });
+    return h + '</svg>';
+  }
   function renderAttach(){
     document.querySelectorAll('[data-stand-attach]').forEach(function(box){
       var r = loadSaved(), cb = box.querySelector('input[type=checkbox]'), hid = box.querySelector('input[name=stand_result]'), sum = box.querySelector('.sa-sum');
       if (!cb || !hid || !sum) return;
+      var ic = box.querySelector('label .pyr-ic');
+      if (ic) ic.outerHTML = pyrIcon(r ? r.level : 0, r ? 30 : 18);
       if (r){
         cb.disabled = false;
         var d = new Date(r.taken + 'T12:00:00').toLocaleDateString(undefined, { month:'short', day:'numeric' });
@@ -301,6 +321,11 @@
     var box = b.closest('[data-stand-attach]');
     open(null, function(){ var cb = box.querySelector('input[type=checkbox]'); renderAttach(); if (cb && !cb.disabled){ cb.checked = true; renderAttach(); } });
   });
+  document.addEventListener('submit', function(e){
+    var box = e.target.querySelector && e.target.querySelector('[data-stand-attach]'); if (!box) return;
+    var r = loadSaved(), cb = box.querySelector('input[type=checkbox]'), hid = box.querySelector('input[name=stand_result]');
+    if (hid) hid.value = (r && cb && cb.checked) ? JSON.stringify(r) : '';
+  }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAttach); else renderAttach();
   window.StandQuiz = { open: open, saved: loadSaved };
 
