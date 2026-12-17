@@ -318,10 +318,10 @@
       if (r){
         cb.disabled = false;
         var d = new Date(r.taken + 'T12:00:00').toLocaleDateString(undefined, { month:'short', day:'numeric' });
-        sum.innerHTML = (r.healthy ? '<b>On solid ground</b>' : '<b>Level ' + r.level + ': ' + esc(r.title) + '</b>') + ' &middot; taken ' + esc(d) + ' &middot; <button type="button" class="sa-link" data-stand-retake>Retake</button>';
+        sum.innerHTML = (r.healthy ? '<b>On solid ground</b>' : '<b>Level ' + r.level + ': ' + esc(r.title) + '</b>') + ' &middot; taken ' + esc(d) + ' &middot; <button type="button" class="sa-link" data-stand-retake>Retake</button> &middot; <button type="button" class="sa-link" data-pyr-peek>What is this?</button>';
       } else {
         cb.checked = false; cb.disabled = true;
-        sum.innerHTML = 'Not taken yet. It takes about a minute.<br><button type="button" class="sa-btn" data-stand-take>' + PYR_ICON + 'Find out where I stand</button>';
+        sum.innerHTML = 'Not taken yet. It takes about a minute. <button type="button" class="sa-link" data-pyr-peek>What is the pyramid?</button><br><button type="button" class="sa-btn" data-stand-take>' + PYR_ICON + 'Find out where I stand</button>';
       }
       hid.value = (r && cb.checked) ? JSON.stringify(r) : '';
     });
@@ -339,7 +339,51 @@
     if (hid) hid.value = (r && cb && cb.checked) ? JSON.stringify(r) : '';
   }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAttach); else renderAttach();
-  window.StandQuiz = { open: open, saved: loadSaved };
+  // ---------- Peek at the pyramid card without leaving the page ----------
+  // Borrows "The Pyramid of No Dental Problems" card straight from learn.html, so it always
+  // matches the Learn page, and shows it in the same pop-up as the quiz.
+  var peekCard = null;
+  function getPeekCard(){
+    if (peekCard) return Promise.resolve(peekCard);
+    return fetch('learn.html', { cache:'force-cache' }).then(function(r){ return r.text(); }).then(function(html){
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var card = doc.querySelector('[data-id="solution-2"]'); if (!card) throw new Error('no card');
+      card.querySelectorAll('.part, hr.split, .stand-cta, .share, .card-foot').forEach(function(n){ n.remove(); });
+      peekCard = card.innerHTML; return peekCard;
+    });
+  }
+  function peek(){
+    back = el('div', 'sq-back'); box = el('div', 'sq sq-peek'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'The Pyramid of No Dental Problems');
+    back.appendChild(box); document.body.appendChild(back);
+    document.documentElement.style.overflow = 'hidden';
+    back.addEventListener('click', function(e){ if (e.target === back) close(); });
+    idx = -1; qs = qs || []; document.addEventListener('keydown', onKey);
+    shell('<p class="sq-kick">Quick look</p><h3>Loading\u2026</h3>');
+    getPeekCard().then(function(inner){
+      shell('<p class="sq-kick">Quick look &middot; from our Learn page</p><div class="peek-body">' + inner + '</div>' +
+        '<div class="sq-btns"><button type="button" class="btn btn-deep" data-peek-close>Back to my form</button>' +
+        '<a class="btn btn-line" href="learn.html#solution" target="_blank" rel="noopener">Read the whole section &#8599;</a></div>');
+      var r = loadSaved();
+      if (r){
+        var tier = box.querySelector('.tier.t' + r.level);
+        if (tier){ tier.classList.add('stand-here'); var spot = tier.querySelector('.band') || tier.querySelector('.tooth-text');
+          if (spot) spot.appendChild(el('span', 'stand-pill', r.healthy ? 'You\u2019re on top' : 'You are here')); }
+      }
+      box.querySelector('[data-peek-close]').addEventListener('click', close);
+    }).catch(function(){
+      shell('<p class="sq-kick">Quick look</p><h3>The Pyramid of No Dental Problems</h3><p>We couldn\u2019t load it here. You can open it in a new tab without losing your form.</p>' +
+        '<div class="sq-btns"><a class="btn btn-deep" href="learn.html#solution" target="_blank" rel="noopener">Open in a new tab &#8599;</a></div>');
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-pyr-peek]'); if (!b) return;
+    e.preventDefault(); peek();
+  });
+  if (document.querySelector('[data-stand-attach]')) setTimeout(function(){ getPeekCard().catch(function(){}); }, 2500);   // warm it up
+  var css3 = '.sq-peek{max-width:600px}.sq-peek .peek-body h3{margin:0 0 8px}.sq-peek .peek-body p{line-height:1.55; margin:0 0 .6em}.sq-peek .pyr{margin:18px 0 22px}';
+  var st3 = document.createElement('style'); st3.textContent = css3; document.head.appendChild(st3);
+
+  window.StandQuiz = { open: open, saved: loadSaved, peek: peek };
 
   // ---------- TEMPORARY: "Clear saved data" button for testing ----------
   // Shows a small button in the bottom-left corner of any page that loads quiz.js.
@@ -349,7 +393,7 @@
   if (SHOW_CLEAR_BUTTON) {
     var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
     cbtn.type = 'button';
-    cbtn.setAttribute('style', 'position:fixed;left:10px;bottom:10px;z-index:300;padding:8px 12px;border-radius:999px;border:1px solid #D7E6E2;background:#fff;color:#5C6966;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;opacity:.85');
+    cbtn.setAttribute('style', 'position:fixed;left:10px;bottom:10px;z-index:150;padding:8px 12px;border-radius:999px;border:1px solid #D7E6E2;background:#fff;color:#5C6966;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;opacity:.85');
     cbtn.addEventListener('click', function(){
       try { localStorage.clear(); } catch (e) {}
       try { sessionStorage.clear(); } catch (e) {}
