@@ -578,3 +578,28 @@
   .t-card.t-bio{border-color:#E6C77A; box-shadow:0 0 0 1px rgba(230,199,122,.55), 0 0 16px 2px rgba(224,170,60,.32)}
   .t-track{box-sizing:border-box; transition:height .25s ease}
   @media (prefers-reduced-motion:reduce){ .t-track{transition:none} }
+
+/* ===== Skimmable cards: bold key lines, red option names, big destinations ===== */
+  .card p.key, .card h4.key{font-weight:700; color:var(--ink)}
+  .card h3 .opt{color:var(--ink)}
+  .card h3 .hl{color:var(--deep)}
+  .problem .card h3 .hl{color:var(--problem)}
+  .callout{display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline; padding:14px 16px}
+  .callout dt{text-transform:none; letter-spacing:0; font-size:.95rem; font-weight:800; color:var(--ink)}
+  .callout dt::after{content:":"}
+  .callout dd{margin:0}
+  .callout dt:first-of-type, .callout dt:first-of-type + dd{font-family:var(--serif); font-size:1.2rem; line-height:1.25}
+  .callout dt:first-of-type + dd{font-weight:600; color:var(--deep)}
+  .problem .callout dt:first-of-type + dd{color:var(--problem)}
+  .callout dt:last-of-type, .callout dt:last-of-type + dd{font-weight:800}
+  @media (max-width:640px){ .callout{grid-template-columns:1fr; gap:2px} .callout dd{margin-bottom:8px} .callout dd:last-child{margin-bottom:0} }
+
+  /* "Just the gist" / "Read everything" switch */
+  .read-mode{display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:640px; margin:12px auto 0}
+  .read-mode button{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 8px; border-radius:14px; border:1.5px solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer}
+  .read-mode button b{font-size:.95rem}
+  .read-mode button span{font-size:.78rem; color:var(--muted)}
+  .read-mode button.on{border-color:var(--deep); background:var(--deep); color:#fff}
+  .read-mode button.on span{color:#DCEDE8}
+  .mode-link{background:none; border:0; padding:0; font:inherit; font-weight:700; color:var(--deep); text-decoration:underline; cursor:pointer}
+  .read-gist .card .cycle li{padding-top:5px; padding-bottom:5px}
