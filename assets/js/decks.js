@@ -15,19 +15,15 @@
   // ---- Two ways to read: "The gist" (just the headlines, bold lines and destinations) or everything ----
   var MODE = 'quick';
   try { MODE = localStorage.getItem('learnMode') || 'quick'; } catch (e) {}
-  var KEEP = '.part, h3, .key, .big, .reveal, .beat, .poll, .callout, .cycle, blockquote, .pyr, .stand-cta, .values, .btns, .card-foot';
-  function gist(root){
-    Array.prototype.slice.call(root.children).forEach(function(card){
-      card.querySelectorAll('hr.split').forEach(function(h){ h.remove(); });
-      Array.prototype.slice.call(card.children).forEach(function(el){ if (!el.matches(KEEP)) el.remove(); });
-      card.querySelectorAll('.callout dt').forEach(function(dt){
-        if (/^note/i.test(dt.textContent.trim())) { var dd = dt.nextElementSibling; if (dd && dd.tagName === 'DD') dd.remove(); dt.remove(); }
-      });
-    });
+  // Gist mode shows the short "gist" cards (his headlines, destinations and closing lines);
+  // full mode shows every card. Each mode removes the other's cards before the deck is built.
+  function gist(root, quick){
+    var q = quick === undefined ? MODE === 'quick' : quick;
+    root.querySelectorAll(q ? ':scope > .card:not(.gist-card)' : ':scope > .gist-card').forEach(function(c){ c.remove(); });
     return root;
   }
   function minsOf(html, quick){
-    var tmp = document.createElement('div'); tmp.innerHTML = html; if (quick) gist(tmp);
+    var tmp = document.createElement('div'); tmp.innerHTML = html; gist(tmp, !!quick);
     return Math.max(1, Math.round(((tmp.textContent.match(/\S+/g) || []).length) / 220));
   }
   document.body.classList.toggle('read-gist', MODE === 'quick');
@@ -116,7 +112,7 @@
     d.mins = MODE === 'quick' ? d.minsQuick : d.minsFull;
     readLine(d);
     d.track.innerHTML = d.src;
-    if (MODE === 'quick') gist(d.track);
+    gist(d.track);
     var cards = splitBeats(d, Array.prototype.slice.call(d.track.children));
     if (MOBILE.matches) {
       // Phones: re-flow each section into screen-sized cards (more, shorter cards)
@@ -202,7 +198,7 @@
     d.dots = d.dotsEl.querySelectorAll('button');
     wirePolls(d);
     var label = document.querySelector('[data-chapter="' + d.name + '"]');
-    if (label) label.innerHTML = n + ' cards<br>' + d.mins + ' min read';
+    if (label) label.innerHTML = n + ' cards &middot; ' + d.mins + ' min read';
     var start = 0;
     if (keepId) { var kb = keepId.replace(/(r\d+)?(p\d+)?$/, ''), hit = -1; cards.forEach(function(c, k){ if (c.dataset.id === keepId) hit = k; else if (hit < 0 && c.dataset.id === kb) start = k; }); if (hit >= 0) start = hit; }
     d.track.scrollLeft = start ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
@@ -244,7 +240,7 @@
     var found = decks.some(function(d){ return d.cards.some(function(c){ return c.dataset.id === id; }); });
     decks.forEach(function(d){
       d.cards.forEach(function(c, k){
-        if (c.dataset.id === id || (!found && c.dataset.id === base)) { found = true;
+        if (c.dataset.id === id || c.dataset.part === id || (!found && c.dataset.id === base)) { found = true;
           d.track.scrollLeft = k * step(d); setIndex(d, k);
           setTimeout(function(){ d.deck.scrollIntoView({behavior:'auto', block:'start'}); }, 50);
         }
@@ -261,8 +257,30 @@
   var onChange = function(){ decks.forEach(function(d){ var c = d.cards[d.current]; build(d, c && c.dataset.id); }); };
   if (MOBILE.addEventListener) MOBILE.addEventListener('change', onChange); else MOBILE.addListener(onChange);
 
+  // Jump to a card by id (phones split cards into pages; the first page keeps the id)
+  function jumpTo(id){
+    var found = false;
+    decks.forEach(function(d){ d.cards.forEach(function(c, k){
+      if (!found && (c.dataset.id === id || c.dataset.part === id)) { found = true; d.track.scrollLeft = k * step(d); setIndex(d, k);
+        setTimeout(function(){ d.deck.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
+    }); });
+    return found;
+  }
+  function setMode(m){
+    if (m === MODE) return;
+    MODE = m; try { localStorage.setItem('learnMode', m); } catch (err) {}
+    document.body.classList.toggle('read-gist', MODE === 'quick');
+    showMode && showMode(); decks.forEach(function(d){ build(d); });
+  }
+  document.addEventListener('click', function(e){
+    var g = e.target.closest && e.target.closest('[data-goto]');
+    if (g) { e.preventDefault(); setMode('full'); jumpTo(g.getAttribute('data-goto')); return; }
+    var p = e.target.closest && e.target.closest('[data-part-link]');
+    if (p) { e.preventDefault(); var id = p.getAttribute('data-part-link'); if (!jumpTo(id)) jumpTo('g-' + id); history.replaceState(null, '', '#' + id); }
+  });
+
   // Mode switch: under the chapter tiles, plus a link in each section's read-time line
-  var intro = document.querySelector('.learn-intro .chapters');
+  var intro = document.querySelector('.learn-intro .sections') || document.querySelector('.learn-intro .chapters');
   if (intro) {
     var sw = document.createElement('div'); sw.className = 'read-mode'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'How much do you want to read?');
     var q = 0, f = 0; decks.forEach(function(d){ q += d.minsQuick; f += d.minsFull; });
@@ -275,8 +293,7 @@
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-mode]'); if (!b) return;
     var m = b.getAttribute('data-mode'); if (m === MODE) return;
-    MODE = m; try { localStorage.setItem('learnMode', m); } catch (err) {}
-    document.body.classList.toggle('read-gist', MODE === 'quick');
-    showMode(); onChange();
+    var keep = null; decks.forEach(function(d){ var c = d.cards[d.current]; if (!keep && c && c.getBoundingClientRect().top < innerHeight && c.getBoundingClientRect().bottom > 0) keep = c.dataset.part || null; });
+    setMode(m); if (keep) jumpTo(keep);
   });
 })();
