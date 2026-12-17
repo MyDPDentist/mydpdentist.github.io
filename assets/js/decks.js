@@ -49,7 +49,7 @@
     // Live indicator: update on every animation frame while scrolling
     d.track.addEventListener('scroll', function(){
       if (!d.raf) d.raf = requestAnimationFrame(function(){ d.raf = 0; setIndex(d, nearest(d)); });
-      clearTimeout(d.settle); d.settle = setTimeout(function(){ settle(d); }, 140);
+      clearTimeout(d.settle); d.settle = setTimeout(function(){ settle(d); fit(d); }, 140);
     }, {passive:true});
   });
 
@@ -203,7 +203,7 @@
     d.dots = d.dotsEl.querySelectorAll('button');
     if (window.ResizeObserver) {
       if (d.ro) d.ro.disconnect();
-      d.ro = new ResizeObserver(function(){ var c = d.cards[d.current]; if (c) d.track.style.height = c.offsetHeight + 14 + 'px'; });
+      d.ro = new ResizeObserver(function(){ fit(d); });
       cards.forEach(function(c){ d.ro.observe(c); });
     }
     wirePolls(d);
@@ -215,14 +215,24 @@
     setIndex(d, start);
   }
 
+  function fit(d){
+    var L = d.track.scrollLeft, W = d.track.clientWidth, h = 0, base = d.cards[0] ? d.cards[0].offsetLeft : 0;
+    d.cards.forEach(function(c){ var x = c.offsetLeft - base; if (x < L + W - 20 && x + c.offsetWidth > L + 20) h = Math.max(h, c.offsetHeight); });
+    if (!h && d.cards[d.current]) h = d.cards[d.current].offsetHeight;
+    if (h) d.track.style.height = h + 14 + 'px';
+  }
   function step(d){ return d.cards.length > 1 ? d.cards[1].offsetLeft - d.cards[0].offsetLeft : 1; }
-  function nearest(d){ return Math.max(0, Math.min(d.cards.length - 1, Math.round(d.track.scrollLeft / step(d)))); }
+  function nearest(d){
+    var max = d.track.scrollWidth - d.track.clientWidth;
+    if (d.cards.length > 1 && max > 0 && d.track.scrollLeft >= max - 4) return d.cards.length - 1;
+    return Math.max(0, Math.min(d.cards.length - 1, Math.round(d.track.scrollLeft / step(d))));
+  }
   function go(d, i){
     i = Math.max(0, Math.min(d.cards.length - 1, i));
     d.track.scrollTo({left: i * step(d), behavior: 'smooth'});
   }
   function setIndex(d, i){
-    if (i === d.current) { if (d.cards[i]) d.track.style.height = d.cards[i].offsetHeight + 14 + 'px'; return; }
+    if (i === d.current) { fit(d); return; }
     d.current = i; if (i > d.seen) d.seen = i;
     var n = d.cards.length;
     for (var k = 0; k < n; k++) {
@@ -234,7 +244,7 @@
     d.prev.disabled = i === 0; d.next.disabled = i === n-1;
     var left = n-1-i;
     d.hintEl.innerHTML = left ? 'Swipe <span>&#8594;</span>' : '';
-    d.track.style.height = d.cards[i].offsetHeight + 14 + 'px';
+    fit(d);
     window.track && window.track.progress(d.name, i + 1, n, d.cards[i].dataset.id, MOBILE.matches ? 'phone' : 'desktop');
   }
   function settle(d){
@@ -242,7 +252,7 @@
     var top = d.deck.getBoundingClientRect().top;
     if (top < -40) window.scrollTo({top: window.scrollY + top - (MOBILE.matches ? 40 : 70), behavior: 'smooth'});
   }
-  function fitHeights(){ decks.forEach(function(d){ if (d.cards[d.current]) d.track.style.height = d.cards[d.current].offsetHeight + 14 + 'px'; }); }
+  function fitHeights(){ decks.forEach(function(d){ if (d.cards.length) fit(d); }); }
 
   function openFromHash(){
     var id = location.hash.slice(1); if (!id) return;
