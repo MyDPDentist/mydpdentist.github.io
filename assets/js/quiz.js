@@ -284,17 +284,29 @@
 ';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
   var NAMES = ['Gums', 'Decay', 'Wear & cracks', 'Repair', 'Cosmetic'];
-  // Mini pyramid icon; the reader's level is filled in dark green
+  // Pyramid icon for the form. With a result, their level is highlighted and an arrow
+  // points at it (level 5: the tooth glows gold).
   function pyrIcon(level, size){
-    var on = '#0E6352', bands = [
-      [5, '<path d="M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z" stroke="#B89A6A" stroke-width="1" fill="', '#FFFCF5'],
-      [4, '<path d="M12.3 12h7.4l1.6 4H10.7z" fill="', '#F4D6D2'],
-      [3, '<path d="M10.3 17h11.4l1.6 4H8.7z" fill="', '#EFB8BF'],
-      [2, '<path d="M8.3 22h15.4l1.6 4H6.7z" fill="', '#E89AA7'],
-      [1, '<path d="M6.3 27h19.4l1.3 3H5z" fill="', '#E07F90']
-    ];
-    var h = '<svg class="pyr-ic" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" style="flex-shrink:0" aria-hidden="true">';
-    bands.forEach(function(b){ var hit = level && b[0] === level; h += b[1] + (hit ? on : b[2]) + '"' + (hit && b[0] === 5 ? ' stroke="' + on + '"' : '') + (level && !hit ? ' opacity=".45"' : '') + '/>'; });
+    var on = '#0E6352';
+    var bands = {
+      5: { d:'M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z', fill:'#FFFCF5', y:6.5, x:19.8 },
+      4: { d:'M12.3 12h7.4l1.6 4H10.7z', fill:'#F4D6D2', y:14, x:21.6 },
+      3: { d:'M10.3 17h11.4l1.6 4H8.7z', fill:'#EFB8BF', y:19, x:23.6 },
+      2: { d:'M8.3 22h15.4l1.6 4H6.7z', fill:'#E89AA7', y:24, x:25.6 },
+      1: { d:'M6.3 27h19.4l1.3 3H5z', fill:'#E07F90', y:28.5, x:27.3 }
+    };
+    var w = level ? 46 : 32;
+    var h = '<svg class="pyr-ic" width="' + Math.round(size * w / 32) + '" height="' + size + '" viewBox="0 0 ' + w + ' 32" style="flex-shrink:0;overflow:visible" aria-hidden="true">' +
+      '<defs><filter id="pyrGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6" result="b"/><feFlood flood-color="#F2B33D"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+    for (var lv = 5; lv >= 1; lv--){
+      var B = bands[lv], hit = level === lv;
+      if (lv === 5) h += '<path d="' + B.d + '" fill="' + (hit ? '#FFF6DA' : B.fill) + '" stroke="' + (hit ? '#E0A23A' : '#B89A6A') + '" stroke-width="' + (hit ? 1.4 : 1) + '"' + (hit ? ' filter="url(#pyrGlow)"' : '') + (level && !hit ? ' opacity=".5"' : '') + '/>';
+      else h += '<path d="' + B.d + '" fill="' + (hit ? on : B.fill) + '"' + (level && !hit ? ' opacity=".5"' : '') + '/>';
+    }
+    if (level){
+      var T = bands[level], x = T.x + 1.2, y = T.y;
+      h += '<path d="M' + x + ',' + y + ' l5,-3.6 v2.3 h8 v2.6 h-8 v2.3 z" fill="' + on + '"><animateTransform attributeName="transform" type="translate" values="0 0;1.6 0;0 0" dur="1.4s" repeatCount="indefinite"/></path>';
+    }
     return h + '</svg>';
   }
   function renderAttach(){
@@ -302,7 +314,7 @@
       var r = loadSaved(), cb = box.querySelector('input[type=checkbox]'), hid = box.querySelector('input[name=stand_result]'), sum = box.querySelector('.sa-sum');
       if (!cb || !hid || !sum) return;
       var ic = box.querySelector('label .pyr-ic');
-      if (ic) ic.outerHTML = pyrIcon(r ? r.level : 0, r ? 30 : 18);
+      if (ic) ic.outerHTML = pyrIcon(r ? r.level : 0, r ? 58 : 40);
       if (r){
         cb.disabled = false;
         var d = new Date(r.taken + 'T12:00:00').toLocaleDateString(undefined, { month:'short', day:'numeric' });
