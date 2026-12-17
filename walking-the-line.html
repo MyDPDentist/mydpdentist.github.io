@@ -90,7 +90,7 @@
   .tok .face > svg, .tok .deck{filter:saturate(var(--sat,1)); transition:filter .8s}
   .tok .face{border-color:color-mix(in srgb, var(--line) calc(var(--sat,1) * 100%), #E3E3E3)}
   .tok.faded{filter:grayscale(1); opacity:.32}
-  .tok.hero .face, .tok.hero .deck{border-color:var(--best);} .tok.hero .face{ box-shadow:0 0 0 6px rgba(63,174,92,.15), 0 0 24px 4px rgba(63,174,92,.35)}
+  .tok.star .face, .tok.star .deck{border-color:var(--best);} .tok.star .face{ box-shadow:0 0 0 6px rgba(63,174,92,.15), 0 0 24px 4px rgba(63,174,92,.35)}
   /* Insurance banners, right under each tooth */
   .tok .ribbon{position:absolute; left:50%; bottom:-9px; z-index:2; white-space:nowrap; font-size:.6rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; padding:2px 7px; border-radius:5px; box-shadow:0 3px 6px -3px rgba(0,0,0,.4); transform:translateX(-50%) scale(0); transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
   .tok.nocover .ribbon{background:var(--problem); transform:translateX(-50%) scale(1)}
@@ -388,7 +388,7 @@
     { title:'The tooth-colored era', toks:{ inlay:['g22',1,'faded'], crown:[16,1,'faded'], silver:[70,1,'faded'], tccrown:[12,4,'cycling'], tcfill:[80,4,'cycling'] },
       body:'Around the 1980s, people wanted restorations that matched their teeth instead of silver or gold. Done fast and cheap, tooth-colored crowns and fillings landed even further from the line, in both directions.',
       facts:[['i-tccrown','Tooth-colored crown','Removes more of the tooth than it needs to.'],['i-tcfill','Tooth-colored filling','Often doesn\u2019t hold up, so it needs redoing.'],['e-cycle','The redo cycle','Many get replaced every 2 to 5 years, and the tooth is drilled again each time.']] },
-    { title:'Now: biomimetic restorations', toks:{ inlay:['g22',1,'faded'], crown:[16,1,'faded'], silver:[70,1,'faded'], tccrown:[12,4,'faded'], tcfill:[80,4,'faded'], bio:['g0',0,'hero'] },
+    { title:'Now: biomimetic restorations', toks:{ inlay:['g22',1,'faded'], crown:[16,1,'faded'], silver:[70,1,'faded'], tccrown:[12,4,'faded'], tcfill:[80,4,'faded'], bio:['g0',0,'star'] },
       body:'Biomimetic restorations are tooth-colored and sit just above the line: closer to what is best for the tooth than the gold inlay or onlay, and far closer than tooth-colored crowns and fillings.',
       facts:[['i-bio','Biomimetic','Bonded in layers to work like the natural tooth, keeping as much of it as possible.']] },
     { title:'Walking the line', finale:true, toks:{},
@@ -420,7 +420,7 @@
     Object.keys(toks).forEach(function(k){
       var el = toks[k], d = e.toks[k];
       el.classList.toggle('on', !!d);
-      ['faded','hero','nocover','cover','cycling'].forEach(function(c){ el.classList.toggle(c, !!d && d[2] === c); });
+      ['faded','star','nocover','cover','cycling'].forEach(function(c){ el.classList.toggle(c, !!d && d[2] === c); });
       if (d){ var sz = sizeFor(d[1]), above = typeof d[0] === 'string'; el.classList.toggle('up', above); el.style.top = above ? 'auto' : d[0] + '%'; el.style.bottom = above ? 'calc(50% + ' + (parseInt(d[0].slice(1), 10) + 3) + 'px)' : 'auto'; el.setAttribute('data-use', d[1]); var dist = above ? parseInt(d[0].slice(1), 10) / 4 : Math.abs(d[0] - 50); el.style.setProperty('--sat', Math.max(.12, 1 - dist / 50 * .9).toFixed(2)); el.style.setProperty('--sz', sz + 'px'); el.style.marginTop = above ? '0' : -(sz / 2) + 'px'; el.style.transform = 'scale(1)'; }
       else el.style.transform = '';
     });
