@@ -12,16 +12,34 @@
     else prompt('Copy this link:', url);
   }
 
+  // ---- Two ways to read: "The gist" (just the headlines, bold lines and destinations) or everything ----
+  var MODE = 'quick';
+  try { MODE = localStorage.getItem('learnMode') || 'quick'; } catch (e) {}
+  var KEEP = '.part, h3, .key, .big, .reveal, .beat, .poll, .callout, .cycle, blockquote, .pyr, .stand-cta, .values, .btns, .card-foot';
+  function gist(root){
+    Array.prototype.slice.call(root.children).forEach(function(card){
+      card.querySelectorAll('hr.split').forEach(function(h){ h.remove(); });
+      Array.prototype.slice.call(card.children).forEach(function(el){ if (!el.matches(KEEP)) el.remove(); });
+      card.querySelectorAll('.callout dt').forEach(function(dt){
+        if (/^note/i.test(dt.textContent.trim())) { var dd = dt.nextElementSibling; if (dd && dd.tagName === 'DD') dd.remove(); dt.remove(); }
+      });
+    });
+    return root;
+  }
+  function minsOf(html, quick){
+    var tmp = document.createElement('div'); tmp.innerHTML = html; if (quick) gist(tmp);
+    return Math.max(1, Math.round(((tmp.textContent.match(/\S+/g) || []).length) / 220));
+  }
+  document.body.classList.toggle('read-gist', MODE === 'quick');
+
   var decks = [];
   document.querySelectorAll('[data-deck]').forEach(function(deck){
     var d = { name: deck.getAttribute('data-deck'), deck: deck, track: deck.querySelector('[data-track]'),
       dotsEl: deck.querySelector('[data-dots]'), countEl: deck.querySelector('[data-count]'), hintEl: deck.querySelector('[data-hint]'),
       prev: deck.querySelector('[data-prev]'), next: deck.querySelector('[data-next]'), cards: [], dots: [], current: -1, seen: 0, raf: 0 };
     d.src = d.track.innerHTML;
-    var tmp = document.createElement('div'); tmp.innerHTML = d.src;
-    var words = (tmp.textContent.match(/\S+/g) || []).length;
-    d.mins = Math.max(1, Math.round(words / 220));
-    deck.querySelector('[data-read]').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About ' + d.mins + ' min read';
+    d.minsFull = minsOf(d.src, false); d.minsQuick = minsOf(d.src, true);
+    d.mins = MODE === 'quick' ? d.minsQuick : d.minsFull;
     decks.push(d);
 
     d.prev.addEventListener('click', function(){ go(d, d.current - 1); });
@@ -88,8 +106,17 @@
     });
   }
 
+  function readLine(d){
+    var el = d.deck.querySelector('[data-read]'); if (!el) return;
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
+      (MODE === 'quick' ? 'The gist &middot; about ' + d.minsQuick + ' min &middot; <button type="button" class="mode-link" data-mode="full">Read everything</button>'
+                        : 'About ' + d.minsFull + ' min read &middot; <button type="button" class="mode-link" data-mode="quick">Just the gist</button>');
+  }
   function build(d, keepId){
+    d.mins = MODE === 'quick' ? d.minsQuick : d.minsFull;
+    readLine(d);
     d.track.innerHTML = d.src;
+    if (MODE === 'quick') gist(d.track);
     var cards = splitBeats(d, Array.prototype.slice.call(d.track.children));
     if (MOBILE.matches) {
       // Phones: re-flow each section into screen-sized cards (more, shorter cards)
@@ -233,4 +260,23 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeights);
   var onChange = function(){ decks.forEach(function(d){ var c = d.cards[d.current]; build(d, c && c.dataset.id); }); };
   if (MOBILE.addEventListener) MOBILE.addEventListener('change', onChange); else MOBILE.addListener(onChange);
+
+  // Mode switch: under the chapter tiles, plus a link in each section's read-time line
+  var intro = document.querySelector('.learn-intro .chapters');
+  if (intro) {
+    var sw = document.createElement('div'); sw.className = 'read-mode'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'How much do you want to read?');
+    var q = 0, f = 0; decks.forEach(function(d){ q += d.minsQuick; f += d.minsFull; });
+    sw.innerHTML = '<button type="button" data-mode="quick"><b>&#9889; Just the gist</b><span>about ' + q + ' min</span></button>' +
+                   '<button type="button" data-mode="full"><b>&#128214; Read everything</b><span>about ' + f + ' min</span></button>';
+    intro.parentNode.insertBefore(sw, intro.nextSibling);
+  }
+  function showMode(){ document.querySelectorAll('.read-mode [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === MODE); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === MODE); }); }
+  showMode();
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-mode]'); if (!b) return;
+    var m = b.getAttribute('data-mode'); if (m === MODE) return;
+    MODE = m; try { localStorage.setItem('learnMode', m); } catch (err) {}
+    document.body.classList.toggle('read-gist', MODE === 'quick');
+    showMode(); onChange();
+  });
 })();
