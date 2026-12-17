@@ -15,7 +15,7 @@
 <link rel="icon" type="image/jpeg" sizes="192x192" href="icon.jpg">
 <link rel="shortcut icon" type="image/jpeg" href="icon.jpg">
 <link rel="apple-touch-icon" href="icon.jpg">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -41,10 +41,13 @@
     <div class="wrap">
       <h1 class="sec-title">What is biomimetic dentistry?</h1>
       <p>And how is it different from what other dentists do? The answers may surprise you.</p>
-      <div class="chapters">
-        <a href="#problem">The Problem<span data-chapter="problem"></span></a>
-        <a href="#answers">The Answers<span data-chapter="answers"></span></a>
-        <a href="#solution">Your Solution<span data-chapter="solution"></span></a>
+      <div class="sections">
+        <div class="sec sec-problem"><a class="sec-head" href="#problem"><b>The Problem</b><span data-chapter="problem"></span></a>
+          <ul><li><a href="#problem-1" data-part-link="problem-1">The Twenty-Thousand-Dollar Question</a></li><li><a href="#problem-7" data-part-link="problem-7">How Did We Get Here?</a></li></ul></div>
+        <div class="sec sec-answers"><a class="sec-head" href="#answers"><b>The Answers</b><span data-chapter="answers"></span></a>
+          <ul><li><a href="#answers-1" data-part-link="answers-1">Thinking Like a Structural Engineer</a></li><li><a href="#answers-5" data-part-link="answers-5">The Tooth Comes Before the Procedure</a></li><li><a href="#answers-7" data-part-link="answers-7">Fillings and Crowns No More</a></li></ul></div>
+        <div class="sec sec-solution"><a class="sec-head" href="#solution"><b>Your Solution</b><span data-chapter="solution"></span></a>
+          <ul><li><a href="#solution-1" data-part-link="solution-1">Where Do You Find This Kind of Dentistry?</a></li><li><a href="#solution-7" data-part-link="solution-7">What Do You Want From Your Dentist?</a></li></ul></div>
       </div>
     </div>
   </section>
@@ -60,17 +63,56 @@
         <ol class="dots" data-dots aria-label="Card progress"></ol>
         <div class="track" data-track aria-roledescription="carousel" aria-label="The Problem">
 
-          <article class="card" data-id="problem-1">
-            <span class="part">Part 1 · The Twenty-Thousand-Dollar Question</span>
-            <h3>What should you do about a cavity?</h3>
+          <!-- ===== "Just the gist" cards (only shown in gist mode) ===== -->
+          <article class="card gist-card part-start" data-id="g-problem-1" data-part="problem-1">
+            <span class="part">The Problem · Part 1</span>
+            <h3>The Twenty-Thousand-Dollar Question</h3>
+            <p class="lede">What should you do about a cavity?</p>
+            <div class="gist-opt">
+              <h4><button type="button" data-goto="problem-3"><span class="opt">Option #1:</span> <span class="hl">Do Nothing</span></button></h4>
+              <dl class="callout"><dt>Destination</dt><dd>Early death. Tooth loss. Or both.</dd><dt>Cost</dt><dd>Much more than twenty thousand dollars.</dd></dl>
+            </div>
+            <div class="gist-opt">
+              <h4><button type="button" data-goto="problem-4"><span class="opt">Option #2:</span> <span class="hl">Change Habits—with or Without Supplements</span></button></h4>
+              <dl class="callout"><dt>Destination</dt><dd>The same as doing nothing—just not as quickly.</dd><dt>Cost</dt><dd>Easily more than twenty thousand dollars.</dd></dl>
+            </div>
+            <div class="gist-opt">
+              <h4><button type="button" data-goto="problem-5"><span class="opt">Option #3:</span> <span class="hl">Traditional Dentistry</span></button></h4>
+              <dl class="callout"><dt>Destination</dt><dd>Lose time, money, and tooth.</dd><dt>Cost</dt><dd>Add it up, and one tooth could easily end up costing $20,000 or more.</dd></dl>
+            </div>
+            <p class="big">Too bad there isn't another solution to the problem.</p>
+            <div class="beat"></div>
+            <p class="reveal">…or is there?</p>
+            <div class="poll" data-poll="heard-of-biomimetic">
+              <p class="poll-q">Have you heard of <strong>biomimetic dentistry</strong>?</p>
+              <div class="poll-btns"><button type="button" data-answer="Yes">Yes</button><button type="button" data-answer="No">No</button></div>
+              <p class="poll-thanks" hidden>Thanks! Let's find out more&nbsp;&#8594;</p>
+            </div>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="problem-1">Read this part in full &#8594;</button></p>
+          </article>
+          <article class="card gist-card part-start" data-id="g-problem-7" data-part="problem-7">
+            <span class="part">The Problem · Part 2</span>
+            <h3>How Did We Get Here?</h3>
+            <p class="sub">How a system built to repair teeth gradually became a cycle of repeated treatment.</p>
+            <ol class="gist-list"><li><button type="button" data-goto="problem-8">It Started With a Choice</button></li><li><button type="button" data-goto="problem-9">Dental Insurance Arrived</button></li><li><button type="button" data-goto="problem-10">Then the Materials Changed</button></li><li><button type="button" data-goto="problem-11">But We Got Used to It</button></li><li><button type="button" data-goto="problem-12">Then Dentistry Became a Commodity</button></li><li><button type="button" data-goto="problem-13">And Here We Are</button></li></ol>
+            <p class="big">And that is where our story gets interesting.</p>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="problem-7">Read this part in full &#8594;</button></p>
+            <div class="card-foot"><span>End of The Problem</span><a class="next-link" href="#answers">Next: The Answers &#8594;</a></div>
+          </article>
+
+          <article class="card part-start" data-id="problem-1" data-part="problem-1">
+            <span class="part">The Problem · Part 1</span>
+            <h3>The Twenty-Thousand-Dollar Question</h3>
+            <p class="lede">What should you do about a cavity?</p>
+            <h4>Introduction</h4>
             <p>Deciding what to do with a cavity is not just a small decision made in the dental chair.</p>
             <p>It is a decision that will stay with you for the rest of your life.</p>
             <p>You are forced off the road of being cavity-free and have to choose a different path.</p>
             <p>As you look around there are several roads you can follow. There are reasons posted as to why one road may be better than another.</p>
             <hr class="split" data-id="problem-1b">
-            <p class="key">But the problem is none of them tell you where the roads lead.</p>
+            <p>But the problem is none of them tell you where the roads lead.</p>
             <p>If you put your trust in the road, your destination may be very different from what you wanted.</p>
-            <p class="key">That's what makes this information different. It talks about the destination.</p>
+            <p>That's what makes this information different. It talks about the destination.</p>
             <ul>
               <li>If keeping your teeth is important to you, that should be your destination.</li>
               <li>If saving money is important to you, that should be your destination.</li>
@@ -83,11 +125,11 @@
             <span class="part">Part 1 · Quick Reference</span>
             <h3>About Cavities</h3>
             <h4>What is a cavity?</h4>
-            <p class="key">A hole or void in a tooth caused by bacteria.</p>
+            <p>A hole or void in a tooth caused by bacteria.</p>
             <p>Bacteria in the mouth feed on sugars left over from food. They metabolize the sugar and excrete acid. Acid dissolves tooth structure. As tooth structure is lost, it forms a cavity.</p>
             <hr class="split" data-id="problem-2b">
             <h4>Why are cavities bad?</h4>
-            <p class="key">A cavity weakens a tooth in two different ways.</p>
+            <p>A cavity weakens a tooth in two different ways.</p>
             <ol>
               <li><strong>It dissolves away part of the tooth—and that structure is lost forever.</strong> Think of this like having a hole in armor. The protective layer is literally gone. Things can easily pass from the outside of the tooth to the inside.</li>
               <li><strong>The structural strength of the whole tooth decreases.</strong> Think of this like a support beam for a bridge. If you take out part of the beam, the whole structure becomes compromised.</li>
@@ -97,7 +139,7 @@
           <article class="card" data-id="problem-3">
             <span class="part">Part 1 · Option #1</span>
             <h3><span class="opt">Option #1:</span> <span class="hl">Do Nothing</span></h3>
-            <p class="key">If you do nothing different, the cavity will get bigger.</p>
+            <p>If you do nothing different, the cavity will get bigger.</p>
             <p>The tooth will continue to dissolve away. And the structural integrity of the tooth becomes compromised. This can lead to larger pieces of tooth breaking off.</p>
             <p>This continues until bacteria reach the pulp, or nerve, of the tooth. Now bacteria have direct access to the inside of your body.</p>
             <p>Your body does its best to fight off the bacteria. But occasionally this bacterial invasion can lead to serious infection or even death.</p>
@@ -115,10 +157,10 @@
           <article class="card" data-id="problem-4">
             <span class="part">Part 1 · Option #2</span>
             <h3><span class="opt">Option #2:</span> <span class="hl">Change Habits—with or Without Supplements</span></h3>
-            <p class="key">Changing habits may slow down how fast the cavity grows. So this isn't a bad place to start.</p>
+            <p>Changing habits may slow down how fast the cavity grows. So this isn't a bad place to start.</p>
             <p>But how much does it help?</p>
             <p>In theory, it might be possible to slow down the cavity so much that we could say it has stopped. The extreme measures you would have to take would probably impact your quality of life.</p>
-            <p class="key">But this path only stops more tooth material from dissolving. It does not improve the integrity of the tooth.</p>
+            <p>But this path only stops more tooth material from dissolving. It does not improve the integrity of the tooth.</p>
             <hr class="split" data-id="problem-4b">
             <p>Supplementation may help strengthen the remaining tooth material. But it does not return the tooth to its original strength.</p>
             <p>Think of a support beam for a bridge. If a portion of the beam is taken away, it doesn't matter how strong you make the beam. It's still too short. The bridge remains compromised.</p>
@@ -134,7 +176,7 @@
           <article class="card" data-id="problem-5">
             <span class="part">Part 1 · Option #3</span>
             <h3><span class="opt">Option #3:</span> <span class="hl">Traditional Dentistry</span></h3>
-            <p class="key">Fillings and crowns. This is what many people are used to.</p>
+            <p>Fillings and crowns. This is what many people are used to.</p>
             <p>But there are downsides.</p>
             <ul>
               <li>They are more invasive than they need to be.</li>
@@ -142,7 +184,7 @@
               <li>And when they fail, they fail in a way that further damages the tooth.</li>
             </ul>
             <hr class="split" data-id="problem-5b">
-            <p class="key">It's called the <strong>Tooth Cycle of Death</strong>.</p>
+            <p>It's called the <strong>Tooth Cycle of Death</strong>.</p>
             <ol class="cycle">
               <li>Small fillings become bigger fillings.</li>
               <li>Bigger fillings become crowns.</li>
@@ -162,12 +204,12 @@
             <span class="part">Part 1 · Summary</span>
             <h3>There you have it</h3>
             <p>The three most common options people have.</p>
-            <p class="key">All of them are expensive. And if you live long enough, they all lead to tooth loss.</p>
+            <p>All of them are expensive. And if you live long enough, they all lead to tooth loss.</p>
             <p>Almost every dental practice in America will mix and mingle these options into its philosophy on how to treat teeth. But in the end, these are the only options they offer.</p>
             <hr class="split" data-id="problem-6b">
             <p>Being able to regrow tooth structure on an already damaged tooth would be the ultimate solution. But there are still major hurdles to overcome before that can happen.</p>
             <p>Scientists are working on regrowing teeth. But again, this would mean losing a tooth first and then regrowing it. That sounds better than an implant, but still not as good as keeping your original tooth.</p>
-            <p>Too bad there isn't another solution to the problem.</p>
+            <p class="big">Too bad there isn't another solution to the problem.</p>
             <div class="beat"></div>
             <p class="reveal">…or is there?</p>
             <div class="poll" data-poll="heard-of-biomimetic">
@@ -177,13 +219,13 @@
             </div>
           </article>
 
-          <article class="card" data-id="problem-7">
-            <span class="part">Part 2 · How Did We Get Here?</span>
+          <article class="card part-start" data-id="problem-7" data-part="problem-7">
+            <span class="part">The Problem · Part 2</span>
             <h3>How Did We Get Here?</h3>
             <p class="sub">How a system built to repair teeth gradually became a cycle of repeated treatment.</p>
             <p>There was a time when dentists were among the most trusted professionals in the country.</p>
             <p>People believed their dentist would tell them what was wrong, fix it, and do what was best for their teeth.</p>
-            <p class="key">So what happened?</p>
+            <p>So what happened?</p>
             <p>How did we end up with a system where we know so much about prevention—yet teeth are being worked on more than ever?</p>
             <p>It didn't happen all at once. And it probably wasn't because dentists suddenly became bad people.</p>
             <p class="big">The system slowly changed.</p>
@@ -198,7 +240,7 @@
             <p>But excellent dentistry was often difficult. It took more time, more skill, and sometimes more expensive materials.</p>
             <hr class="split" data-id="problem-8b">
             <p>There were also other ways to fix teeth. They weren't necessarily as good or didn't last as long. But they were faster, simpler, and easier to provide.</p>
-            <p class="key">For a long time, patients had a choice between the two.</p>
+            <p>For a long time, patients had a choice between the two.</p>
             <div class="beat"></div>
             <p class="reveal">Then something changed.</p>
           </article>
@@ -208,12 +250,12 @@
             <h3>Dental Insurance Arrived</h3>
             <p>Dental insurance sounded like a great idea: help people pay for dental care. And it can still be very useful.</p>
             <p>But insurance companies had to decide what they were willing to pay for.</p>
-            <p class="key">They didn't necessarily pay for the best possible treatment. They paid for treatments that met their standards at a price they were willing to pay.</p>
+            <p>They didn't necessarily pay for the best possible treatment. They paid for treatments that met their standards at a price they were willing to pay.</p>
             <p>That created a problem.</p>
             <hr class="split" data-id="problem-9b">
             <p>The harder treatment might be better for the tooth. But insurance might only pay for the easier treatment.</p>
             <p>Now the dentist who wanted to provide something better had an even harder job. They had to explain why. They had to educate the patient and convince them that the better option was worth paying for.</p>
-            <p class="key">In other words, doing the best thing became even harder. Doing the easier thing became easier.</p>
+            <p>In other words, doing the best thing became even harder. Doing the easier thing became easier.</p>
             <p>And soon, many dentists stopped offering the more difficult option.</p>
           </article>
 
@@ -222,16 +264,16 @@
             <h3>Then the Materials Changed</h3>
             <p>Dentistry changed again as new materials became popular.</p>
             <p>Tooth-colored restorations were preferred far more than their metal counterparts. But the way they were initially used came with a price.</p>
-            <p class="key">To make restorations stay in the tooth, dentists often had to remove additional healthy tooth structure.</p>
+            <p>To make restorations stay in the tooth, dentists often had to remove additional healthy tooth structure.</p>
             <p>That may seem like a small difference.</p>
             <div class="beat"></div>
             <p class="reveal">It isn't.</p>
             <hr class="split" data-id="problem-10b">
-            <p class="key">Your natural tooth is something you can never replace.</p>
+            <p>Your natural tooth is something you can never replace.</p>
             <p>The more tooth structure that is removed, the weaker the tooth becomes. That makes it more prone to fracture. It can also increase the chance that the tooth will eventually need a root canal.</p>
             <p>And although tooth-colored restorations looked nice, early techniques did not always seal or hold up as well as hoped.</p>
             <hr class="split" data-id="problem-10c">
-            <p class="key">All these factors helped create what we call the <strong>Tooth Cycle of Death</strong>.</p>
+            <p>All these factors helped create what we call the <strong>Tooth Cycle of Death</strong>.</p>
             <ol class="cycle">
               <li>A small filling becomes a larger filling.</li>
               <li>A larger filling becomes a crown.</li>
@@ -246,7 +288,7 @@
             <h3>But We Got Used to It</h3>
             <p>This didn't happen overnight.</p>
             <p>It happened one patient at a time. One filling at a time. One crown at a time.</p>
-            <p class="key">Eventually, these treatments became normal.</p>
+            <p>Eventually, these treatments became normal.</p>
             <ul>
               <li>If a filling lasted several years before needing another filling, that was considered normal.</li>
               <li>If a crown eventually needed another crown, that was considered normal.</li>
@@ -268,7 +310,7 @@
             <hr class="split" data-id="problem-12c">
             <p>The more often the business can work on a tooth, the more profitable that tooth becomes. The faster a tooth moves through the cycle of death, the more revenue it can generate.</p>
             <p>So while the people working in a dental office may genuinely want to help—and may truly believe they are helping—the business sees things differently.</p>
-            <p class="key">The business does not make money by preventing treatment. It makes money by doing treatment.</p>
+            <p>The business does not make money by preventing treatment. It makes money by doing treatment.</p>
             <p>And the more treatment a patient needs over a lifetime, the more valuable that patient becomes to the business.</p>
           </article>
 
@@ -277,7 +319,7 @@
             <h3>And Here We Are</h3>
             <p>None of this means dentists are bad people.</p>
             <p>Most dentists are trying to take good care of their patients. They were trained in a system. They work inside that system. And they use the treatments that system taught them to use.</p>
-            <p class="key">The problem is bigger than any individual dentist. The problem is the way we have learned to think about repairing teeth.</p>
+            <p>The problem is bigger than any individual dentist. The problem is the way we have learned to think about repairing teeth.</p>
             <p>We have become very used to simply fixing what breaks. Which means we are caught in the cycle.</p>
             <p>And because that cycle happens over many years, it doesn't look like failure. It just looks like dentistry.</p>
             <hr class="split" data-id="problem-13b">
@@ -296,7 +338,7 @@
   </section>
 
   <!-- ============ THE ANSWERS ============ -->
-  <section class="deck-section" id="answers">
+  <section class="deck-section answers" id="answers">
     <div class="wrap">
       <div class="deck" data-deck="answers">
         <div class="deck-head">
@@ -306,11 +348,35 @@
         <ol class="dots" data-dots aria-label="Card progress"></ol>
         <div class="track" data-track aria-roledescription="carousel" aria-label="The Answers">
 
-          <article class="card" data-id="answers-1">
-            <span class="part">Part 1 · Think Like a Structural Engineer</span>
+          <!-- ===== "Just the gist" cards ===== -->
+          <article class="card gist-card part-start" data-id="g-answers-1" data-part="answers-1">
+            <span class="part">The Answers · Part 1</span>
+            <h3>Think Like a Structural Engineer</h3>
+            <ol class="gist-list"><li><button type="button" data-goto="answers-2">Consider a Bridge</button></li><li><button type="button" data-goto="answers-3">A Tooth Is a Living Structure</button></li><li><button type="button" data-goto="answers-4">Understand Before You Repair</button></li></ol>
+            <p class="big">That is where a different kind of dentistry begins.</p>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="answers-1">Read this part in full &#8594;</button></p>
+          </article>
+          <article class="card gist-card part-start" data-id="g-answers-5" data-part="answers-5">
+            <span class="part">The Answers · Part 2</span>
+            <h3>The Tooth Comes Before the Procedure</h3>
+            <ol class="gist-list"><li><button type="button" data-goto="answers-6">Begin With the Tooth</button></li></ol>
+            <p class="big">The tooth comes first. The procedure comes second.</p>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="answers-5">Read this part in full &#8594;</button></p>
+          </article>
+          <article class="card gist-card part-start" data-id="g-answers-7" data-part="answers-7">
+            <span class="part">The Answers · Part 3</span>
+            <h3>Fillings and Crowns No More?</h3>
+            <ol class="gist-list"><li><button type="button" data-goto="answers-8">What Does Biomimetic Mean?</button></li><li><button type="button" data-goto="answers-9">The Tooth Determines the Restoration</button></li><li><button type="button" data-goto="answers-10">Control the Stress</button></li><li><button type="button" data-goto="answers-10">Maximize the Bond</button></li><li><button type="button" data-goto="answers-11">Protect the Tooth</button></li><li><button type="button" data-goto="answers-11">Act Like a Tooth</button></li></ol>
+            <p class="big">That is how we begin to interrupt the Tooth Cycle of Death.</p>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="answers-7">Read this part in full &#8594;</button></p>
+            <div class="card-foot"><span>End of The Answers</span><a class="next-link" href="#solution">Next: Your Solution &#8594;</a></div>
+          </article>
+
+          <article class="card part-start" data-id="answers-1" data-part="answers-1">
+            <span class="part">The Answers · Part 1</span>
             <h3>Think Like a Structural Engineer</h3>
             <p>When dental work fails, we usually ask: "How do we repair it?"</p>
-            <p class="key">But there is a more important question: <strong>"Why did it fail?"</strong></p>
+            <p>But there is a more important question: <strong>"Why did it fail?"</strong></p>
             <ul>
               <li>Why did the filling crack?</li>
               <li>Why did the tooth break around it?</li>
@@ -334,7 +400,7 @@
             </ul>
             <hr class="split" data-id="answers-2b">
             <p>The goal would not be to simply fill the crack.</p>
-            <p class="key">The goal would be to restore the structure while preserving as much of the original bridge as possible.</p>
+            <p>The goal would be to restore the structure while preserving as much of the original bridge as possible.</p>
             <p class="big">A tooth should be approached the same way.</p>
           </article>
 
@@ -351,7 +417,7 @@
             <p>And the more natural tooth structure it retains, the better it can manage those forces.</p>
             <hr class="split" data-id="answers-3b">
             <p>When part of the tooth is removed, the remaining structure must carry more of the load. Remove too much, and the tooth becomes weaker.</p>
-            <p class="key">That means repairing a tooth is not simply a matter of filling a hole. <strong>It is an engineering problem.</strong></p>
+            <p>That means repairing a tooth is not simply a matter of filling a hole. <strong>It is an engineering problem.</strong></p>
             <ul>
               <li>The repair must work with the tooth.</li>
               <li>It must control the forces acting on it.</li>
@@ -363,15 +429,15 @@
           <article class="card" data-id="answers-4">
             <span class="part">Part 1 · Think Like a Structural Engineer</span>
             <h3>Understand Before You Repair</h3>
-            <p class="key">A broken filling is not merely an old filling that needs to be replaced. It is evidence that something failed.</p>
+            <p>A broken filling is not merely an old filling that needs to be replaced. It is evidence that something failed.</p>
             <p>A cracked tooth is not simply a tooth that needs to be covered. It is a structure that needs to be understood.</p>
             <p>The damage tells a story.</p>
             <p>If we understand that story, we have a better chance of preventing the next failure.</p>
             <p class="big">That is where a different kind of dentistry begins.</p>
           </article>
 
-          <article class="card" data-id="answers-5">
-            <span class="part">Part 2 · The Tooth Comes Before the Procedure</span>
+          <article class="card part-start" data-id="answers-5" data-part="answers-5">
+            <span class="part">The Answers · Part 2</span>
             <h3>The Tooth Comes Before the Procedure</h3>
             <p>Traditional dentistry often begins by choosing a procedure:</p>
             <ul>
@@ -384,7 +450,7 @@
               <li>Larger filling becomes a crown, etc.</li>
             </ul>
             <hr class="split" data-id="answers-5b">
-            <p class="key">Each procedure may solve the immediate problem. But each one can also remove more of the natural structure the tooth depends on.</p>
+            <p>Each procedure may solve the immediate problem. But each one can also remove more of the natural structure the tooth depends on.</p>
             <p>That creates a strange situation:</p>
             <blockquote>We remove more of the tooth to make the repair stronger. But in doing so, we may make the tooth itself weaker.</blockquote>
           </article>
@@ -392,7 +458,7 @@
           <article class="card" data-id="answers-6">
             <span class="part">Part 2 · The Tooth Comes Before the Procedure</span>
             <h3>Begin With the Tooth</h3>
-            <p class="key">A different approach does not begin by choosing between a filling and a crown. It begins by understanding the tooth.</p>
+            <p>A different approach does not begin by choosing between a filling and a crown. It begins by understanding the tooth.</p>
             <ul>
               <li>How much healthy structure remains?</li>
               <li>Where is the tooth strong?</li>
@@ -409,22 +475,22 @@
             <p class="big">The tooth comes first. The procedure comes second.</p>
           </article>
 
-          <article class="card" data-id="answers-7">
-            <span class="part">Part 3 · Fillings and Crowns No More?</span>
+          <article class="card part-start" data-id="answers-7" data-part="answers-7">
+            <span class="part">The Answers · Part 3</span>
             <h3>Fillings and Crowns No More?</h3>
             <p>For years, dentistry has placed restorations into two main categories: fillings and crowns.</p>
             <p>Small problem? Place a filling.</p>
             <p>Big problem? Cut the tooth down and place a crown.</p>
             <p>But a tooth does not know what its repair is called.</p>
             <p>It only knows how much natural structure remains, how well the repair is bonded, and what happens when you bite on it.</p>
-            <p class="key">Biomimetic dentistry begins with a different question:</p>
+            <p>Biomimetic dentistry begins with a different question:</p>
             <blockquote>"How can we repair this tooth while preserving as much of it as possible?"</blockquote>
           </article>
 
           <article class="card" data-id="answers-8">
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>What Does Biomimetic Mean?</h3>
-            <p class="key">Biomimetic means to imitate life.</p>
+            <p>Biomimetic means to imitate life.</p>
             <p>A biomimetic restoration is designed to look, feel, and function more like a natural tooth.</p>
             <p>It can be big or small.</p>
             <p>It can be placed directly in the mouth or made outside the mouth and bonded into place.</p>
@@ -438,7 +504,7 @@
             <p>Traditional crowns require the tooth to be cut into a specific shape.</p>
             <p>Healthy tooth structure may have to be removed simply to make room for the crown.</p>
             <p>Biomimetic dentistry thinks different.</p>
-            <p class="key">Instead of cutting the tooth to fit the restoration, the restoration is designed to fit the tooth.</p>
+            <p>Instead of cutting the tooth to fit the restoration, the restoration is designed to fit the tooth.</p>
             <p>Only the damaged or weakened portion needs to be replaced.</p>
             <p>A larger repair does not automatically mean the entire tooth must be cut down.</p>
           </article>
@@ -448,11 +514,11 @@
             <h3>Control the Stress</h3>
             <p>Teeth are exposed to pressure every time we bite. They also flex or bend slightly.</p>
             <p>If a restoration is too rigid, poorly shaped, or not properly bonded, those forces can cause the repair to separate or the tooth to crack.</p>
-            <p class="key">Biomimetic dentistry controls these stresses before they create another failure.</p>
+            <p>Biomimetic dentistry controls these stresses before they create another failure.</p>
             <hr class="split" data-id="answers-10b">
-            <h4 class="key">Maximize the Bond</h4>
+            <h4>Maximize the Bond</h4>
             <p>Traditional fillings and crowns often depend on the shape of the tooth to hold them in place. That is one reason healthy tooth structure gets removed.</p>
-            <p class="key">Biomimetic restorations rely more heavily on bonding.</p>
+            <p>Biomimetic restorations rely more heavily on bonding.</p>
             <p>A strong bond helps connect the restoration to the remaining tooth so they can function together.</p>
           </article>
 
@@ -460,11 +526,11 @@
             <span class="part">Part 3 · Fillings and Crowns No More?</span>
             <h3>Protect the Tooth</h3>
             <p>Natural tooth structure is something we can never replace. Once it is drilled away, it is gone.</p>
-            <p class="key">The goal is to remove what is damaged, preserve what is healthy, and strengthen what remains.</p>
+            <p>The goal is to remove what is damaged, preserve what is healthy, and strengthen what remains.</p>
             <p>The more tooth we save today, the more tooth we still have tomorrow.</p>
             <hr class="split" data-id="answers-11b">
-            <h4 class="key">Act Like a Tooth</h4>
-            <p class="key">A successful restoration should do more than look like a tooth. It should act like one.</p>
+            <h4>Act Like a Tooth</h4>
+            <p>A successful restoration should do more than look like a tooth. It should act like one.</p>
             <ul>
               <li>It should bend with the tooth.</li>
               <li>Distribute chewing forces.</li>
@@ -480,7 +546,7 @@
             <h3>Two Different Questions</h3>
             <blockquote>Traditional dentistry asks: "Does this tooth need a filling or a crown?"</blockquote>
             <blockquote>Biomimetic dentistry asks: "What does this tooth need to stay strong?"</blockquote>
-            <ul class="key">
+            <ul>
               <li>Control the stress.</li>
               <li>Maximize the bond.</li>
               <li>Protect the tooth.</li>
@@ -497,7 +563,7 @@
   </section>
 
   <!-- ============ YOUR SOLUTION ============ -->
-  <section class="deck-section" id="solution">
+  <section class="deck-section solution" id="solution">
     <div class="wrap">
       <div class="deck" data-deck="solution">
         <div class="deck-head">
@@ -507,12 +573,54 @@
         <ol class="dots" data-dots aria-label="Card progress"></ol>
         <div class="track" data-track aria-roledescription="carousel" aria-label="Your Solution">
 
-          <article class="card" data-id="solution-1">
-            <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
+          <!-- ===== "Just the gist" cards ===== -->
+          <article class="card gist-card part-start" data-id="g-solution-1" data-part="solution-1">
+            <span class="part">Your Solution · Part 1</span>
+            <h3>Where Do You Find This Kind of Dentistry?</h3>
+            <ol class="gist-list"><li><button type="button" data-goto="solution-2">More Than Biomimetic Dentistry</button></li></ol>
+            <p><strong>I call this the Pyramid of No Dental Problems.</strong></p>
+            <div class="pyr" role="list" aria-label="The Pyramid of No Dental Problems, top to bottom">
+              <div class="tier t5" role="listitem"><span class="num">5</span>
+                <div class="tooth">
+                  <span class="tooth-art"><svg viewBox="178 184 732 833" aria-hidden="true"><path fill-rule="evenodd" fill="#FFFCF5" d="M 834.1 313.4 C 807.6 270.2 769.6 242.1 726.4 239.6 C 717.2 239.1 708.3 239.7 699.6 241.3 C 690.6 243.0 681.8 245.8 673.1 249.7 L 672.6 249.9 C 667.3 252.3 662.1 255.1 657.1 258.1 C 652.0 261.3 646.8 264.9 641.6 269.1 L 641.2 269.4 L 640.2 270.0 C 624.9 279.5 612.4 287.1 601.4 292.7 C 601.4 292.7 507.2 355.3 473.4 339.6 C 439.7 323.9 474.2 315.6 479.4 318.9 C 498.5 331.0 524.8 315.9 546.1 303.0 C 526.9 298.3 507.6 284.1 476.7 259.4 L 475.9 258.8 L 475.6 258.5 C 471.6 254.5 467.6 251.0 463.7 247.8 C 459.7 244.6 455.7 241.7 451.6 239.0 L 451.2 238.8 C 442.6 233.3 433.6 229.0 424.1 225.8 C 415.1 222.8 405.6 221.0 395.9 220.4 C 348.7 217.7 311.5 239.7 283.9 274.4 C 249.1 318.3 229.4 381.9 224.0 442.5 C 212.6 572.4 235.8 611.0 280.6 679.8 C 288.8 692.5 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 788.7 731.7 834.4 640.6 857.6 568.3 C 865.8 542.8 871.1 514.8 872.8 485.3 C 876.6 419.1 861.6 358.2 834.1 313.4 Z M 558.3 832.3 Z M 601.4 292.7 L 601.4 292.7 "/><path fill-rule="evenodd" fill="#F0E5D1" d="M 550.5 749.4 C 494.9 761.4 444.8 805.8 398.3 785.4 C 357.8 767.7 279.0 656.7 222.6 576.2 C 226.8 614.2 248.1 649.3 272.0 686.0 C 280.3 698.7 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 736.8 905.8 684.3 903.1 658.3 790.9 C 644.5 731.4 620.3 734.5 550.5 749.4 Z M 558.3 832.3 L 558.3 832.3 "/><path fill-rule="evenodd" fill="#D8C6A6" d="M 601.4 292.7 C 601.4 292.7 507.2 355.3 473.4 339.6 C 439.7 323.9 474.2 315.6 479.4 318.9 C 498.5 331.0 524.8 315.9 546.1 303.0 C 526.9 298.3 507.6 284.1 476.7 259.4 L 475.9 258.8 L 475.6 258.5 C 471.6 254.5 467.6 251.0 463.7 247.8 C 459.7 244.6 455.7 241.7 451.6 239.0 L 451.2 238.8 C 442.6 233.3 433.6 229.0 424.1 225.8 C 415.1 222.8 405.6 221.0 395.9 220.4 C 348.7 217.7 311.5 239.7 283.9 274.4 C 249.1 318.3 229.4 381.9 224.0 442.5 C 212.6 572.4 235.8 611.0 280.6 679.8 C 288.8 692.5 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 788.7 731.7 834.4 640.6 857.6 568.3 C 865.8 542.8 871.1 514.8 872.8 485.3 C 876.6 419.1 861.6 358.2 834.1 313.4 C 807.6 270.2 769.6 242.1 726.4 239.6 C 717.2 239.1 708.3 239.7 699.6 241.3 C 690.6 243.0 681.8 245.8 673.1 249.7 L 672.6 249.9 C 667.3 252.3 662.1 255.1 657.1 258.1 C 652.0 261.3 646.8 264.9 641.6 269.1 L 641.2 269.4 L 640.2 270.0 C 624.9 279.5 612.4 287.1 601.4 292.7 Z M 728.0 212.0 C 780.8 215.1 826.5 248.1 857.7 299.0 C 888.0 348.4 904.6 414.9 900.4 486.9 C 898.6 518.6 892.8 548.9 883.8 576.8 C 860.1 650.6 816.4 731.1 810.2 803.4 C 805.6 855.5 783.8 903.9 755.3 949.6 C 743.0 969.3 728.9 987.4 710.7 997.6 C 690.9 1008.6 667.7 1010.1 639.1 994.6 C 622.5 985.6 619.9 975.1 615.2 955.9 C 612.8 946.2 609.7 933.7 602.8 916.7 C 595.5 898.6 585.5 880.4 574.2 869.3 C 569.9 865.1 565.5 862.1 561.2 860.7 C 557.9 859.6 554.3 859.6 550.5 861.2 C 546.9 862.6 543.1 865.3 539.2 869.4 C 532.5 876.1 526.2 884.9 520.8 895.8 C 516.0 905.6 511.9 917.1 509.2 930.6 C 506.4 944.6 503.0 959.7 498.8 971.9 C 493.5 987.1 486.3 999 476.2 1002.9 C 463.2 1007.9 443.8 1009.1 424.4 1005.0 C 408.1 1001.5 391.3 994.3 377.7 982.4 C 356.0 963.6 343.1 925.2 328.0 880.3 C 321.2 859.9 264.6 705.9 257.4 694.8 C 209.3 620.9 184.3 579.5 196.6 440.2 C 202.3 374.7 224.0 305.5 262.3 257.2 C 295.2 215.8 340.1 189.5 397.5 192.8 C 409.6 193.5 421.4 195.9 432.8 199.6 C 448.6 204.8 454.9 206.5 466.7 216.0 C 471.7 219.2 476.4 222.6 481.0 226.3 C 485.8 230.2 490.4 234.2 494.7 238.5 C 526.4 263.8 543.5 276.3 558.7 277.1 C 573.8 278.0 591.8 267.6 624.8 247.2 C 630.4 242.7 636.4 238.5 642.7 234.7 C 662.1 222.7 672.2 218.4 694.6 214.2 C 705.6 212.1 716.7 211.4 728.0 212.0 "/><defs><clipPath id="toothClip"><path d="M 834.1 313.4 C 807.6 270.2 769.6 242.1 726.4 239.6 C 717.2 239.1 708.3 239.7 699.6 241.3 C 690.6 243.0 681.8 245.8 673.1 249.7 L 672.6 249.9 C 667.3 252.3 662.1 255.1 657.1 258.1 C 652.0 261.3 646.8 264.9 641.6 269.1 L 641.2 269.4 L 640.2 270.0 C 624.9 279.5 612.4 287.1 601.4 292.7 C 601.4 292.7 507.2 355.3 473.4 339.6 C 439.7 323.9 474.2 315.6 479.4 318.9 C 498.5 331.0 524.8 315.9 546.1 303.0 C 526.9 298.3 507.6 284.1 476.7 259.4 L 475.9 258.8 L 475.6 258.5 C 471.6 254.5 467.6 251.0 463.7 247.8 C 459.7 244.6 455.7 241.7 451.6 239.0 L 451.2 238.8 C 442.6 233.3 433.6 229.0 424.1 225.8 C 415.1 222.8 405.6 221.0 395.9 220.4 C 348.7 217.7 311.5 239.7 283.9 274.4 C 249.1 318.3 229.4 381.9 224.0 442.5 C 212.6 572.4 235.8 611.0 280.6 679.8 C 288.8 692.5 346.8 849.4 354.2 871.5 C 368.0 912.6 379.8 947.7 395.8 961.6 C 405.5 970.1 417.9 975.3 430.1 977.9 C 444.4 980.9 457.9 980.4 466.4 977.1 C 467.6 976.6 469.9 971.0 472.7 963.0 C 476.4 952.0 479.6 938.2 482.2 925.2 C 485.4 909.4 490.2 895.5 496.1 883.6 C 504.4 866.7 527.0 838.2 548.4 816.7 C 568.1 796.9 616.9 778.1 586.8 806.3 L 558.3 832.3 C 562.1 832.5 565.9 833.2 569.7 834.5 C 578.3 837.2 586.3 842.6 593.5 849.7 C 607.9 863.8 619.9 885.3 628.4 906.3 C 635.9 924.7 639.4 938.6 642.0 949.3 C 644.8 960.9 646.4 967.2 652.3 970.4 C 671.0 980.6 685.5 980.0 697.3 973.4 C 710.5 966.0 721.8 951.3 731.9 935.1 C 756.9 894.9 778.5 849.7 782.7 801.1 C 788.7 731.7 834.4 640.6 857.6 568.3 C 865.8 542.8 871.1 514.8 872.8 485.3 C 876.6 419.1 861.6 358.2 834.1 313.4 Z M 558.3 832.3 Z M 601.4 292.7 L 601.4 292.7 "/></clipPath><linearGradient id="toothSweepG" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(10 .5 .5)"><stop offset=".08" style="stop-color:#fff;stop-opacity:0"/><stop offset=".3" style="stop-color:#fff;stop-opacity:calc(var(--pyr-glint,.35) * .5)"/><stop offset=".5" style="stop-color:#fff;stop-opacity:var(--pyr-glint,.35)"/><stop offset=".7" style="stop-color:#fff;stop-opacity:calc(var(--pyr-glint,.35) * .5)"/><stop offset=".92" style="stop-color:#fff;stop-opacity:0"/></linearGradient></defs><g clip-path="url(#toothClip)"><rect class="tooth-sweep" x="178" y="184" width="732" height="833" fill="url(#toothSweepG)"/></g></svg></span>
+                  <span class="tooth-text"><b>Cosmetic treatment</b>Only when you want it</span>
+                </div>
+              </div>
+              <div class="tier t4" role="listitem"><span class="num">4</span><div class="band"><b>Biomimetic restorations</b><small>When a tooth needs repair</small></div></div>
+              <div class="tier t3" role="listitem"><span class="num">3</span><div class="band"><b>Protection from wear &amp; cracks</b><small>And other physical damage</small></div></div>
+              <div class="tier t2" role="listitem"><span class="num">2</span><div class="band"><b>Protection from decay</b><small>And other chemical damage</small></div></div>
+              <div class="tier t1" role="listitem"><span class="num">1</span><div class="band"><b>Healthy gums</b><small>The foundation</small></div></div>
+            </div>
+            <div class="stand-cta"><button type="button" class="btn btn-deep" data-stand>See where I stand</button></div>
+          </article>
+          <article class="card gist-card" data-id="g-solution-3">
+            <span class="part">Your Solution · Part 1</span>
+            <h3><button type="button" class="gist-h" data-goto="solution-3">My Job Is to Keep You Out of My Chair</button></h3>
+            <div class="values">
+              <div><b>Gentle.</b></div><div><b>Thorough.</b></div><div><b>Respectful.</b></div><div><b>Honest.</b></div>
+            </div>
+            <ol class="gist-list"><li><button type="button" data-goto="solution-4">We Look at It Together</button></li><li><button type="button" data-goto="solution-5">Science and Common Sense</button></li></ol>
+            <p class="big">That is what tooth-saving dentistry looks like.</p>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="solution-1">Read this part in full &#8594;</button></p>
+          </article>
+          <article class="card gist-card part-start" data-id="g-solution-7" data-part="solution-7">
+            <span class="part">Your Solution · Part 2</span>
+            <h3>What Do You Want From Your Dentist?</h3>
+            <ol class="gist-list"><li><button type="button" data-goto="solution-8">What Does Success Look Like to You?</button></li></ol>
+            <p class="big">That is the future we work toward every day.</p>
+            <div class="btns" style="margin-top:14px">
+              <a class="btn btn-deep" href="index.html#contact">Schedule an Appointment</a>
+              <a class="btn btn-line" href="what-to-expect.html">What to expect</a>
+            </div>
+            <p class="gist-more"><button type="button" class="mode-link" data-goto="solution-7">Read this part in full &#8594;</button></p>
+          </article>
+
+          <article class="card part-start" data-id="solution-1" data-part="solution-1">
+            <span class="part">Your Solution · Part 1</span>
             <h3>Where Do You Find This Kind of Dentistry?</h3>
             <p>Knowing there is a better way to repair teeth is one thing.</p>
             <p>Finding a dentist who practices that way is another.</p>
-            <p class="key">I'm Dr. Shawn O'Berry.</p>
+            <p>I'm Dr. Shawn O'Berry.</p>
             <p>I have been a dentist for more than 20 years and have helped thousands of patients protect their teeth and avoid future problems.</p>
             <p>The secret is not complicated:</p>
             <p class="big">Do what is best for the tooth.</p>
@@ -537,7 +645,7 @@
             <div class="stand-cta"><button type="button" class="btn btn-deep" data-stand>See where I stand</button></div>
             <hr class="split" data-id="solution-2b">
             <p>I call this the <strong>Pyramid of No Dental Problems</strong>.</p>
-            <p class="key">Each level supports the one above it.</p>
+            <p>Each level supports the one above it.</p>
             <p>If we ignore the foundation, we may repair a tooth without solving the reason it was damaged.</p>
           </article>
 
@@ -546,7 +654,7 @@
             <h3>My Job Is to Keep You Out of My Chair</h3>
             <p>Dentistry often makes more money when patients need more treatment.</p>
             <p>My goal is the opposite.</p>
-            <p class="key">I want to help you understand what is happening, correct the causes, and need as little dentistry as possible in the future.</p>
+            <p>I want to help you understand what is happening, correct the causes, and need as little dentistry as possible in the future.</p>
             <hr class="split" data-id="solution-3b">
             <p>That means being:</p>
             <div class="values">
@@ -566,7 +674,7 @@
             <p>I explain what is healthy, what is damaged, and what may become a problem.</p>
             <hr class="split" data-id="solution-4b">
             <p>Then we decide what needs attention now, what can wait, and what may only need to be watched.</p>
-            <p class="key">This is called <strong>co-diagnosis</strong>.</p>
+            <p>This is called <strong>co-diagnosis</strong>.</p>
             <p>You are not being sold a treatment plan.</p>
             <p class="big">You are being given the information needed to make a good decision.</p>
           </article>
@@ -575,7 +683,7 @@
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
             <h3>Science and Common Sense</h3>
             <p>Good dentistry should make sense.</p>
-            <ul class="key">
+            <ul>
               <li>If a tooth is healthy, leave it alone.</li>
               <li>If part of it is damaged, preserve what is still strong.</li>
               <li>If the same problem keeps happening, find out why.</li>
@@ -588,7 +696,7 @@
             <span class="part">Part 1 · Where Do You Find This Kind of Dentistry?</span>
             <h3>The Approach</h3>
             <p>Different patients. Different problems. But the same approach:</p>
-            <ul class="key">
+            <ul>
               <li>Look carefully.</li>
               <li>Find the cause.</li>
               <li>Preserve the tooth.</li>
@@ -597,14 +705,14 @@
             <p class="big">That is what tooth-saving dentistry looks like.</p>
           </article>
 
-          <article class="card" data-id="solution-7">
-            <span class="part">Part 2 · What Do You Want From Your Dentist?</span>
+          <article class="card part-start" data-id="solution-7" data-part="solution-7">
+            <span class="part">Your Solution · Part 2</span>
             <h3>What Do You Want From Your Dentist?</h3>
             <p>Maybe you want to keep your teeth healthy and looking natural.</p>
             <p>Maybe you want a tooth that has never felt right to finally feel normal.</p>
             <p>Maybe you want to feel confident about your dental care again.</p>
             <p>Or maybe you simply want to feel cared for instead of processed.</p>
-            <p class="key">Those are not procedures.</p>
+            <p>Those are not procedures.</p>
             <div class="beat"></div>
             <p class="reveal">They are outcomes.</p>
           </article>
@@ -621,7 +729,7 @@
             </ul>
             <hr class="split" data-id="solution-8b">
             <p>Where you want to end up is personal.</p>
-            <p class="key">If you want to keep your teeth and stop worrying that they are destined for bigger problems, call our office.</p>
+            <p>If you want to keep your teeth and stop worrying that they are destined for bigger problems, call our office.</p>
             <p class="big">That is the future we work toward every day.</p>
             <div class="btns" style="margin-top:14px">
               <a class="btn btn-deep" href="what-to-expect.html">What to expect</a>
@@ -662,8 +770,8 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/track.js"></script>
-<script src="assets/js/decks.js?v=2"></script>
-<script src="assets/js/quiz.js?v=7"></script>
+<script src="assets/js/decks.js?v=3"></script>
+<script src="assets/js/quiz.js?v=9"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 </body>
 </html>
