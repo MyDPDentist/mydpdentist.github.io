@@ -139,12 +139,12 @@
   }
 
   // ---------- Modal ----------
-  var back, box, qs, cfg, answers, idx, lastPyr;
+  var back, box, qs, cfg, answers, idx, lastPyr, onDone = null;
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  function open(pyr){
-    lastPyr = pyr;
+  function open(pyr, done){
+    lastPyr = pyr; onDone = done || null;
     back = el('div', 'sq-back'); box = el('div', 'sq'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'See where I stand');
     back.appendChild(box); document.body.appendChild(back);
     document.documentElement.style.overflow = 'hidden';
@@ -208,10 +208,13 @@
       h += '<li class="' + (L.flag ? 'flag ' : '') + (!r.healthy && t === r.here ? 'here' : '') + '"><span class="n">' + t + '</span><span>' + esc(LEVEL_SHORT[t]) + '</span><span class="bar"><i style="width:' + Math.max(4, pct) + '%"></i></span></li>';
     }
     h += '</ul><p class="sq-note">The pyramid is built from the bottom up, so the lowest level with a concern is where to start. This is a quick guide, not a diagnosis: an exam tells us for sure.</p>' +
-      '<div class="sq-btns"><button type="button" class="btn btn-deep" data-show>Show me on the pyramid</button><a class="btn btn-line" href="index.html#contact">Book a visit</a></div>' +
+      (onDone ? '<div class="sq-btns"><button type="button" class="btn btn-deep" data-use>Add this to my request</button></div>'
+              : '<div class="sq-btns"><button type="button" class="btn btn-deep" data-show>Show me on the pyramid</button><a class="btn btn-line" href="index.html#contact">Book a visit</a></div>') +
       '<div class="sq-foot"><button type="button" data-again>&#8634; Start over</button><span></span></div></div>';
     shell(h);
-    box.querySelector('[data-show]').addEventListener('click', function(){ mark(r); close(); });
+    save(r);
+    var bs = box.querySelector('[data-show]'); if (bs) bs.addEventListener('click', function(){ mark(r); close(); });
+    var bu = box.querySelector('[data-use]'); if (bu) bu.addEventListener('click', function(){ var cb = onDone; close(); cb(loadSaved()); });
     box.querySelector('[data-again]').addEventListener('click', function(){ answers = []; idx = 0; render(); });
     window.__standResult = r;
   }
@@ -241,6 +244,64 @@
       var p = document.querySelector('.pyr'); if (p && !p.querySelector('.stand-pill')) mark(window.__standResult, true);
     });
   }).observe(document.body, { childList:true, subtree:true });
+
+  // ---------- Keep the latest result on this device only (30 days) ----------
+  var KEY = 'standResult';
+  function save(r){
+    var avg = [], flag = [];
+    for (var t = 1; t <= 5; t++){ var L = r.levels[t]; avg.push(L.asked ? Math.round(L.avg * 10) / 10 : null); flag.push(L.flag ? 1 : 0); }
+    var key = r.healthy ? 'healthy' : 'level' + r.here;
+    var rec = { v:1, level:r.here, healthy:r.healthy, title:String(cfg[key + '_title'] || ''), avg:avg, flag:flag, taken:(function(d){ return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })(new Date()) };
+    try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {}
+    renderAttach();
+  }
+  function loadSaved(){
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!r || !r.taken || (Date.now() - new Date(r.taken).getTime()) > 30 * 864e5) return null;
+      return r;
+    } catch (e) { return null; }
+  }
+
+  // ---------- Appointment form: "Include my Where I stand result" ----------
+  var PYR_ICON = '<svg class="pyr-ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z" fill="#FFFCF5" stroke="#B89A6A" stroke-width="1"/><path d="M12.3 12h7.4l1.6 4H10.7z" fill="#F4D6D2"/><path d="M10.3 17h11.4l1.6 4H8.7z" fill="#EFB8BF"/><path d="M8.3 22h15.4l1.6 4H6.7z" fill="#E89AA7"/><path d="M6.3 27h19.4l1.3 3H5z" fill="#E07F90"/></svg>';
+  var css2 = '\
+.stand-attach{text-align:left; margin:4px 0 14px; padding:12px 14px; border:1px solid #D7E6E2; border-radius:14px; background:#F7FBFA}\
+.stand-attach .check{margin:0; align-items:center}\
+.stand-attach .check input:disabled + .pyr-ic, .stand-attach .check input:disabled ~ span{opacity:.5}\
+.stand-attach .pyr-ic{width:28px; height:28px; flex-shrink:0}\
+.stand-attach .sa-sum{margin:6px 0 0 30px; font-size:.84rem; color:#5C6966; line-height:1.4}\
+.stand-attach .sa-sum b{color:#0E6352}\
+.stand-attach .sa-btn{display:inline-flex; align-items:center; gap:6px; margin:8px 0 0 30px; min-height:40px; padding:6px 14px; border-radius:999px; border:1.5px solid #0E6352; background:#fff; color:#0E6352; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer}\
+.stand-attach .sa-btn .pyr-ic{width:20px; height:20px}\
+.stand-attach .sa-link{background:none; border:0; padding:0; color:#0E6352; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}\
+';
+  var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
+  var NAMES = ['Gums', 'Decay', 'Wear & cracks', 'Repair', 'Cosmetic'];
+  function renderAttach(){
+    document.querySelectorAll('[data-stand-attach]').forEach(function(box){
+      var r = loadSaved(), cb = box.querySelector('input[type=checkbox]'), hid = box.querySelector('input[name=stand_result]'), sum = box.querySelector('.sa-sum');
+      if (!cb || !hid || !sum) return;
+      if (r){
+        cb.disabled = false;
+        var d = new Date(r.taken + 'T12:00:00').toLocaleDateString(undefined, { month:'short', day:'numeric' });
+        sum.innerHTML = (r.healthy ? '<b>On solid ground</b>' : '<b>Level ' + r.level + ': ' + esc(r.title) + '</b>') + ' &middot; taken ' + esc(d) + ' &middot; <button type="button" class="sa-link" data-stand-retake>Retake</button>';
+      } else {
+        cb.checked = false; cb.disabled = true;
+        sum.innerHTML = 'Not taken yet. It takes about a minute.<br><button type="button" class="sa-btn" data-stand-take>' + PYR_ICON + 'Find out where I stand</button>';
+      }
+      hid.value = (r && cb.checked) ? JSON.stringify(r) : '';
+    });
+  }
+  document.addEventListener('change', function(e){ if (e.target.closest && e.target.closest('[data-stand-attach]')) renderAttach(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-stand-take], [data-stand-retake]'); if (!b) return;
+    e.preventDefault();
+    var box = b.closest('[data-stand-attach]');
+    open(null, function(){ var cb = box.querySelector('input[type=checkbox]'); renderAttach(); if (cb && !cb.disabled){ cb.checked = true; renderAttach(); } });
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAttach); else renderAttach();
+  window.StandQuiz = { open: open, saved: loadSaved };
 
   // ---------- Button ----------
   document.addEventListener('click', function(e){
