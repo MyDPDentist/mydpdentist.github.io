@@ -66,11 +66,12 @@
 .stand-pill{display:inline-flex; align-items:center; gap:5px; margin-top:4px; background:#0E6352; color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; padding:3px 9px; border-radius:999px; box-shadow:0 4px 10px -4px rgba(14,99,82,.7); animation:standIn .5s cubic-bezier(.3,1.5,.5,1) both}\
 @keyframes standIn{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:scale(1)}}\
 @keyframes standNudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)}}\
-.sq-back{position:fixed; inset:0; z-index:200; background:rgba(16,30,27,.55); display:flex; align-items:center; justify-content:center; padding:16px; animation:sqFade .2s ease both}\
-.sq{position:relative; width:100%; max-width:540px; max-height:calc(100vh - 32px); overflow:auto; background:#fff; border-radius:20px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); padding:22px 22px 18px; font-family:var(--sans,system-ui); color:var(--ink,#1D2725); animation:sqUp .3s cubic-bezier(.2,.8,.2,1) both}\
-@media (max-width:640px){ .sq-back{align-items:flex-end; padding:0} .sq{border-radius:20px 20px 0 0; max-height:92vh; padding:20px 16px calc(16px + env(safe-area-inset-bottom))} }\
+.sq-back{position:fixed; inset:0; z-index:200; background:rgba(16,30,27,.55); display:flex; align-items:center; justify-content:center; padding:12px; overscroll-behavior:contain; animation:sqFade .2s ease both}\
+.sq{position:relative; display:flex; flex-direction:column; width:100%; max-width:540px; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); background:#fff; border-radius:20px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); font-family:var(--sans,system-ui); color:var(--ink,#1D2725); animation:sqUp .25s cubic-bezier(.2,.8,.2,1) both}\
+.sq-in{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:22px 22px 18px; border-radius:20px}\
+@media (max-width:640px){ .sq-in{padding:18px 16px 16px} .sq h3{font-size:1.2rem; margin-bottom:14px} .sq-scale{gap:6px} .sq-scale button{min-height:52px} }\
 @keyframes sqFade{from{opacity:0}} @keyframes sqUp{from{opacity:0; transform:translateY(24px)}}\
-.sq-x{position:absolute; top:10px; right:10px; width:40px; height:40px; border-radius:50%; border:0; background:#EEF6F4; color:#0E6352; font-size:1.3rem; cursor:pointer; line-height:1}\
+.sq-x{position:absolute; top:10px; right:10px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#EEF6F4; color:#0E6352; font-size:1.5rem; cursor:pointer; line-height:1; box-shadow:0 2px 8px -2px rgba(0,0,0,.2)}\
 .sq-prog{height:6px; border-radius:6px; background:#D7E6E2; overflow:hidden; margin:4px 48px 16px 0}\
 .sq-prog i{display:block; height:100%; width:0; background:#0E6352; border-radius:6px; transition:width .3s ease}\
 .sq-kick{font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#4F8A7E; margin:0 0 6px}\
@@ -143,14 +144,24 @@
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
+  var lockY = 0;
+  function lockPage(){
+    lockY = window.scrollY;
+    var b = document.body.style; b.position = 'fixed'; b.top = -lockY + 'px'; b.left = '0'; b.right = '0'; b.width = '100%';
+  }
+  function unlockPage(){
+    var b = document.body.style; b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.width = '';
+    var h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto';
+    window.scrollTo(0, lockY); h.style.scrollBehavior = sb;
+  }
   function open(pyr, done){
     lastPyr = pyr; onDone = done || null;
     back = el('div', 'sq-back'); box = el('div', 'sq'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'See where I stand');
     back.appendChild(box); document.body.appendChild(back);
-    document.documentElement.style.overflow = 'hidden';
+    lockPage();
     back.addEventListener('click', function(e){ if (e.target === back) close(); });
     document.addEventListener('keydown', onKey);
-    box.innerHTML = '<p class="sq-kick">See where I stand</p><h3>Loading the questions\u2026</h3>';
+    shell('<p class="sq-kick">See where I stand</p><h3>Loading the questions\u2026</h3>');
     load().then(function(d){
       qs = d.questions.slice().sort(function(a, b){ return a.level - b.level; }); cfg = d.settings; answers = []; idx = -1; render();
     });
@@ -158,14 +169,14 @@
   function close(){
     if (!back) return;
     document.removeEventListener('keydown', onKey);
-    back.remove(); back = null; document.documentElement.style.overflow = '';
+    back.remove(); back = null; unlockPage();
   }
   function onKey(e){
     if (e.key === 'Escape') close();
     if (idx >= 0 && idx < qs.length && /^[1-5]$/.test(e.key)) pick(+e.key);
   }
   function shell(inner){
-    box.innerHTML = '<button type="button" class="sq-x" aria-label="Close">&times;</button>' + inner;
+    box.innerHTML = '<button type="button" class="sq-x" aria-label="Close">&times;</button><div class="sq-in">' + inner + '</div>';
     box.querySelector('.sq-x').addEventListener('click', close);
   }
   function render(){
@@ -175,7 +186,7 @@
         '<p class="note">Your answers stay on this device and are not sent anywhere. This is a quick guide to start a conversation, not a diagnosis.</p></div>' +
         '<div class="sq-btns"><button type="button" class="btn btn-deep" data-go>Start</button></div>');
       box.querySelector('[data-go]').addEventListener('click', function(){ idx = 0; render(); });
-      box.querySelector('[data-go]').focus();
+      box.querySelector('[data-go]').focus({ preventScroll:true });
       return;
     }
     if (idx >= qs.length) return result();
@@ -355,7 +366,7 @@
   function peek(){
     back = el('div', 'sq-back'); box = el('div', 'sq sq-peek'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'The Pyramid of No Dental Problems');
     back.appendChild(box); document.body.appendChild(back);
-    document.documentElement.style.overflow = 'hidden';
+    lockPage();
     back.addEventListener('click', function(e){ if (e.target === back) close(); });
     idx = -1; qs = qs || []; document.addEventListener('keydown', onKey);
     shell('<p class="sq-kick">Quick look</p><h3>Loading\u2026</h3>');
