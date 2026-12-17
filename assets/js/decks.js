@@ -186,7 +186,7 @@
       if (i < n-1) {
         var foot = document.createElement('div'); foot.className = 'card-foot';
         var left = n-1-i;
-        foot.innerHTML = '<span>' + left + ' more card' + (left === 1 ? '' : 's') + '</span>' + full;
+        foot.innerHTML = full;
         var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'next-link'; nb.innerHTML = 'Next card &#8594;';
         nb.addEventListener('click', function(){ go(d, i+1); });
         foot.appendChild(nb); card.appendChild(foot);
@@ -233,7 +233,7 @@
     d.countEl.innerHTML = '<b>' + (i+1) + '</b> / ' + n;
     d.prev.disabled = i === 0; d.next.disabled = i === n-1;
     var left = n-1-i;
-    d.hintEl.innerHTML = left ? 'Swipe for ' + left + ' more card' + (left === 1 ? '' : 's') + ' <span>&#8594;</span>' : 'You’ve reached the end of this section';
+    d.hintEl.innerHTML = left ? 'Swipe <span>&#8594;</span>' : '';
     d.track.style.height = d.cards[i].offsetHeight + 14 + 'px';
     window.track && window.track.progress(d.name, i + 1, n, d.cards[i].dataset.id, MOBILE.matches ? 'phone' : 'desktop');
   }
