@@ -28,6 +28,7 @@
   }
   document.body.classList.toggle('read-gist', MODE === 'quick');
 
+  var BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>';
   var decks = [];
   document.querySelectorAll('[data-deck]').forEach(function(deck){
     var d = { name: deck.getAttribute('data-deck'), deck: deck, track: deck.querySelector('[data-track]'),
@@ -66,8 +67,7 @@
           cur.appendChild(dots); out.push(cur); n++;
           cur = document.createElement('article'); cur.className = 'card moment';
           cur.dataset.id = card.dataset.id + 'r' + n;
-          cur.appendChild(part.cloneNode(true));
-          var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; cur.appendChild(c);
+          if (card.dataset.full) cur.dataset.full = card.dataset.full;
           node.remove();
         } else if (cur !== card) cur.appendChild(node);
       });
@@ -127,9 +127,9 @@
         function newPage(){
           page = document.createElement('article'); page.className = pageNo ? 'card' : card.className;
           page.dataset.id = card.dataset.id + (pageNo ? 'p' + (pageNo + 1) : '');
-          page.appendChild(part.cloneNode(true));
-          if (pageNo === 0) page.appendChild(h3);
-          else { var c = document.createElement('p'); c.className = 'cont'; c.textContent = h3.textContent; page.appendChild(c); }
+          if (pageNo === 0) { if (part) page.appendChild(part); if (h3) page.appendChild(h3); page._h = page.children.length; }
+          else page._h = 0;
+          if (card.dataset.full) page.dataset.full = card.dataset.full;
           pageNo++; d.track.appendChild(page); out.push(page); page._n = 0;
         }
         function tooTall(){ return page.offsetHeight > maxH; }
@@ -162,10 +162,10 @@
         var pages = out.slice(first);
         while (pages.length > 1) {
           var last = pages[pages.length - 1], prev = pages[pages.length - 2];
-          var prevBlocks = Array.prototype.slice.call(prev.children).slice(2);
+          var prevBlocks = Array.prototype.slice.call(prev.children).slice(prev._h || 0);
           if (last.offsetHeight > maxH * 0.55 || prevBlocks.length < 2) break;
           var mv = prevBlocks[prevBlocks.length - 1];
-          last.insertBefore(mv, last.children[2] || null);
+          last.insertBefore(mv, last.children[last._h || 0] || null);
           if (last.offsetHeight > maxH) { prev.appendChild(mv); break; }
         }
       });
@@ -182,13 +182,18 @@
       sb.innerHTML = '<svg aria-hidden="true"><use href="#i-share"/></svg>';
       sb.addEventListener('click', function(){ shareCard(card); });
       card.appendChild(sb);
+      var full = (MODE === 'quick' && card.dataset.full) ? '<button type="button" class="full-read" data-goto="' + card.dataset.full + '" aria-label="Read this part in full">' + BOOK + 'Full read</button>' : '';
       if (i < n-1) {
         var foot = document.createElement('div'); foot.className = 'card-foot';
         var left = n-1-i;
-        foot.innerHTML = '<span>' + left + ' more card' + (left === 1 ? '' : 's') + '</span>';
+        foot.innerHTML = '<span>' + left + ' more card' + (left === 1 ? '' : 's') + '</span>' + full;
         var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'next-link'; nb.innerHTML = 'Next card &#8594;';
         nb.addEventListener('click', function(){ go(d, i+1); });
         foot.appendChild(nb); card.appendChild(foot);
+      } else if (full) {
+        var ef = card.querySelector('.card-foot');
+        if (ef) ef.insertAdjacentHTML('afterbegin', full);
+        else { var f2 = document.createElement('div'); f2.className = 'card-foot'; f2.innerHTML = full; card.appendChild(f2); }
       }
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label','Go to card ' + (i+1));
