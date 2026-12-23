@@ -356,10 +356,14 @@
   var peekCard = null;
   function getPeekCard(){
     if (peekCard) return Promise.resolve(peekCard);
-    return fetch('learn.html', { cache:'force-cache' }).then(function(r){ return r.text(); }).then(function(html){
+    return fetch('learn.html', { cache:'no-cache' }).then(function(r){ return r.text(); }).then(function(html){
       var doc = new DOMParser().parseFromString(html, 'text/html');
-      var card = doc.querySelector('[data-id="solution-2"]'); if (!card) throw new Error('no card');
-      card.querySelectorAll('.part, hr.split, .stand-cta, .share, .card-foot').forEach(function(n){ n.remove(); });
+      var card = doc.querySelector('article[data-id="solution-2"]'); if (!card || !card.querySelector('.pyr')) throw new Error('no card');
+      // keep only the heading, the words and the pyramid: no deck bits (splits, beats, pills, buttons, page footers)
+      card.querySelectorAll('.part, .cont, hr, .split, .beat, .stand-cta, .share, .card-foot, .read-line, .full-read, [hidden], script').forEach(function(n){ n.remove(); });
+      [].slice.call(card.children).forEach(function(n){
+        if (!n.textContent.trim() && !n.querySelector('svg, img')) n.remove();   // nothing to see: no blank gaps
+      });
       peekCard = card.innerHTML; return peekCard;
     });
   }
@@ -391,7 +395,7 @@
     e.preventDefault(); peek();
   });
   if (document.querySelector('[data-stand-attach]')) setTimeout(function(){ getPeekCard().catch(function(){}); }, 2500);   // warm it up
-  var css3 = '.sq-peek{max-width:600px}.sq-peek .peek-body h3{margin:0 0 8px}.sq-peek .peek-body p{line-height:1.55; margin:0 0 .6em}.sq-peek .pyr{margin:18px 0 22px}';
+  var css3 = '.sq-peek{max-width:600px}.sq-peek .peek-body h3{margin:0 0 8px}.sq-peek .peek-body p{line-height:1.55; margin:0 0 .6em}.sq-peek .pyr{margin:18px 0 22px}.sq-peek .peek-body > :last-child{margin-bottom:0}.sq-peek .sq-btns{margin-top:16px}';
   var st3 = document.createElement('style'); st3.textContent = css3; document.head.appendChild(st3);
 
   window.StandQuiz = { open: open, saved: loadSaved, peek: peek };
@@ -400,7 +404,7 @@
   // Shows a small button in the bottom-left corner of any page that loads quiz.js.
   // It wipes everything this site saved in the browser (quiz result, reading progress,
   // visitor ID, the "Hear it" voice) and reloads the page. Set to false to hide it.
-  var SHOW_CLEAR_BUTTON = false;
+  var SHOW_CLEAR_BUTTON = true;
   if (SHOW_CLEAR_BUTTON) {
     var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
     cbtn.type = 'button';
