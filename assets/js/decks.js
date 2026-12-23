@@ -39,12 +39,12 @@
     d.mins = MODE === 'quick' ? d.minsQuick : d.minsFull;
     decks.push(d);
 
-    d.prev.addEventListener('click', function(){ go(d, d.current - 1); });
+    d.prev.addEventListener('click', function(){ back(d); });
     d.next.addEventListener('click', function(){ go(d, d.current + 1); });
     d.track.tabIndex = 0;
     d.track.addEventListener('keydown', function(e){
       if (e.key === 'ArrowRight'){ e.preventDefault(); go(d, d.current + 1); }
-      if (e.key === 'ArrowLeft'){ e.preventDefault(); go(d, d.current - 1); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); back(d); }
     });
     // Live indicator: update on every animation frame while scrolling
     d.track.addEventListener('scroll', function(){
@@ -231,6 +231,8 @@
     i = Math.max(0, Math.min(d.cards.length - 1, i));
     d.track.scrollTo({left: i * step(d), behavior: 'smooth'});
   }
+  // Back one card from the LEFT-most card on screen (with two cards showing at the end, "current" is the right one)
+  function back(d){ go(d, Math.round(d.track.scrollLeft / step(d)) - 1); }
   function setIndex(d, i){
     if (i === d.current) { fit(d); return; }
     d.current = i; if (i > d.seen) d.seen = i;
@@ -240,8 +242,10 @@
       dot.className = (k <= d.seen ? 'seen' : '') + (k === i ? ' current' : '');
       if (k === i) dot.setAttribute('aria-current','step'); else dot.removeAttribute('aria-current');
     }
-    d.countEl.innerHTML = '<b>' + (i+1) + '</b> / ' + n;
-    d.prev.disabled = i === 0; d.next.disabled = i === n-1;
+    // two cards on screen (desktop): show the pair, e.g. "2–3 / 3"
+    var per = Math.max(1, Math.round(d.track.clientWidth / step(d))), last = Math.min(n - 1, i + per - 1), first = Math.max(0, last - per + 1);
+    d.countEl.innerHTML = '<b>' + (first === last ? (i+1) : (first+1) + '\u2013' + (last+1)) + '</b> / ' + n;
+    d.prev.disabled = first === 0; d.next.disabled = last >= n-1;
     var left = n-1-i;
     d.hintEl.innerHTML = left ? 'Swipe <span>&#8594;</span>' : '';
     fit(d);
