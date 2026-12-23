@@ -83,6 +83,15 @@
     else { c.innerHTML = '<b>Read our reviews on ' + key + '</b><span>See what patients are saying.</span>'; var l = badge(key); l.className += ' next-link'; c.appendChild(l); }
     return c;
   }
+  // Yelp / Google with no reviews copied here: one centred panel with a link to each site
+  function elsewherePanel(keys){
+    var box = document.createElement('section'); box.className = 't-elsewhere';
+    box.innerHTML = '<h2>' + (keys.length > 1 ? 'More reviews' : 'More reviews on ' + keys[0]) + '</h2><p>Read what patients say on ' + keys.join(' and ') + '.</p>';
+    var wrap = document.createElement('div'); wrap.className = 't-badges';
+    keys.forEach(function(k){ wrap.appendChild(badge(k)); });
+    box.appendChild(wrap);
+    return box;
+  }
   function buildRow(def, items){
     var row = document.createElement('section'); row.className = 't-row t-row-' + def.key.toLowerCase();
     var head = document.createElement('div'); head.className = 't-row-head';
@@ -132,7 +141,7 @@
     window.addEventListener('resize', refit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
     requestAnimationFrame(function(){ set(0); });
-    if (n < 2) { dots.style.display = 'none'; arrows.style.visibility = 'hidden'; }
+    if (n < 2) { dots.style.display = 'none'; arrows.style.display = 'none'; row.classList.add('t-single'); }
     return row;
   }
 
@@ -142,10 +151,13 @@
     .then(function(res){
       var items = (res && res.items) || [];
       list.innerHTML = '';
+      var elsewhere = [];
       ROWS.forEach(function(def){
         var mine = items.filter(function(t){ return (t.source || 'Website') === def.key; });
+        if (!mine.length && def.key !== 'Website') { elsewhere.push(def.key); return; }   // no reviews shown here: just link out
         list.appendChild(buildRow(def, mine));
       });
+      if (elsewhere.length) list.appendChild(elsewherePanel(elsewhere));
     })
     .catch(function(){ message('Testimonials could not be loaded right now. Please try again later.'); });
 
