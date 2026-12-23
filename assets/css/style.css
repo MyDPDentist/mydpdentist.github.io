@@ -675,3 +675,15 @@
     nav .cta{background:#fff; color:#002B5C; font-weight:700}
     nav .cta:hover{background:#DCE6F4; color:#002B5C}
   }
+
+  /* Testimonials: a row with one card sits centred, and Yelp/Google links share one centred panel */
+  .t-row.t-single .t-row-head{justify-content:center; text-align:center}
+  .t-row.t-single .t-track{justify-content:center}
+  .t-row.t-single .t-track > .t-card{flex:0 1 620px; max-width:620px}
+  .t-row.t-single .swipe-hint{display:none}
+  .t-elsewhere{text-align:center; background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 20px 28px; box-shadow:0 6px 18px -14px rgba(30,61,114,.4); max-width:620px; width:100%; margin:0 auto}
+  .t-elsewhere h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.4rem,4vw,1.8rem); margin:0; line-height:1.15}
+  .t-elsewhere p{margin:6px 0 14px; color:var(--muted)}
+  .t-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:10px 12px}
+  .t-badges .rating-badge{margin-top:0; padding:10px 16px; font-size:.92rem}
+  .t-cta{max-width:620px; margin-left:auto; margin-right:auto}
