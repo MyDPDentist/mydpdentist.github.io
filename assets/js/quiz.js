@@ -58,43 +58,43 @@
 .stand-cta .btn{min-height:46px; padding:10px 22px; font-size:.98rem}\
 .stand-cta .btn svg{width:18px; height:18px}\
 .tier .num{position:relative}\
-.tier.stand-here .band, .tier.stand-here .tooth{outline:3px solid #0E6352; outline-offset:2px; border-radius:6px}\
-.tier.stand-here .num{background:#0E6352; border-color:#0E6352; color:#fff; transform:scale(1.25); animation:standNum 2s ease-in-out infinite}\
-@keyframes standNum{0%,100%{box-shadow:0 0 0 4px rgba(14,99,82,.18)} 50%{box-shadow:0 0 0 9px rgba(14,99,82,.08)}}\
+.tier.stand-here .band, .tier.stand-here .tooth{outline:3px solid #1E3D72; outline-offset:2px; border-radius:6px}\
+.tier.stand-here .num{background:#1E3D72; border-color:#1E3D72; color:#fff; transform:scale(1.25); animation:standNum 2s ease-in-out infinite}\
+@keyframes standNum{0%,100%{box-shadow:0 0 0 4px rgba(30,61,114,.18)} 50%{box-shadow:0 0 0 9px rgba(30,61,114,.08)}}\
 .tier.stand-here .band small{display:none}\
-.stand-ar{position:absolute; left:-17px; top:50%; width:0; height:0; margin-top:-8px; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:11px solid #0E6352; animation:standNudge 1.4s ease-in-out infinite}\
-.stand-pill{display:inline-flex; align-items:center; gap:5px; margin-top:4px; background:#0E6352; color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; padding:3px 9px; border-radius:999px; box-shadow:0 4px 10px -4px rgba(14,99,82,.7); animation:standIn .5s cubic-bezier(.3,1.5,.5,1) both}\
+.stand-ar{position:absolute; left:-17px; top:50%; width:0; height:0; margin-top:-8px; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:11px solid #1E3D72; animation:standNudge 1.4s ease-in-out infinite}\
+.stand-pill{display:inline-flex; align-items:center; gap:5px; margin-top:4px; background:#1E3D72; color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; padding:3px 9px; border-radius:999px; box-shadow:0 4px 10px -4px rgba(30,61,114,.7); animation:standIn .5s cubic-bezier(.3,1.5,.5,1) both}\
 @keyframes standIn{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:scale(1)}}\
 @keyframes standNudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)}}\
 .sq-back{position:fixed; inset:0; z-index:200; background:rgba(16,30,27,.55); display:flex; align-items:center; justify-content:center; padding:12px; overscroll-behavior:contain; animation:sqFade .2s ease both}\
-.sq{position:relative; display:flex; flex-direction:column; width:100%; max-width:540px; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); background:#fff; border-radius:20px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); font-family:var(--sans,system-ui); color:var(--ink,#1D2725); animation:sqUp .25s cubic-bezier(.2,.8,.2,1) both}\
+.sq{position:relative; display:flex; flex-direction:column; width:100%; max-width:540px; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); background:#fff; border-radius:20px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); font-family:var(--sans,system-ui); color:var(--ink,#1C2433); animation:sqUp .25s cubic-bezier(.2,.8,.2,1) both}\
 .sq-in{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:22px 22px 18px; border-radius:20px}\
 @media (max-width:640px){ .sq-in{padding:18px 16px 16px} .sq h3{font-size:1.2rem; margin-bottom:14px} .sq-scale{gap:6px} .sq-scale button{min-height:52px} }\
 @keyframes sqFade{from{opacity:0}} @keyframes sqUp{from{opacity:0; transform:translateY(24px)}}\
-.sq-x{position:absolute; top:10px; right:10px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#EEF6F4; color:#0E6352; font-size:1.5rem; cursor:pointer; line-height:1; box-shadow:0 2px 8px -2px rgba(0,0,0,.2)}\
-.sq-prog{height:6px; border-radius:6px; background:#D7E6E2; overflow:hidden; margin:4px 48px 16px 0}\
-.sq-prog i{display:block; height:100%; width:0; background:#0E6352; border-radius:6px; transition:width .3s ease}\
-.sq-kick{font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#4F8A7E; margin:0 0 6px}\
+.sq-x{position:absolute; top:10px; right:10px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#EEF3FA; color:#1E3D72; font-size:1.5rem; cursor:pointer; line-height:1; box-shadow:0 2px 8px -2px rgba(0,0,0,.2)}\
+.sq-prog{height:6px; border-radius:6px; background:#D9E2EF; overflow:hidden; margin:4px 48px 16px 0}\
+.sq-prog i{display:block; height:100%; width:0; background:#1E3D72; border-radius:6px; transition:width .3s ease}\
+.sq-kick{font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#3F6CB0; margin:0 0 6px}\
 .sq h3{font-family:var(--serif,Georgia,serif); font-weight:500; font-size:1.35rem; line-height:1.3; margin:0 0 18px}\
 .sq-scale{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}\
-.sq-scale button{min-height:56px; border-radius:14px; border:2px solid #D7E6E2; background:#fff; color:#1D2725; font:inherit; font-size:1.15rem; font-weight:700; cursor:pointer; transition:all .15s}\
-.sq-scale button:hover{border-color:#4F8A7E; background:#EEF6F4}\
-.sq-scale button.on{background:#0E6352; border-color:#0E6352; color:#fff}\
-.sq-ends{display:flex; justify-content:space-between; font-size:.78rem; color:#5C6966; margin:6px 2px 0}\
-.sq-foot{display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:.8rem; color:#5C6966}\
-.sq-foot button{background:none; border:0; color:#0E6352; font:inherit; font-weight:700; cursor:pointer; padding:8px 0}\
-.sq-intro p{margin:0 0 10px; line-height:1.5} .sq-intro .note{font-size:.82rem; color:#5C6966}\
+.sq-scale button{min-height:56px; border-radius:14px; border:2px solid #D9E2EF; background:#fff; color:#1C2433; font:inherit; font-size:1.15rem; font-weight:700; cursor:pointer; transition:all .15s}\
+.sq-scale button:hover{border-color:#3F6CB0; background:#EEF3FA}\
+.sq-scale button.on{background:#1E3D72; border-color:#1E3D72; color:#fff}\
+.sq-ends{display:flex; justify-content:space-between; font-size:.78rem; color:#5A6475; margin:6px 2px 0}\
+.sq-foot{display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:.8rem; color:#5A6475}\
+.sq-foot button{background:none; border:0; color:#1E3D72; font:inherit; font-weight:700; cursor:pointer; padding:8px 0}\
+.sq-intro p{margin:0 0 10px; line-height:1.5} .sq-intro .note{font-size:.82rem; color:#5A6475}\
 .sq-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}\
 .sq-btns .btn{flex:1 1 auto}\
-.sq-res .sq-here{display:inline-block; background:#0E6352; color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}\
+.sq-res .sq-here{display:inline-block; background:#1E3D72; color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}\
 .sq-res p{line-height:1.5; margin:0 0 12px}\
 .sq-bars{list-style:none; padding:0; margin:6px 0 10px; display:grid; gap:6px}\
 .sq-bars li{display:grid; grid-template-columns:22px 108px 1fr; align-items:center; gap:8px; font-size:.82rem}\
 .sq-bars .n{width:22px; height:22px; border-radius:50%; border:2px solid #C9707F; color:#9C4555; font-weight:700; font-size:.72rem; display:grid; place-items:center}\
-.sq-bars .sq-bar{display:block; height:10px; border-radius:6px; background:#EEF2F1; overflow:hidden}\
-.sq-bars .sq-bar i{display:block; height:100%; border-radius:6px; background:#AAD8CF; transition:width .6s ease}\
-.sq-bars li.flag .sq-bar i{background:#E9A06F} .sq-bars li.here .sq-bar i{background:#0E6352} .sq-bars li.here{font-weight:700}\
-.sq-note{font-size:.78rem; color:#5C6966; margin-top:8px !important}\
+.sq-bars .sq-bar{display:block; height:10px; border-radius:6px; background:#EEF1F6; overflow:hidden}\
+.sq-bars .sq-bar i{display:block; height:100%; border-radius:6px; background:#B9D0EE; transition:width .6s ease}\
+.sq-bars li.flag .sq-bar i{background:#E9A06F} .sq-bars li.here .sq-bar i{background:#1E3D72} .sq-bars li.here{font-weight:700}\
+.sq-note{font-size:.78rem; color:#5A6475; margin-top:8px !important}\
 ';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -283,22 +283,22 @@
   // ---------- Appointment form: "Include my Where I stand result" ----------
   var PYR_ICON = '<svg class="pyr-ic" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z" fill="#FFFCF5" stroke="#B89A6A" stroke-width="1"/><path d="M12.3 12h7.4l1.6 4H10.7z" fill="#F4D6D2"/><path d="M10.3 17h11.4l1.6 4H8.7z" fill="#EFB8BF"/><path d="M8.3 22h15.4l1.6 4H6.7z" fill="#E89AA7"/><path d="M6.3 27h19.4l1.3 3H5z" fill="#E07F90"/></svg>';
   var css2 = '\
-.stand-attach{text-align:left; margin:4px 0 14px; padding:12px 14px; border:1px solid #D7E6E2; border-radius:14px; background:#F7FBFA}\
+.stand-attach{text-align:left; margin:4px 0 14px; padding:12px 14px; border:1px solid #D9E2EF; border-radius:14px; background:#F7F9FD}\
 .stand-attach .check{margin:0; align-items:center}\
 .stand-attach .check input:disabled + .pyr-ic, .stand-attach .check input:disabled ~ span{opacity:.5}\
 .stand-attach .pyr-ic{flex-shrink:0}\
-.stand-attach .sa-sum{margin:6px 0 0 0; font-size:.84rem; color:#5C6966; line-height:1.4}\
-.stand-attach .sa-sum b{color:#0E6352}\
-.stand-attach .sa-btn{display:inline-flex; align-items:center; gap:6px; margin:8px 0 0 0; min-height:40px; padding:6px 14px; border-radius:999px; border:1.5px solid #0E6352; background:#fff; color:#0E6352; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer}\
+.stand-attach .sa-sum{margin:6px 0 0 0; font-size:.84rem; color:#5A6475; line-height:1.4}\
+.stand-attach .sa-sum b{color:#1E3D72}\
+.stand-attach .sa-btn{display:inline-flex; align-items:center; gap:6px; margin:8px 0 0 0; min-height:40px; padding:6px 14px; border-radius:999px; border:1.5px solid #1E3D72; background:#fff; color:#1E3D72; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer}\
 .stand-attach .sa-btn .pyr-ic{width:16px; height:16px}\
-.stand-attach .sa-link{background:none; border:0; padding:0; color:#0E6352; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}\
+.stand-attach .sa-link{background:none; border:0; padding:0; color:#1E3D72; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}\
 ';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
   var NAMES = ['Gums', 'Decay', 'Wear & cracks', 'Repair', 'Cosmetic'];
   // Pyramid icon for the form. With a result, their level is highlighted and an arrow
   // points at it (level 5: the tooth glows gold).
   function pyrIcon(level, size){
-    var on = '#0E6352';
+    var on = '#1E3D72';
     var bands = {
       5: { d:'M16 2.5c-2.2 0-3.4 1.1-3.4 3 0 1.4.5 2.6 1.2 3.6.4.6.7.9 1 .9s.5-.6.8-1.4c.1-.3.3-.5.4-.5s.3.2.4.5c.3.8.5 1.4.8 1.4s.6-.3 1-.9c.7-1 1.2-2.2 1.2-3.6 0-1.9-1.2-3-3.4-3z', fill:'#FFFCF5', y:6.5, x:19.8 },
       4: { d:'M12.3 12h7.4l1.6 4H10.7z', fill:'#F4D6D2', y:14, x:21.6 },
@@ -408,7 +408,7 @@
   if (SHOW_CLEAR_BUTTON) {
     var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
     cbtn.type = 'button';
-    cbtn.setAttribute('style', 'position:fixed;left:10px;bottom:10px;z-index:150;padding:8px 12px;border-radius:999px;border:1px solid #D7E6E2;background:#fff;color:#5C6966;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;opacity:.85');
+    cbtn.setAttribute('style', 'position:fixed;left:10px;bottom:10px;z-index:150;padding:8px 12px;border-radius:999px;border:1px solid #D9E2EF;background:#fff;color:#5A6475;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;opacity:.85');
     cbtn.addEventListener('click', function(){
       try { localStorage.clear(); } catch (e) {}
       try { sessionStorage.clear(); } catch (e) {}
