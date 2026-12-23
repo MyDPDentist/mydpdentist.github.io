@@ -1,8 +1,8 @@
 /* Shawn O'Berry DDS — site styles */
 :root{
-    --deep:#0E6352; --teal:#4F8A7E; --mint:#AAD8CF; --mist:#EEF6F4; --paper:#FBFCFB;
-    --ink:#1D2725; --muted:#5C6966; --line:#D7E6E2; --problem:#B4474A;
-    --radius:18px; --shadow:0 10px 30px -14px rgba(14,99,82,.35);
+    --deep:#1E3D72; --teal:#3F6CB0; --mint:#B9D0EE; --mist:#EEF3FA; --paper:#FBFCFE;
+    --ink:#1C2433; --muted:#5A6475; --line:#D9E2EF; --problem:#B4474A;
+    --radius:18px; --shadow:0 10px 30px -14px rgba(30,61,114,.35);
     --serif:"Source Serif 4", Georgia, "Times New Roman", serif; --sans:"Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   *{box-sizing:border-box}
@@ -39,7 +39,7 @@
   }
 
   /* Hero */
-  .hero{background:linear-gradient(160deg,var(--deep) 0%, #17755F 55%, var(--teal) 100%); color:#fff; padding:40px 0 56px; position:relative; overflow:hidden}
+  .hero{background:linear-gradient(160deg,var(--deep) 0%, #2B5394 55%, var(--teal) 100%); color:#fff; padding:40px 0 56px; position:relative; overflow:hidden}
   .hero::after{content:""; position:absolute; right:-140px; top:-140px; width:420px; height:420px; border-radius:50%; background:rgba(170,216,207,.14); pointer-events:none}
   .hero-grid{position:relative; z-index:1; display:grid; gap:22px; grid-template-columns:1fr; grid-template-areas:"title" "photo" "copy"}
   @media (min-width:820px){ .hero{padding:56px 0 64px} .hero-grid{grid-template-columns:1.1fr .9fr; grid-template-areas:"title photo" "copy photo"; column-gap:48px; align-items:end} }
@@ -177,7 +177,7 @@
   .visit .intro{color:var(--muted); max-width:52ch; margin:0 0 22px}
   .steps-list{list-style:none; padding:0; margin:0; display:grid; gap:12px; counter-reset:s}
   @media (min-width:760px){ .steps-list{grid-template-columns:1fr 1fr} }
-  .steps-list li{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px 60px; position:relative; box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
+  .steps-list li{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px 60px; position:relative; box-shadow:0 6px 18px -14px rgba(30,61,114,.4)}
   .steps-list li::before{counter-increment:s; content:counter(s); position:absolute; left:16px; top:16px; width:30px; height:30px; border-radius:50%; background:var(--mist); color:var(--deep); font-weight:700; display:grid; place-items:center}
   .steps-list b{display:block; font-family:var(--serif); font-weight:500; font-size:1.08rem; margin-bottom:2px}
   .steps-list p{margin:0; color:var(--muted); font-size:.95rem}
@@ -201,7 +201,7 @@
   @media (max-width:480px){ .row{grid-template-columns:1fr} }
   label{display:block; font-size:.88rem; font-weight:700; margin:0 0 4px}
   .field{margin-bottom:14px}
-  input, textarea, select{width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid #C9D9D5; border-radius:10px; background:#fff; color:var(--ink)}
+  input, textarea, select{width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid #C9D4E4; border-radius:10px; background:#fff; color:var(--ink)}
   input:focus, textarea:focus, select:focus{outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal)}
   textarea{min-height:110px; resize:vertical}
   .note{font-size:.8rem; color:var(--muted); margin:0 0 14px}
@@ -215,7 +215,7 @@
   .form-done b{display:block; font-family:var(--serif); font-size:1.4rem; color:var(--deep); margin-bottom:6px}
   .hp{position:absolute; left:-9999px}
 
-  footer{background:var(--deep); color:#DCEDE8; padding:26px 0; font-size:.9rem}
+  footer{background:var(--deep); color:#DCE6F4; padding:26px 0; font-size:.9rem}
   footer .wrap{display:flex; flex-wrap:wrap; gap:14px 24px; justify-content:space-between; align-items:center}
   footer a{color:#fff}
   footer .socials{margin:0}
@@ -239,7 +239,7 @@
   .next-steps{padding:40px 0 10px}
   .tiles{display:grid; gap:12px; grid-template-columns:1fr}
   @media (min-width:760px){ .tiles{grid-template-columns:repeat(3,1fr)} }
-  .tile{display:block; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; text-decoration:none; color:var(--ink); box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
+  .tile{display:block; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; text-decoration:none; color:var(--ink); box-shadow:0 6px 18px -14px rgba(30,61,114,.4)}
   .tile:hover{border-color:var(--teal)}
   .tile b{display:block; font-family:var(--serif); font-weight:500; font-size:1.2rem; color:var(--deep); margin-bottom:4px}
   .tile span{color:var(--muted); font-size:.95rem}
@@ -251,7 +251,7 @@
   .t-wrap{padding:24px 0 10px}
   .t-list{display:grid; gap:14px; grid-template-columns:1fr; margin:0 0 10px}
   @media (min-width:760px){ .t-list{grid-template-columns:1fr 1fr} }
-  .t-card{margin:0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
+  .t-card{margin:0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; box-shadow:0 6px 18px -14px rgba(30,61,114,.4)}
   .t-card blockquote{white-space:pre-line; margin:6px 0 12px; font-size:1rem; line-height:1.55}
   .t-card figcaption{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 12px; font-size:.88rem; color:var(--muted)}
   .t-card figcaption > div:first-child{display:flex; flex-direction:column}
@@ -501,7 +501,7 @@
   .say{display:inline-grid; place-items:center; vertical-align:super; width:.62em; height:.62em; margin:0 .08em 0 .06em; padding:.08em; border:0; border-radius:50%;
     background:var(--mist); color:var(--deep); cursor:pointer; line-height:1; font-size:1em; box-sizing:content-box; transition:background .15s, transform .15s}
   .say svg{width:100%; height:100%; display:block}
-  .say:hover{background:#DDEEE9} .say:active{transform:scale(.92)}
+  .say:hover{background:#DDE7F5} .say:active{transform:scale(.92)}
   .say:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
   @media (max-width:640px){ .say{width:.9em; height:.9em; vertical-align:.35em} }
   .say.playing .w1{animation:sayWave .9s ease-in-out infinite} .say.playing .w2{animation:sayWave .9s ease-in-out .15s infinite}
@@ -520,7 +520,7 @@
   .t-yelp-link a:hover b{text-decoration:underline}
   .t-jump{margin:10px 0 0 !important}
   .t-jump a{font-weight:700; text-decoration:none}
-  .t-cta{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 18px; margin:22px 0 6px; padding:20px; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 6px 18px -14px rgba(14,99,82,.4)}
+  .t-cta{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 18px; margin:22px 0 6px; padding:20px; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 6px 18px -14px rgba(30,61,114,.4)}
   .t-cta b{display:block; font-family:var(--serif); font-weight:500; font-size:1.3rem; color:var(--deep)}
   .t-cta span{display:block; color:var(--muted); font-size:.95rem; max-width:44ch}
   @media (max-width:640px){ .t-cta .btn{width:100%} }
@@ -580,7 +580,7 @@
   @media (prefers-reduced-motion:reduce){ .t-track{transition:none} }
 
   /* ===== Learn page: the doctor's own structure and emphasis ===== */
-  :root{ --sec-problem:#1D2725; --sec-answers:#5E8A7E; --sec-solution:#3A6496; --dr-red:#D24345; --dr-blue:#3D9BE9 }
+  :root{ --sec-problem:#1C2433; --sec-answers:#5577A8; --sec-solution:#3A6496; --dr-red:#D24345; --dr-blue:#3D9BE9 }
 
   /* Three section blocks at the top, like his Learn More page */
   .sections{display:grid; gap:14px; max-width:760px; margin:24px auto 0; text-align:left}
@@ -593,7 +593,7 @@
   .sec li a{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); text-decoration:none; font-weight:700; font-size:.95rem; line-height:1.3}
   .sec li:last-child a{border-bottom:0}
   .sec li a::after{content:"\2192"; flex-shrink:0; opacity:.6}
-  .sec-problem li a{color:var(--sec-problem)} .sec-answers li a{color:#3F6E62} .sec-solution li a{color:var(--sec-solution)}
+  .sec-problem li a{color:var(--sec-problem)} .sec-answers li a{color:#3B5B8C} .sec-solution li a{color:var(--sec-solution)}
   @media (max-width:640px){ .sec{grid-template-columns:1fr} .sec-head{flex-direction:row; align-items:baseline; justify-content:space-between; padding:12px 16px} .sec-head b{font-size:1.3rem} .sec-head span br{display:none} .sec ul{padding:4px 16px} }
 
   /* Section colors on the decks */
@@ -602,7 +602,7 @@
   .answers .card .part{background:var(--sec-answers); color:#fff}
   .solution .card .part{background:var(--sec-solution); color:#fff}
   .problem .dots button{border-color:var(--sec-problem)} .problem .dots button.seen{background:var(--sec-problem)} .problem .dots button.current{background:var(--sec-problem); border-color:var(--sec-problem)}
-  .answers .dots button{border-color:var(--sec-answers)} .answers .dots button.seen{background:var(--sec-answers)} .answers .dots button.current{background:#3F6E62; border-color:#3F6E62}
+  .answers .dots button{border-color:var(--sec-answers)} .answers .dots button.seen{background:var(--sec-answers)} .answers .dots button.current{background:#3B5B8C; border-color:#3B5B8C}
   .solution .dots button{border-color:var(--sec-solution)} .solution .dots button.seen{background:var(--sec-solution)} .solution .dots button.current{background:#28497A; border-color:#28497A}
 
   /* His emphasis: big bold titles, blue question, red subtitle, red options and destinations */
@@ -645,7 +645,7 @@
   .read-mode button b{font-size:.95rem}
   .read-mode button span{font-size:.78rem; color:var(--muted)}
   .read-mode button.on{border-color:var(--deep); background:var(--deep); color:#fff}
-  .read-mode button.on span{color:#DCEDE8}
+  .read-mode button.on span{color:#DCE6F4}
   .mode-link{background:none; border:0; padding:0; font:inherit; font-weight:700; color:var(--deep); text-decoration:underline; cursor:pointer}
 
   /* Calmer cards: the section label shows only where a part begins */
@@ -663,3 +663,15 @@
 
   /* Learn page: never show the quiet bot check; visitors Cloudflare can't confirm just aren't counted */
   .captcha-quiet{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none}
+
+  /* Blue scheme: navy header bar, like Dr. O'Berry's original site */
+  header{background:rgba(0,43,92,.97); border-bottom:0}
+  .brand{color:#fff}
+  .menu-btn{color:#fff}
+  @media (min-width:641px){
+    nav a{color:rgba(255,255,255,.88)}
+    nav a:hover{background:rgba(255,255,255,.12); color:#fff}
+    nav a[aria-current="page"]{background:rgba(255,255,255,.16); color:#fff}
+    nav .cta{background:#fff; color:#002B5C; font-weight:700}
+    nav .cta:hover{background:#DCE6F4; color:#002B5C}
+  }
