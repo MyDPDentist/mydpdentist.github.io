@@ -322,8 +322,16 @@
   }
   function renderAttach(){
     document.querySelectorAll('[data-stand-attach]').forEach(function(box){
-      var r = loadSaved(), cb = box.querySelector('input[type=checkbox]'), hid = box.querySelector('input[name=stand_result]'), sum = box.querySelector('.sa-sum');
-      if (!cb || !hid || !sum) return;
+      var cb = box.querySelector('input[type=checkbox]');
+      if (!cb) return;
+      cb.name = cb.name || 'include_stand';
+      // the form's HTML may be missing a piece: add what the result needs instead of silently doing nothing
+      var sum = box.querySelector('.sa-sum');
+      if (!sum) { sum = document.createElement('div'); sum.className = 'sa-sum'; (cb.closest('label') || cb).insertAdjacentElement('afterend', sum); }
+      var hid = box.querySelector('input[name=stand_result]');
+      if (!hid) { hid = document.createElement('input'); hid.type = 'hidden'; hid.name = 'stand_result'; box.appendChild(hid); }
+      if (!box.querySelector('label .pyr-ic')) { var lab = cb.closest('label'); if (lab) cb.insertAdjacentHTML('afterend', '<svg class="pyr-ic"></svg>'); }
+      var r = loadSaved();
       var ic = box.querySelector('label .pyr-ic');
       if (ic) ic.outerHTML = pyrIcon(r ? r.level : 0, r ? 58 : 40);
       if (r){
@@ -345,7 +353,7 @@
     open(null, function(){ var cb = box.querySelector('input[type=checkbox]'); renderAttach(); if (cb && !cb.disabled){ cb.checked = true; renderAttach(); } });
   });
   document.addEventListener('submit', function(e){
-    var box = e.target.querySelector && e.target.querySelector('[data-stand-attach]'); if (!box) return;
+    var box = e.target.querySelector && e.target.querySelector('[data-stand-attach]'); if (!box) return; renderAttach();
     var r = loadSaved(), cb = box.querySelector('input[type=checkbox]'), hid = box.querySelector('input[name=stand_result]');
     if (hid) hid.value = (r && cb && cb.checked) ? JSON.stringify(r) : '';
   }, true);
@@ -404,7 +412,7 @@
   // Shows a small button in the bottom-left corner of any page that loads quiz.js.
   // It wipes everything this site saved in the browser (quiz result, reading progress,
   // visitor ID, the "Hear it" voice) and reloads the page. Set to false to hide it.
-  var SHOW_CLEAR_BUTTON = false;
+  var SHOW_CLEAR_BUTTON = true;
   if (SHOW_CLEAR_BUTTON) {
     var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
     cbtn.type = 'button';
