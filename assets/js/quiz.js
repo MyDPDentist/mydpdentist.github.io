@@ -68,7 +68,7 @@
 @keyframes standNudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)}}\
 .sq-back{position:fixed; inset:0; z-index:200; background:rgba(16,30,27,.55); display:flex; align-items:center; justify-content:center; padding:12px; overscroll-behavior:contain; animation:sqFade .2s ease both}\
 .sq{position:relative; display:flex; flex-direction:column; width:100%; max-width:540px; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); background:#fff; border-radius:20px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); font-family:var(--sans,system-ui); color:var(--ink,#1C2433); animation:sqUp .25s cubic-bezier(.2,.8,.2,1) both}\
-.sq-in{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:22px 22px 18px; border-radius:20px}\
+.sq-in{overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:22px 22px 18px; border-radius:20px}\
 @media (max-width:640px){ .sq-in{padding:18px 16px 16px} .sq h3{font-size:1.2rem; margin-bottom:14px} .sq-scale{gap:6px} .sq-scale button{min-height:52px} }\
 @keyframes sqFade{from{opacity:0}} @keyframes sqUp{from{opacity:0; transform:translateY(24px)}}\
 .sq-x{position:absolute; top:10px; right:10px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#EEF3FA; color:#1E3D72; font-size:1.5rem; cursor:pointer; line-height:1; box-shadow:0 2px 8px -2px rgba(0,0,0,.2)}\
@@ -403,7 +403,7 @@
     e.preventDefault(); peek();
   });
   if (document.querySelector('[data-stand-attach]')) setTimeout(function(){ getPeekCard().catch(function(){}); }, 2500);   // warm it up
-  var css3 = '.sq-peek{max-width:600px}.sq-peek .peek-body h3{margin:0 0 8px}.sq-peek .peek-body p{line-height:1.55; margin:0 0 .6em}.sq-peek .pyr{margin:18px 0 22px}.sq-peek .peek-body > :last-child{margin-bottom:0}.sq-peek .sq-btns{margin-top:16px}';
+  var css3 = '.sq-peek{max-width:600px}.sq-peek .peek-body h3{margin:0 0 8px}.sq-peek .peek-body p{line-height:1.55; margin:0 0 .6em}.sq-peek .pyr{margin:18px 0 22px}.sq-peek .tooth-art svg{overflow:hidden}.sq-peek .peek-body > :last-child{margin-bottom:0}.sq-peek .sq-btns{margin-top:16px}';
   var st3 = document.createElement('style'); st3.textContent = css3; document.head.appendChild(st3);
 
   window.StandQuiz = { open: open, saved: loadSaved, peek: peek };
@@ -412,7 +412,7 @@
   // Shows a small button in the bottom-left corner of any page that loads quiz.js.
   // It wipes everything this site saved in the browser (quiz result, reading progress,
   // visitor ID, the "Hear it" voice) and reloads the page. Set to false to hide it.
-  var SHOW_CLEAR_BUTTON = false;
+  var SHOW_CLEAR_BUTTON = true;
   if (SHOW_CLEAR_BUTTON) {
     var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
     cbtn.type = 'button';
