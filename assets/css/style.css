@@ -689,3 +689,15 @@
   .t-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:10px 12px}
   .t-badges .rating-badge{margin-top:0; padding:10px 16px; font-size:.92rem}
   .t-cta{max-width:620px; margin-left:auto; margin-right:auto}
+
+  /* Home: one big, obvious "Save my teeth" button that sends people to the booking form */
+  .btn-hero{display:flex; justify-content:center; align-items:center; gap:10px; width:100%; max-width:440px; padding:18px 28px; font-size:1.2rem; font-weight:700; border-radius:999px; box-shadow:0 14px 30px -12px rgba(0,0,0,.45); transition:transform .15s ease, box-shadow .15s ease}
+  .btn-hero span{transition:transform .15s ease}
+  .btn-hero:hover{transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(0,0,0,.5)}
+  .btn-hero:hover span{transform:translateX(4px)}
+  @media (max-width:819px){ .hero-copy{text-align:center} .hero p.lead{margin-left:auto; margin-right:auto} .btn-hero{margin:0 auto} }
+
+  /* Home: heading above the three tiles */
+  .ns-head{text-align:center; margin:0 0 22px}
+  .ns-head h2{font-family:var(--serif); font-weight:600; font-size:clamp(1.6rem,4.5vw,2.3rem); line-height:1.15; margin:0; color:var(--deep)}
+  .ns-head p{margin:6px 0 0; font-size:clamp(1.05rem,2.6vw,1.25rem); font-weight:700; color:var(--ink)}
