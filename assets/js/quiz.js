@@ -412,7 +412,7 @@
   // Shows a small button in the bottom-left corner of any page that loads quiz.js.
   // It wipes everything this site saved in the browser (quiz result, reading progress,
   // visitor ID, the "Hear it" voice) and reloads the page. Set to false to hide it.
-  var SHOW_CLEAR_BUTTON = true;
+  var SHOW_CLEAR_BUTTON = false;
   if (SHOW_CLEAR_BUTTON) {
     var cbtn = el('button', 'dev-clear', '&#x1F9F9; Clear saved data');
     cbtn.type = 'button';
